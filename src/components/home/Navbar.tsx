@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import ZenithLogoImage from "@/components/brand/ZenithLogoImage";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, ChevronRight, Menu, X, Users, MessageCircle, type LucideIcon } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronRight, Menu, X, Users, MessageCircle, FileText, Network, MessageCircleQuestion, type LucideIcon } from "lucide-react";
 
 import { TopBannerView } from "@/components/ads/AdParts";
 import { useLeadModal } from "@/components/lead/LeadModal";
@@ -19,12 +19,20 @@ const NAV_LINKS = [
 
 type MenuLink = { href: string | null; label: string; description: string; icon: LucideIcon };
 
+const FREE_RESOURCE_LINKS: readonly MenuLink[] = [
+  { href: "/pyqs", label: "PYQs", description: "Previous year question papers", icon: FileText },
+  { href: "/mind-maps", label: "Mind Maps", description: "Topic-wise visual revision notes", icon: Network },
+  { href: "/qna", label: "QnA", description: "Answers to common study questions", icon: MessageCircleQuestion },
+];
+
 const MORE_LINKS: readonly MenuLink[] = [
   { href: "/about-us", label: "About Us", description: "Get to know Zenith Learning", icon: Users },
   { href: "/contact-us", label: "Contact Us", description: "Talk to our learning team", icon: MessageCircle },
 ];
 
-const categoryLabel = (category: string) => category.replace(/-/g, " ");
+/** "biology" → "Biology", "computer-science" → "Computer Science". */
+const categoryLabel = (category: string) =>
+  category.replace(/-/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
 
 function isActiveLink(pathname: string | null, href: string) {
   return pathname === href || Boolean(pathname?.startsWith(`${href}/`));
@@ -142,9 +150,7 @@ export default function Navbar() {
 
       <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:h-[88px] lg:px-8">
         <Link href="/" aria-label="Zenith Learning home" className="flex shrink-0 items-center">
-          <span className="relative block h-16 w-40 overflow-hidden sm:w-48">
-            <Image src="/zenith-logo.png" alt="Zenith Learning" fill unoptimized preload sizes="192px" className="scale-[1.35] object-contain" />
-          </span>
+          <ZenithLogoImage preload className="h-14 sm:h-16" />
         </Link>
 
         <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
@@ -212,6 +218,7 @@ export default function Navbar() {
             )}
           </div>
 
+          <NavDropdown label="Free Resources" id="free-resource-links" links={FREE_RESOURCE_LINKS} />
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
@@ -256,6 +263,7 @@ export default function Navbar() {
           <Link href="/course" onClick={() => setMobileOpen(false)} className="block border-b border-slate-100 px-3 py-3 font-semibold text-slate-700">
             Courses
           </Link>
+          <NavDropdown label="Free Resources" id="free-resource-links" links={FREE_RESOURCE_LINKS} mobile onNavigate={() => setMobileOpen(false)} />
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}

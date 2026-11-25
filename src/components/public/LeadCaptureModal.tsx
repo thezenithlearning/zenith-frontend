@@ -36,7 +36,7 @@ export const validateLead = (v: LeadValues): Partial<Record<keyof LeadValues, st
   return errors;
 };
 
-/** The form itself – used inline (quiz result gate) and inside the modal (PYQ). */
+/** The form itself – used inside the modal (PYQ downloads). */
 export function LeadForm({
   cta,
   onSubmit,

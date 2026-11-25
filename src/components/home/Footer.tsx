@@ -7,11 +7,15 @@ import { RiInstagramLine, RiLinkedinFill, RiYoutubeFill } from "react-icons/ri";
 import { BRAND } from "@/content/brand";
 import ZenithLogoImage from "@/components/brand/ZenithLogoImage";
 
+// A short selection of live courses (slugs must match /course/<slug>); the full list is at /course.
 const PROGRAM_LINKS = [
-  { href: "/course/ib-dp-physics", label: "IB DP Physics" },
-  { href: "/course/igcse-a-level", label: "IGCSE & A Level" },
-  { href: "/course/sat-ap", label: "SAT & AP" },
-  { href: "/course/jee-neet-cbse", label: "JEE • NEET • CBSE" },
+  { href: "/course/ib-physics-hl-and-sl", label: "IB Physics HL & SL" },
+  { href: "/course/as-and-a-level", label: "AS & A Level Physics" },
+  { href: "/course/igcse", label: "IGCSE Biology" },
+  { href: "/course/sat", label: "SAT Maths" },
+  { href: "/course/jee", label: "JEE Main & Advanced" },
+  { href: "/course/neet", label: "NEET UG" },
+  { href: "/course", label: "View all courses" },
 ];
 
 const EXPLORE_LINKS = [
@@ -24,7 +28,6 @@ const EXPLORE_LINKS = [
 const COMPANY_LINKS = [
   { href: "/privacy-policy", label: "Privacy Policy" },
   { href: "/terms-conditions", label: "Terms & Conditions" },
-  { href: "/login", label: "Admin Login" },
 ];
 
 const SOCIALS = [
@@ -63,7 +66,7 @@ export default function Footer() {
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <span className="inline-block rounded-2xl bg-white px-3 py-1 shadow-lg shadow-black/20">
-              <ZenithLogoImage className="h-14 w-40" />
+              <ZenithLogoImage className="h-14" />
             </span>
             <p className="font-display mt-6 max-w-sm text-2xl font-medium leading-snug">
               Reach your <span className="italic text-accent">Zenith.</span>

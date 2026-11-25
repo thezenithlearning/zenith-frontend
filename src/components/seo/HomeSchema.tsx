@@ -13,7 +13,7 @@ const buildSchemas = (faqs: Faq[]) => [
     name: "Zenith Learning",
     url: `${HOME_URL}/`,
     description: DESCRIPTION,
-    logo: { "@type": "ImageObject", url: `${HOME_URL}/favicon.svg` },
+    logo: { "@type": "ImageObject", url: `${HOME_URL}/zenith-logo.png` },
     image: HOME_IMAGE,
     email: BRAND.email,
     telephone: BRAND.phone,

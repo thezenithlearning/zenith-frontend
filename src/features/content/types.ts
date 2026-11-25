@@ -1,4 +1,4 @@
-// Shared types + helpers for the FAQ / Mock Test / PYQ modules.
+// Shared types + helpers for the FAQ / PYQ modules.
 
 export type PublishStatus = 'draft' | 'published' | 'scheduled';
 
@@ -91,6 +91,13 @@ export const errorMessage = (err: unknown, fallback = 'Something went wrong'): s
   const e = err as { data?: { message?: string }; error?: string; message?: string } | undefined;
   return e?.data?.message || e?.message || e?.error || fallback;
 };
+
+/**
+ * True when the API answered 404 for a whole list. That happens when the server
+ * does not have this section yet, so lists treat it as "no data" rather than an error.
+ */
+export const isNotFoundError = (err: unknown): boolean =>
+  (err as { status?: unknown } | undefined)?.status === 404;
 
 export const stripHtml = (html: string): string =>
   html.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();

@@ -19,8 +19,8 @@ import {
   Megaphone,
   CircleHelp,
   MessagesSquare,
-  ClipboardCheck,
   Library,
+  Network,
   X,
   PanelLeftClose,
   LayoutTemplate,
@@ -101,14 +101,14 @@ const Sidebar = ({
       href: '/dashboard/qna',
     },
     {
-      icon: ClipboardCheck,
-      label: 'Mock Tests',
-      href: '/dashboard/quizzes',
-    },
-    {
       icon: Library,
       label: 'PYQs',
       href: '/dashboard/pyqs',
+    },
+    {
+      icon: Network,
+      label: 'Mind Maps',
+      href: '/dashboard/mind-maps',
     },
     {
       icon: Users,
@@ -192,7 +192,7 @@ const Sidebar = ({
             {/* Expanded logo */}
             {(!isCollapsed || isMobileOpen) && (
               <div className="flex items-center">
-                <ZenithLogoImage className="h-12 w-36" />
+                <ZenithLogoImage className="h-12" />
               </div>
             )}
 
@@ -205,7 +205,7 @@ const Sidebar = ({
                   bg-white shadow-sm
                 "
               >
-                <ZenithLogoEmblem className="h-11 w-11" />
+                <ZenithLogoEmblem className="h-9 w-9" />
               </div>
             )}
           </Link>

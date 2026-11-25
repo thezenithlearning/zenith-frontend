@@ -19,6 +19,7 @@ import StatusBadge from './StatusBadge';
 import { Pager, StatsRow, STATUS_FILTER_OPTIONS, inputClass } from './ListParts';
 import {
   errorMessage,
+  isNotFoundError,
   formatDate,
   type CategoryRef,
   type ListResponse,
@@ -52,6 +53,7 @@ interface Props<T extends Row> {
     isLoading: boolean;
     isFetching: boolean;
     isError: boolean;
+    error?: unknown;
     refetch: () => unknown;
   };
   useDelete: MutationHook;
@@ -91,7 +93,7 @@ export default function AdminContentList<T extends Row>({
   const [busyId, setBusyId] = useState<string | null>(null);
   const [notice, setNotice] = useState<{ type: 'error' | 'ok'; text: string } | null>(null);
 
-  const { data, isLoading, isFetching, isError, refetch } = useListQuery({
+  const { data, isLoading, isFetching, isError, error, refetch } = useListQuery({
     page,
     limit: 20,
     ...(search.trim() ? { search: search.trim() } : {}),
@@ -261,8 +263,18 @@ export default function AdminContentList<T extends Row>({
           <div className="flex justify-center py-20">
             <Loader2 className="h-7 w-7 animate-spin text-indigo-600" />
           </div>
-        ) : isError ? (
-          <div className="py-16 text-center text-sm text-red-600">Could not load data. Try refreshing.</div>
+        ) : isError && !isNotFoundError(error) ? (
+          <div className="py-16 text-center">
+            <p className="font-semibold text-red-600">Could not load {itemLabel.toLowerCase()}s</p>
+            <p className="mt-1 text-sm text-gray-500">{errorMessage(error, 'The server did not respond.')}</p>
+            <button
+              type="button"
+              onClick={() => refetch()}
+              className="mt-4 inline-flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50"
+            >
+              <RefreshCw className="h-4 w-4" /> Retry
+            </button>
+          </div>
         ) : items.length === 0 ? (
           <div className="py-16 text-center">
             <p className="font-semibold text-gray-900">No {itemLabel.toLowerCase()}s found</p>

@@ -7,6 +7,7 @@ import { FileText, Search } from 'lucide-react';
 import { CardSkeletons, CategoryChips, EmptyState, PublicHero, PublicPager } from '@/components/public/PublicParts';
 import PyqActions from './PyqActions';
 import { useGetPyqsQuery } from '@/features/pyq/api/pyqApi';
+import { isNotFoundError } from '@/features/content/types';
 
 const fmtSize = (b?: number) => (!b ? '' : b > 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.round(b / 1024)} KB`);
 
@@ -27,7 +28,7 @@ export default function PyqList() {
     return () => clearTimeout(t);
   }, [search]);
 
-  const { data, isLoading, isError } = useGetPyqsQuery({
+  const { data, isLoading, isError, error } = useGetPyqsQuery({
     page,
     limit: 18,
     ...(category ? { category } : {}),
@@ -65,7 +66,7 @@ export default function PyqList() {
         <div className="mt-8">
           {isLoading ? (
             <CardSkeletons />
-          ) : isError ? (
+          ) : isError && !isNotFoundError(error) ? (
             <EmptyState title="Couldn't load papers" text="Please refresh the page or try again shortly." />
           ) : pyqs.length === 0 ? (
             <EmptyState title="No papers found" text="Papers for this category will be added soon." />

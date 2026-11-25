@@ -6,6 +6,7 @@ import type {
   PublishFields,
   PublishInput,
 } from '../../content/types';
+import type { ResourceAccessBody, ResourceAccessResult } from '../../../lib/resourceAccess';
 
 export interface IPyq extends Partial<PublishFields> {
   _id: string;
@@ -25,11 +26,7 @@ export interface IPyq extends Partial<PublishFields> {
   pdf?: { size?: number; pages?: number; originalName?: string; url?: string };
 }
 
-export interface PyqAccess {
-  leadId: string;
-  title: string;
-  file: { url: string; originalName: string; mimeType: string; size: number };
-}
+export type PyqAccess = ResourceAccessResult;
 
 export interface PyqQuery {
   category?: string;
@@ -77,9 +74,10 @@ export const pyqApi = api.injectEndpoints({
     }),
     requestPyqAccess: builder.mutation<
       ItemResponse<PyqAccess>,
-      { id: string; name: string; email: string; phone: string }
+      { id: string } & ResourceAccessBody
     >({
       query: ({ id, ...body }) => ({ url: `/pyqs/${id}/access`, method: 'POST', body }),
+      // Only a form submission creates a lead; unlocking with a pass does not.
       invalidatesTags: [{ type: 'lead' as never, id: 'LIST' }, { type: 'lead' as never, id: 'STATS' }],
     }),
 

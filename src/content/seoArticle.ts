@@ -191,7 +191,6 @@ export const SEO_SECTIONS: SeoSection[] = [
 export const SEO_LINKS = [
   { href: "/course", label: "Explore programmes" },
   { href: "/about-us", label: "About Zenith Learning" },
-  { href: "/classwise-flash-card", label: "Class-wise flash cards" },
   { href: "/pyqs", label: "Past papers" },
   { href: "/blog", label: "Study guides and insights" },
   { href: "/contact-us", label: "Contact admissions" },

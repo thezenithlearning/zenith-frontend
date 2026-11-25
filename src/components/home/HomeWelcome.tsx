@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Check, Compass, PlayCircle, Target } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Compass, Target } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLeadModal } from "@/components/lead/LeadModal";
 
 const goals = [
   { label: "Understand my subjects", icon: BookOpen, title: "Turn confusion into clarity.", description: "Explore mentor-led courses, build your foundations and work through the concepts that need a little more attention.", href: "#courses", action: "Explore courses", points: ["Clear explanations", "Guided practice", "Feedback that helps"] },
-  { label: "Prepare for an exam", icon: Target, title: "Make every practice session count.", description: "Start with a timed mock test to practise working under exam conditions, then use the explanations to guide your revision.", href: "/classwise-flash-card", action: "Try a mock test", points: ["Timed practice", "Subject-focused questions", "Answer explanations"] },
+  { label: "Prepare for an exam", icon: Target, title: "Make every practice session count.", description: "Work through previous year papers to see what the exam expects, then focus your revision where it matters most.", href: "/pyqs", action: "Explore past papers", points: ["Past papers", "Subject-focused questions", "Exam familiarity"] },
   { label: "Find the right guidance", icon: Compass, title: "You don't need all the answers yet.", description: "Tell us about your curriculum, goals and schedule. Our team will help you explore a learning pathway that fits.", href: "/contact-us", action: "Talk to our team", points: ["A personal conversation", "Your goals come first", "A clear next step"] },
 ];
 
@@ -26,7 +26,6 @@ export default function HomeWelcome() {
         <p className="mt-6 max-w-lg text-base leading-8 text-blue-100/80 sm:text-lg">Live academic mentoring that meets you where you are—and helps you take the next step with confidence.</p>
         <div className="mt-8 flex flex-col gap-3 min-[400px]:flex-row">
           <button type="button" onClick={() => open("book-demo")} className="btn-brand inline-flex min-h-12 cursor-pointer items-center justify-center gap-3 rounded-full px-6 py-3 text-sm font-bold">Book a free demo <ArrowRight size={18} /></button>
-          <Link href="/demo-videos" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3 text-sm font-semibold transition hover:bg-white/10"><PlayCircle size={19} />Watch a lesson</Link>
         </div>
         <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-3 text-xs text-blue-100/80">{["Live online classes", "Personalised support", "Regular feedback"].map(text => <li key={text} className="flex items-center gap-2"><Check size={14} className="text-accent" />{text}</li>)}</ul>
       </div>

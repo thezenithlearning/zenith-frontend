@@ -22,7 +22,6 @@ import {
   FileQuestion,
   HardDrive,
   HelpCircle,
-  ListChecks,
   RefreshCw,
   UserPlus,
   AlertCircle,
@@ -113,7 +112,6 @@ export default function DashboardStats() {
     { label: 'Leads', value: data.leads.total, sub: `${nf(data.leads.new)} new · ${nf(data.leads.enrolled)} enrolled`, icon: UserPlus, tone: 'bg-blue-50 text-blue-600', href: '/dashboard/leads' },
     { label: 'Q&A', value: data.qna.published, sub: `${nf(data.qna.total)} total · ${nf(data.qna.draft)} draft`, icon: HelpCircle, tone: 'bg-indigo-50 text-indigo-600', href: '/dashboard/qna' },
     { label: 'PDFs', value: data.pdfs.published, sub: `${nf(data.pdfs.total)} total · ${formatBytes(data.pdfs.bytes)}`, icon: FileQuestion, tone: 'bg-orange-50 text-orange-600', href: '/dashboard/pyqs' },
-    { label: 'MCQ Quizzes', value: data.mcqs.published, sub: `${nf(data.mcqs.questions)} questions · ${nf(data.mcqs.attempts)} attempts`, icon: ListChecks, tone: 'bg-pink-50 text-pink-600', href: '/dashboard/quizzes' },
     { label: 'File Storage', value: formatBytes(data.storage.bytes), sub: `${nf(data.storage.files)} files`, icon: HardDrive, tone: 'bg-slate-100 text-slate-600', href: '/dashboard/files' },
   ];
 
@@ -122,7 +120,6 @@ export default function DashboardStats() {
     { name: 'Blogs', value: data.blogs.total, color: COLORS.purple },
     { name: 'Q&A', value: data.qna.total, color: COLORS.teal },
     { name: 'PDFs', value: data.pdfs.total, color: COLORS.orange },
-    { name: 'MCQs', value: data.mcqs.total, color: COLORS.pink },
   ].filter((d) => d.value > 0);
   const contentTotal = contentMix.reduce((a, b) => a + b.value, 0);
 
@@ -142,20 +139,19 @@ export default function DashboardStats() {
     { name: 'Blogs', Published: data.blogs.published, Draft: data.blogs.draft, Scheduled: 0 },
     { name: 'Q&A', Published: data.qna.published, Draft: data.qna.draft, Scheduled: data.qna.scheduled },
     { name: 'PDFs', Published: data.pdfs.published, Draft: data.pdfs.draft, Scheduled: data.pdfs.scheduled },
-    { name: 'MCQs', Published: data.mcqs.published, Draft: data.mcqs.draft, Scheduled: data.mcqs.scheduled },
   ];
 
   const leads30 = data.leadsDaily.reduce((a, b) => a + b.count, 0);
   const conversion = data.leads.total ? Math.round((data.leads.enrolled / data.leads.total) * 100) : 0;
-  const draftTotal = data.blogs.draft + data.qna.draft + data.pdfs.draft + data.mcqs.draft;
+  const draftTotal = data.blogs.draft + data.qna.draft + data.pdfs.draft;
   const verifiedPct = data.users.total ? Math.round((data.users.verified / data.users.total) * 100) : 0;
 
   const summary = [
-    `${nf(contentTotal)} content items across the platform: ${nf(data.courses.total)} courses, ${nf(data.blogs.total)} blogs, ${nf(data.qna.total)} Q&As, ${nf(data.pdfs.total)} PDFs and ${nf(data.mcqs.total)} MCQ quizzes.`,
+    `${nf(contentTotal)} content items across the platform: ${nf(data.courses.total)} courses, ${nf(data.blogs.total)} blogs, ${nf(data.qna.total)} Q&As and ${nf(data.pdfs.total)} PDFs.`,
     `${nf(data.courses.live)} course${data.courses.live === 1 ? ' is' : 's are'} live right now, with ${nf(data.courses.upcoming)} upcoming and ${nf(data.courses.ended)} ended.`,
     `${nf(data.leads.total)} leads collected (${nf(leads30)} in the last 30 days); ${conversion}% have enrolled and ${nf(data.leads.new)} still need a first contact.`,
-    `MCQ quizzes hold ${nf(data.mcqs.questions)} questions and have been attempted ${nf(data.mcqs.attempts)} times; PDFs have been accessed ${nf(data.pdfs.accesses)} times.`,
-    `${nf(draftTotal)} item${draftTotal === 1 ? '' : 's'} sit in draft across blogs, Q&A, PDFs and MCQs.`,
+    `PDFs have been accessed ${nf(data.pdfs.accesses)} times.`,
+    `${nf(draftTotal)} item${draftTotal === 1 ? '' : 's'} sit in draft across blogs, Q&A and PDFs.`,
     `File storage uses ${formatBytes(data.storage.bytes)} across ${nf(data.storage.files)} files.`,
     `${nf(data.users.total)} user accounts, ${verifiedPct}% verified.`,
   ];
@@ -258,7 +254,6 @@ export default function DashboardStats() {
                 <Bar dataKey="blogs" name="Blogs" stackId="a" fill={COLORS.purple} />
                 <Bar dataKey="qna" name="Q&A" stackId="a" fill={COLORS.teal} />
                 <Bar dataKey="pdfs" name="PDFs" stackId="a" fill={COLORS.orange} />
-                <Bar dataKey="mcqs" name="MCQs" stackId="a" fill={COLORS.pink} />
               </BarChart>
             </ResponsiveContainer>
           </div>

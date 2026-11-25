@@ -15,7 +15,6 @@ export interface DashboardStats {
   leads: { total: number; new: number; contacted: number; enrolled: number; lost: number };
   qna: PublishCounts;
   pdfs: PublishCounts & { bytes: number; accesses: number };
-  mcqs: PublishCounts & { questions: number; attempts: number };
   storage: {
     files: number;
     bytes: number;
@@ -27,7 +26,6 @@ export interface DashboardStats {
     courses: number;
     blogs: number;
     pdfs: number;
-    mcqs: number;
     qna: number;
   }[];
 }

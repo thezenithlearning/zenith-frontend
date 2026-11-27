@@ -10,6 +10,8 @@ const QUOTES = [
   { quote: "Zenith has always been helpful for my Journey. Very detailed worksheets, weekly tests with full detailed report made a lot of improvement in my journey. Kudos and wishing luck to Zenith team!!!!!!!", who: "Akshan", meta: "IB HL Physics" },
   { quote: "Mr. Rishabh has been very supportive and always available for me. The mind map they provide is like a game changer at last exam moment. Thanks for them", who: "Arnav", meta: "CBSE 12th boards" },
   { quote: "Yamini mam is the best teacher for bio. Always supporting me even after class time. Cheat sheet and hand book of diagrams were gem for me. I went from merit to excellence in bio by her help. Thanks\nMy favourite!!", who: "Vaidehi", meta: "NZQA student" },
+  { quote: "Since joining, we have noticed a real improvement in Saheb's understanding of concepts. He now approaches problems more confidently and is more willing to ask questions when he is unsure. He gets easily distracted and continous follow by teachers and HW given regularly has assisted Saheb to avoid deviations.\n\nWe appreciate the personal attention and clear explanations from the teachers, and the way lessons are structured to build understanding rather than just memorisation.", who: "Saheb Father", meta: "NCQA PCM" },
+  { quote: "We are happy with our experience at Zenith. I can see that my son is improving in his studies, understanding concepts better, and gaining more confidence. Thank you to the Zenith team for their continuous support and guidance. We really appreciate it!", who: "Srijan’s Father", meta: "IB HL Physics" },
 ];
 
 const GAP = 24;
@@ -140,7 +142,6 @@ export default function Testimonials() {
           </figure>)}
         </div>)}
       </div>
-      <p className="mt-3 text-xs leading-5 text-ink-muted">Swipe to explore · Use the arrows to browse{!reduced && " · Hover to pause"}</p>
     </div>
   </section>;
 }

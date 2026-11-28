@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Navbar from "@/components/home/Navbar";
 import Footer from "@/components/home/Footer";
 import { LeadModalProvider } from "@/components/lead/LeadModal";
+import { ThankYouProvider } from "@/components/lead/ThankYouPopup";
 import WhatsAppButton from "@/components/shared/WhatsAppButton";
 
 const title = "Zenith Learning – Premium Academic Mentoring | IB, IGCSE, SAT, AP, JEE, NEET";
@@ -35,11 +36,13 @@ export default function PublicLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <LeadModalProvider>
-      <Navbar />
-      <div className="min-h-screen">{children}</div>
-      <Footer />
-      <WhatsAppButton />
-    </LeadModalProvider>
+    <ThankYouProvider>
+      <LeadModalProvider>
+        <Navbar />
+        <div className="min-h-screen">{children}</div>
+        <Footer />
+        <WhatsAppButton />
+      </LeadModalProvider>
+    </ThankYouProvider>
   );
 }

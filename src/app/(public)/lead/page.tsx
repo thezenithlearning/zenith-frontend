@@ -9,6 +9,7 @@ import {
 } from 'react';
 
 import { useLead } from '@/features/lead/hooks/useLead';
+import { useThankYou } from '@/components/lead/ThankYouPopup';
 import type { CreateLeadRequest } from '@/features/lead/api/leadApi';
 import { useGetCoursesQuery } from '@/features/course/api/courseApi';
 
@@ -65,6 +66,7 @@ const getApiErrorMessage = (error: unknown) => {
 
 export default function LeadPage() {
   const { createLead, isLoading: isSubmitting } = useLead();
+  const { show: showThankYou } = useThankYou();
 
   const {
     data: coursesResponse,
@@ -175,6 +177,7 @@ export default function LeadPage() {
       );
 
       setLeadId(response.data?.leadId || '');
+      showThankYou({ name: form.name });
 
       setForm((prev) => ({
         ...initialForm,

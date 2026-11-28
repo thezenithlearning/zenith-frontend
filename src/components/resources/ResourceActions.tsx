@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Download, Eye, Loader2, Lock } from 'lucide-react';
 import LeadCaptureModal, { type LeadValues } from '@/components/public/LeadCaptureModal';
+import { useThankYou } from '@/components/lead/ThankYouPopup';
 import { errorMessage } from '@/features/content/types';
 import {
   getResourcePass,
@@ -65,6 +66,7 @@ export default function ResourceActions({
   size?: 'sm' | 'md';
 }) {
   const hasPass = useHasResourcePass();
+  const { show: showThankYou } = useThankYou();
   const [file, setFile] = useState<ResourceFile | null>(null);
   const [pending, setPending] = useState<Action | null>(null);
   const [busy, setBusy] = useState<Action | null>(null);
@@ -147,6 +149,7 @@ export default function ResourceActions({
     try {
       const unlocked = await unlock(values);
       setPending(null);
+      showThankYou({ name: values.name });
       if (action) await perform(action, unlocked, tab);
     } catch (err) {
       tab?.close();

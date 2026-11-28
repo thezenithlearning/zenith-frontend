@@ -9,10 +9,10 @@ export type LegalBlock =
   | { type: "fields"; rows: [string, string][] };
 
 export const LEGAL_DOCUMENT = {
-  organisation: "[Zenith Learning}",
+  organisation: "Zenith Learning",
   title: "Terms & Conditions of Enrollment and Privacy Policy",
   intro:
-    "Welcome to [Zenith learning]. This document outlines the academic framework, enrollment policies, fee terms, and data privacy standards governing our educational services. By enrolling a student with [Institute Name], the Parent/Guardian and Student acknowledge and agree to the terms set forth below.",
+    "Welcome to Zenith Learning. This document outlines the academic framework, enrollment policies, fee terms, and data privacy standards governing our educational services. By enrolling a student with Zenith Learning, the Parent/Guardian and Student acknowledge and agree to the terms set forth below.",
   blocks: [
     { type: "part", text: "PART I: TERMS & CONDITIONS OF ENROLLMENT" },
     {
@@ -93,7 +93,7 @@ export const LEGAL_DOCUMENT = {
       number: "1.9",
       title: "Intellectual Property & Study Material",
       paragraphs: [
-        "All proprietary study materials, learning maps, worksheets, assessments, and session recordings provided by [Institute Name] remain the exclusive intellectual property of the Institute. They are licensed solely for the enrolled student’s personal academic use and may not be copied, distributed, shared, or commercialized without prior written consent.",
+        "All proprietary study materials, learning maps, worksheets, assessments, and session recordings provided by Zenith Learning remain the exclusive intellectual property of the Institute. They are licensed solely for the enrolled student’s personal academic use and may not be copied, distributed, shared, or commercialized without prior written consent.",
       ],
     },
     {
@@ -101,7 +101,7 @@ export const LEGAL_DOCUMENT = {
       number: "1.10",
       title: "Limitation of Liability & Academic Outcomes",
       paragraphs: [
-        "While [Institute Name] provides high-quality, personalized instruction, academic performance depends substantially on the student’s individual effort, consistency, and examination conditions. Accordingly, the Institute does not guarantee specific examination grades, ranks, or admission outcomes.",
+        "While Zenith Learning provides high-quality, personalized instruction, academic performance depends substantially on the student’s individual effort, consistency, and examination conditions. Accordingly, the Institute does not guarantee specific examination grades, ranks, or admission outcomes.",
       ],
     },
     {
@@ -115,7 +115,7 @@ export const LEGAL_DOCUMENT = {
     { type: "part", text: "PART II: PRIVACY POLICY & DATA PROTECTION" },
     {
       type: "paragraph",
-      text: "In accordance with applicable Indian data protection laws—including the Digital Personal Data Protection Act, 2023 (DPDP Act)—[Institute Name] respects the privacy of our students and their families. This Privacy Policy explains how we collect, use, store, and safeguard personal information.",
+      text: "In accordance with applicable Indian data protection laws—including the Digital Personal Data Protection Act, 2023 (DPDP Act)—Zenith Learning respects the privacy of our students and their families. This Privacy Policy explains how we collect, use, store, and safeguard personal information.",
     },
     {
       type: "section",
@@ -161,7 +161,7 @@ export const LEGAL_DOCUMENT = {
     { type: "part", text: "PART III: PARENT / GUARDIAN ACKNOWLEDGMENT" },
     {
       type: "paragraph",
-      text: "I, the undersigned Parent/Guardian, confirm that I have read, understood, and voluntarily agreed to the Terms & Conditions of Enrollment and Privacy Policy of [Institute Name], and hereby provide consent for the enrollment and data processing of my ward.",
+      text: "I, the undersigned Parent/Guardian, confirm that I have read, understood, and voluntarily agreed to the Terms & Conditions of Enrollment and Privacy Policy of Zenith Learning, and hereby provide consent for the enrollment and data processing of my ward.",
     },
     {
       type: "fields",
@@ -169,7 +169,7 @@ export const LEGAL_DOCUMENT = {
         ["Student Full Name:", "Grade / Board / Course:"],
         ["Parent / Guardian Name:", "Contact Number & Email:"],
         ["Enrolled Monthly Hours:", "Commencement Date:"],
-        ["Parent / Guardian Signature:", "Authorized Signatory ([Institute Name]):"],
+        ["Parent / Guardian Signature:", "Authorized Signatory (Zenith Learning):"],
       ],
     },
   ] satisfies LegalBlock[],

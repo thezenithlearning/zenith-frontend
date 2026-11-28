@@ -3,9 +3,10 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { usePathname } from "next/navigation";
-import { CheckCircle2, Loader2, Send } from "lucide-react";
+import { Loader2, Send } from "lucide-react";
 
 import { useCreateLeadMutation } from "@/features/lead/api/leadApi";
+import { useThankYou } from "@/components/lead/ThankYouPopup";
 import { BRAND } from "@/content/brand";
 import { Reveal } from "./ui";
 
@@ -26,7 +27,7 @@ export default function Enquiry({ variant = "default" }: { variant?: "default" |
   const [createLead, { isLoading }] = useCreateLeadMutation();
   const [form, setForm] = useState({ name: "", email: "", phone: "", program: "", message: "" });
   const [error, setError] = useState("");
-  const [done, setDone] = useState(false);
+  const { show: showThankYou } = useThankYou();
 
   const set = (key: keyof typeof form) => (e: { target: { value: string } }) =>
     setForm((prev) => ({ ...prev, [key]: e.target.value }));
@@ -51,7 +52,8 @@ export default function Enquiry({ variant = "default" }: { variant?: "default" |
         pagePath: pathname || "/",
         pageTitle: typeof document !== "undefined" ? document.title.slice(0, 300) : undefined,
       }).unwrap();
-      setDone(true);
+      showThankYou({ name: form.name });
+      setForm({ name: "", email: "", phone: "", program: "", message: "" });
     } catch (err) {
       const data = (err as { data?: { message?: string } })?.data;
       setError(data?.message || "Something went wrong. Please try again.");
@@ -92,16 +94,6 @@ export default function Enquiry({ variant = "default" }: { variant?: "default" |
 
         <Reveal delay={0.1}>
           <div className="rounded-3xl bg-white p-6 shadow-2xl sm:p-9">
-            {done ? (
-              <div role="status" className="py-12 text-center">
-                <CheckCircle2 className="mx-auto h-14 w-14 text-brand-mid" />
-                <h3 className="font-display mt-4 text-2xl font-medium text-brand-start">Thank you!</h3>
-                <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-600">
-                  We&apos;ve received your enquiry for <strong>{form.program}</strong>. Our team will get back to you
-                  shortly with the recommended pathway.
-                </p>
-              </div>
-            ) : (
               <form onSubmit={submit} noValidate className="grid gap-4 sm:grid-cols-2">
                 {isContact && <div className="mb-2 border-b border-slate-100 pb-5 sm:col-span-2"><h2 className="font-display text-2xl text-brand-start">Tell us what you have in mind.</h2><p className="mt-2 text-sm text-slate-500">Your details help us connect you with the right support.</p></div>}
                 {error && (
@@ -145,7 +137,6 @@ export default function Enquiry({ variant = "default" }: { variant?: "default" |
                   Send Enquiry
                 </button>
               </form>
-            )}
           </div>
         </Reveal>
       </div>

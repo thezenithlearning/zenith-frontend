@@ -3,10 +3,11 @@
 import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
-import { CheckCircle2, ChevronDown, Loader2, Search, X } from 'lucide-react';
+import { ChevronDown, Loader2, Search, X } from 'lucide-react';
 
 import { useGetCoursesQuery } from '@/features/course/api/courseApi';
 import { useCreateLeadMutation } from '@/features/lead/api/leadApi';
+import { useThankYou } from './ThankYouPopup';
 
 /** `course` pre-selects the program (e.g. when opened from a course page). */
 type LeadModalContextValue = { open: (source?: string, course?: string) => void };
@@ -57,6 +58,7 @@ function LeadModal({ source, initialCourse, onClose }: { source: string; initial
     [data],
   );
   const [createLead, { isLoading: submitting }] = useCreateLeadMutation();
+  const { show: showThankYou } = useThankYou();
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -66,7 +68,6 @@ function LeadModal({ source, initialCourse, onClose }: { source: string; initial
   const [courseQuery, setCourseQuery] = useState(initialCourse);
   const [courseOpen, setCourseOpen] = useState(false);
   const [error, setError] = useState('');
-  const [done, setDone] = useState(false);
 
   const filteredCourses = useMemo(() => {
     const q = courseQuery.trim().toLowerCase();
@@ -130,7 +131,8 @@ function LeadModal({ source, initialCourse, onClose }: { source: string; initial
         pagePath: pathname || '/',
         pageTitle: typeof document !== 'undefined' ? document.title.slice(0, 300) : undefined,
       }).unwrap();
-      setDone(true);
+      onClose();
+      showThankYou({ name });
     } catch (err) {
       setError(errorMessageOf(err));
     }
@@ -158,25 +160,7 @@ function LeadModal({ source, initialCourse, onClose }: { source: string; initial
           <X size={18} />
         </button>
 
-        {done ? (
-          <div className="px-6 py-14 text-center sm:px-8">
-            <CheckCircle2 className="mx-auto h-14 w-14 text-[#1b3b8c]" />
-            <h2 id={titleId} className="mt-4 text-2xl font-black text-slate-900">
-              Thank you!
-            </h2>
-            <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-600">
-              We&apos;ve received your details for <strong>{course}</strong>. Our team will contact you shortly.
-            </p>
-            <button
-              type="button"
-              onClick={onClose}
-              className="mt-6 inline-flex h-11 items-center bg-[#1b3b8c] px-8 text-sm font-bold text-white transition hover:bg-[#0c1d4a]"
-            >
-              Close
-            </button>
-          </div>
-        ) : (
-          <form onSubmit={submit} noValidate className="px-6 py-7 sm:px-8">
+        <form onSubmit={submit} noValidate className="px-6 py-7 sm:px-8">
             <h2 id={titleId} className="pr-8 text-2xl font-black tracking-tight text-slate-900">
               Start your journey with Zenith
             </h2>
@@ -315,7 +299,6 @@ function LeadModal({ source, initialCourse, onClose }: { source: string; initial
               {submitting ? 'Submitting…' : 'Submit'}
             </button>
           </form>
-        )}
       </div>
     </div>
   );

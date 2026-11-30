@@ -289,7 +289,7 @@ const Sidebar = ({
                       isActive
                         ? `
                           bg-brand-start-soft text-brand-mid
-                          shadow-[inset_0_0_0_1px_rgba(33,71,168,0.12)]
+                          shadow-[inset_0_0_0_1px_rgba(160, 100, 76,0.12)]
                         `
                         : `
                           text-slate-600

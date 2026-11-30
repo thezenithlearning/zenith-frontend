@@ -57,16 +57,16 @@ const FAQSection: React.FC<FAQSectionProps> = ({ faqs }) => {
             <button
               id={`blog-detail-toggle-faq-${index}-button`}
               onClick={() => toggleFAQ(index)}
-              className="w-full text-left flex items-center justify-between gap-4 py-2 hover:text-[#2147a8] transition-colors duration-200"
+              className="w-full text-left flex items-center justify-between gap-4 py-2 hover:text-[#a0644c] transition-colors duration-200"
             >
               <h3 className="text-sm sm:text-base font-medium text-gray-900 flex-1">
                 {faq.question}
               </h3>
               <span className="flex-shrink-0 ml-4">
                 {openIndex === index ? (
-                  <MinusIcon className="h-4 w-4 sm:h-5 sm:w-5 text-[#2147a8]" />
+                  <MinusIcon className="h-4 w-4 sm:h-5 sm:w-5 text-[#a0644c]" />
                 ) : (
-                  <PlusIcon className="h-4 w-4 sm:h-5 sm:w-5 text-[#2147a8]" />
+                  <PlusIcon className="h-4 w-4 sm:h-5 sm:w-5 text-[#a0644c]" />
                 )}
               </span>
             </button>
@@ -564,7 +564,7 @@ const BlogDetailPage = () => {
           <p className="text-gray-600 mb-6">The article you're looking for doesn't exist or has been removed.</p>
           <Link
             href="/blog"
-            className="inline-flex items-center px-6 py-3 bg-[#2147a8] text-white rounded-lg hover:bg-[#0c1d4a] hover:shadow-lg hover:shadow-[#2147a8]/25 transition-all"
+            className="inline-flex items-center px-6 py-3 bg-[#a0644c] text-white rounded-lg hover:bg-[#6b3f2e] hover:shadow-lg hover:shadow-[#a0644c]/25 transition-all"
           >
             <ArrowLeftIcon className="h-5 w-5 mr-2" />
             Back to Blog
@@ -577,7 +577,7 @@ const BlogDetailPage = () => {
   return (
     <div className="min-h-screen bg-white w-full">
       <div
-        className="fixed left-0 top-0 z-[9999] h-[4px] w-full origin-left bg-[#2147a8] pointer-events-none"
+        className="fixed left-0 top-0 z-[9999] h-[4px] w-full origin-left bg-[#a0644c] pointer-events-none"
         style={{ transform: `scaleX(${readingProgress / 100})` }}
         role="progressbar"
         aria-label="Article reading progress"
@@ -590,7 +590,7 @@ const BlogDetailPage = () => {
         <div className="w-full max-w-[1600px] mx-auto">
           {/* Breadcrumb - Responsive - Updated: Removed "Home" */}
           <div className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm text-gray-500 mb-4 sm:mb-6 overflow-x-auto pb-2">
-            <Link href="/blog" className="hover:text-[#2147a8] transition-colors whitespace-nowrap">
+            <Link href="/blog" className="hover:text-[#a0644c] transition-colors whitespace-nowrap">
               Blog
             </Link>
             {blog.category && (
@@ -598,7 +598,7 @@ const BlogDetailPage = () => {
                 <ChevronRightIcon className="h-3 w-3 flex-shrink-0" />
                 <Link 
                   href={getCategoryUrl(blog.category)}
-                  className="hover:text-[#2147a8] transition-colors whitespace-nowrap"
+                  className="hover:text-[#a0644c] transition-colors whitespace-nowrap"
                 >
                   {blog.category}
                 </Link>
@@ -615,13 +615,13 @@ const BlogDetailPage = () => {
                 id="blog-detail-table-of-contents-sections-button"
                 type="button"
                 onClick={() => setIsTocOpen(true)}
-                className="w-full inline-flex items-center justify-between gap-3 rounded-xl border border-gray-200 bg-white/95 px-4 py-3 text-sm font-semibold text-gray-800 shadow-sm backdrop-blur hover:border-[#2147a8]/40 hover:text-[#2147a8] transition-colors"
+                className="w-full inline-flex items-center justify-between gap-3 rounded-xl border border-gray-200 bg-white/95 px-4 py-3 text-sm font-semibold text-gray-800 shadow-sm backdrop-blur hover:border-[#a0644c]/40 hover:text-[#a0644c] transition-colors"
                 aria-haspopup="dialog"
                 aria-expanded={isTocOpen}
                 aria-controls="mobile-table-of-contents"
               >
                 <span className="inline-flex items-center gap-2">
-                  <Bars3BottomLeftIcon className="h-5 w-5 text-[#2147a8]" />
+                  <Bars3BottomLeftIcon className="h-5 w-5 text-[#a0644c]" />
                   Table of Contents
                 </span>
                 <span className="text-xs font-medium text-gray-500">{h2Headings.length} sections</span>
@@ -646,7 +646,7 @@ const BlogDetailPage = () => {
                   {/* Table of Contents Box */}
                   <div className="bg-white rounded-xl shadow-lg border border-gray-100 p-4 sm:p-5 max-h-[70vh] overflow-y-auto">
                     <div className="flex items-center gap-2 mb-3 sm:mb-4 sticky top-0 bg-white z-10 py-1">
-                      <Bars3BottomLeftIcon className="h-4 w-4 sm:h-5 sm:w-5 text-[#2147a8]" />
+                      <Bars3BottomLeftIcon className="h-4 w-4 sm:h-5 sm:w-5 text-[#a0644c]" />
                       <h3 className="text-xs sm:text-sm font-semibold text-gray-700 uppercase tracking-wider">
                         Table of Contents
                       </h3>
@@ -662,8 +662,8 @@ const BlogDetailPage = () => {
                             onClick={() => scrollToHeading(heading.id)}
                             className={`block w-full text-left px-2 py-1.5 rounded transition-all text-xs sm:text-sm font-medium ${
                               isActive
-                                ? 'text-[#2147a8] bg-[#2147a8]/10 border-l-2 border-[#2147a8]'
-                                : 'text-gray-600 hover:text-[#2147a8] hover:bg-gray-50'
+                                ? 'text-[#a0644c] bg-[#a0644c]/10 border-l-2 border-[#a0644c]'
+                                : 'text-gray-600 hover:text-[#a0644c] hover:bg-gray-50'
                             }`}
                           >
                             <span className="line-clamp-2">{heading.text}</span>
@@ -686,7 +686,7 @@ const BlogDetailPage = () => {
                       {blog.category && (
                         <Link
                           href={getCategoryUrl(blog.category)}
-                          className="inline-block bg-[#2147a8]/10 text-[#2147a8] text-xs sm:text-sm font-medium px-2.5 sm:px-3 py-1 rounded-full hover:bg-[#2147a8]/20 transition-colors"
+                          className="inline-block bg-[#a0644c]/10 text-[#a0644c] text-xs sm:text-sm font-medium px-2.5 sm:px-3 py-1 rounded-full hover:bg-[#a0644c]/20 transition-colors"
                         >
                           {blog.category}
                         </Link>
@@ -744,10 +744,10 @@ const BlogDetailPage = () => {
 
                     return (
                       <aside
-                        className="my-8 sm:my-10 rounded-2xl border border-[#2147a8]/15 bg-gradient-to-r from-[#2147a8]/5 via-white to-[#e8b53a]/5 p-3 sm:p-4 shadow-sm"
+                        className="my-8 sm:my-10 rounded-2xl border border-[#a0644c]/15 bg-gradient-to-r from-[#a0644c]/5 via-white to-[#e8c6b5]/5 p-3 sm:p-4 shadow-sm"
                         aria-label="Recommended course"
                       >
-                        <div className="mb-2 flex items-center gap-2 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-[#2147a8]">
+                        <div className="mb-2 flex items-center gap-2 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-[#a0644c]">
                           <AcademicCapIcon className="h-4 w-4" />
                           Recommended {blog.category} Course
                         </div>
@@ -766,20 +766,20 @@ const BlogDetailPage = () => {
                                 loading="lazy"
                               />
                             ) : (
-                              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#2147a8]/10 to-[#e8b53a]/10">
-                                <AcademicCapIcon className="h-12 w-12 text-[#2147a8]/40" />
+                              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#a0644c]/10 to-[#e8c6b5]/10">
+                                <AcademicCapIcon className="h-12 w-12 text-[#a0644c]/40" />
                               </div>
                             )}
                           </div>
 
                           <div className="min-w-0 flex-1">
-                            <h3 className="text-base font-bold leading-snug text-gray-900 transition-colors group-hover:text-[#2147a8] sm:text-lg">
+                            <h3 className="text-base font-bold leading-snug text-gray-900 transition-colors group-hover:text-[#a0644c] sm:text-lg">
                               {course.title}
                             </h3>
 
                             <div className="mt-2 flex flex-wrap items-center gap-2">
                               {course.category && (
-                                <span className="rounded-full bg-[#2147a8]/10 px-2.5 py-1 text-[10px] font-medium text-[#2147a8]">
+                                <span className="rounded-full bg-[#a0644c]/10 px-2.5 py-1 text-[10px] font-medium text-[#a0644c]">
                                   {course.category}
                                 </span>
                               )}
@@ -795,7 +795,7 @@ const BlogDetailPage = () => {
                               )}
                             </div>
 
-                            <div className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#2147a8]">
+                            <div className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#a0644c]">
                               Explore course
                               <ChevronRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                             </div>
@@ -819,10 +819,10 @@ const BlogDetailPage = () => {
 
                     return (
                       <aside
-                        className="my-8 sm:my-10 rounded-2xl border border-[#2147a8]/15 bg-gradient-to-r from-[#2147a8]/5 via-white to-[#e8b53a]/5 p-3 sm:p-4 shadow-sm"
+                        className="my-8 sm:my-10 rounded-2xl border border-[#a0644c]/15 bg-gradient-to-r from-[#a0644c]/5 via-white to-[#e8c6b5]/5 p-3 sm:p-4 shadow-sm"
                         aria-label="Recommended course"
                       >
-                        <div className="mb-2 flex items-center gap-2 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-[#2147a8]">
+                        <div className="mb-2 flex items-center gap-2 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-[#a0644c]">
                           <AcademicCapIcon className="h-4 w-4" />
                           Recommended {blog.category} Course
                         </div>
@@ -841,20 +841,20 @@ const BlogDetailPage = () => {
                                 loading="lazy"
                               />
                             ) : (
-                              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#2147a8]/10 to-[#e8b53a]/10">
-                                <AcademicCapIcon className="h-12 w-12 text-[#2147a8]/40" />
+                              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#a0644c]/10 to-[#e8c6b5]/10">
+                                <AcademicCapIcon className="h-12 w-12 text-[#a0644c]/40" />
                               </div>
                             )}
                           </div>
 
                           <div className="min-w-0 flex-1">
-                            <h3 className="text-base font-bold leading-snug text-gray-900 transition-colors group-hover:text-[#2147a8] sm:text-lg">
+                            <h3 className="text-base font-bold leading-snug text-gray-900 transition-colors group-hover:text-[#a0644c] sm:text-lg">
                               {course.title}
                             </h3>
 
                             <div className="mt-2 flex flex-wrap items-center gap-2">
                               {course.category && (
-                                <span className="rounded-full bg-[#2147a8]/10 px-2.5 py-1 text-[10px] font-medium text-[#2147a8]">
+                                <span className="rounded-full bg-[#a0644c]/10 px-2.5 py-1 text-[10px] font-medium text-[#a0644c]">
                                   {course.category}
                                 </span>
                               )}
@@ -870,7 +870,7 @@ const BlogDetailPage = () => {
                               )}
                             </div>
 
-                            <div className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#2147a8]">
+                            <div className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#a0644c]">
                               Explore course
                               <ChevronRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                             </div>
@@ -899,7 +899,7 @@ const BlogDetailPage = () => {
               <div className="mt-4 sm:mt-6 text-center">
                 <Link
                   href="/blog"
-                  className="inline-flex items-center text-[#2147a8] hover:text-[#e8b53a] font-medium transition-colors text-sm sm:text-base"
+                  className="inline-flex items-center text-[#a0644c] hover:text-[#e8c6b5] font-medium transition-colors text-sm sm:text-base"
                 >
                   <ArrowLeftIcon className="h-4 w-4 mr-1.5 sm:mr-2" />
                   Back to All Articles
@@ -923,7 +923,7 @@ const BlogDetailPage = () => {
                   {relatedBlogs.length > 0 && (
                     <div className="bg-white rounded-xl shadow-lg border border-gray-100 p-3 sm:p-4">
                       <div className="flex items-center gap-2 mb-2 sm:mb-3 sticky top-0 bg-white z-10 py-1">
-                        <BookOpenIcon className="h-4 w-4 sm:h-5 sm:w-5 text-[#2147a8]" />
+                        <BookOpenIcon className="h-4 w-4 sm:h-5 sm:w-5 text-[#a0644c]" />
                         <h3 className="text-xs sm:text-sm font-semibold text-gray-700 uppercase tracking-wider">
                           Related Articles
                         </h3>
@@ -947,13 +947,13 @@ const BlogDetailPage = () => {
                                     loading="lazy"
                                   />
                                 ) : (
-                                  <div className="w-full h-full flex items-center justify-center bg-[#2147a8]/10">
-                                    <BookOpenIcon className="h-6 w-6 sm:h-7 sm:w-7 text-[#2147a8]" />
+                                  <div className="w-full h-full flex items-center justify-center bg-[#a0644c]/10">
+                                    <BookOpenIcon className="h-6 w-6 sm:h-7 sm:w-7 text-[#a0644c]" />
                                   </div>
                                 )}
                               </div>
                               <div className="flex-1 min-w-0">
-                                <h4 className="text-xs sm:text-sm text-gray-700 group-hover:text-[#2147a8] transition-colors line-clamp-2 font-medium">
+                                <h4 className="text-xs sm:text-sm text-gray-700 group-hover:text-[#a0644c] transition-colors line-clamp-2 font-medium">
                                   {relatedBlog.title}
                                 </h4>
                                 <div className="flex items-center gap-1.5 sm:gap-2 mt-0.5 sm:mt-1">
@@ -972,7 +972,7 @@ const BlogDetailPage = () => {
                       {hasMoreRelatedBlogs && (
                         <Link
                           href={getCategoryUrl(blog.category)}
-                          className="block text-center text-xs sm:text-sm text-[#2147a8] hover:text-[#e8b53a] font-medium mt-2 sm:mt-3 pt-2 sm:pt-3 border-t border-gray-100"
+                          className="block text-center text-xs sm:text-sm text-[#a0644c] hover:text-[#e8c6b5] font-medium mt-2 sm:mt-3 pt-2 sm:pt-3 border-t border-gray-100"
                         >
                           View all related articles →
                         </Link>
@@ -984,7 +984,7 @@ const BlogDetailPage = () => {
                   {suggestedCourses.length > 0 && (
                     <div className="bg-white rounded-xl shadow-lg border border-gray-100 p-3 sm:p-4">
                       <div className="flex items-center gap-2 mb-2 sm:mb-3 sticky top-0 bg-white z-10 py-1">
-                        <AcademicCapIcon className="h-4 w-4 sm:h-5 sm:w-5 text-[#2147a8]" />
+                        <AcademicCapIcon className="h-4 w-4 sm:h-5 sm:w-5 text-[#a0644c]" />
                         <h3 className="text-xs sm:text-sm font-semibold text-gray-700 uppercase tracking-wider">
                           Related Courses
                         </h3>
@@ -1012,8 +1012,8 @@ const BlogDetailPage = () => {
                                     }}
                                   />
                                 ) : (
-                                  <div className="absolute inset-0 w-full h-full flex items-center justify-center bg-gradient-to-br from-[#2147a8]/10 to-[#e8b53a]/10">
-                                    <AcademicCapIcon className="h-12 w-12 sm:h-16 sm:w-16 text-[#2147a8]/40" />
+                                  <div className="absolute inset-0 w-full h-full flex items-center justify-center bg-gradient-to-br from-[#a0644c]/10 to-[#e8c6b5]/10">
+                                    <AcademicCapIcon className="h-12 w-12 sm:h-16 sm:w-16 text-[#a0644c]/40" />
                                   </div>
                                 )}
                               </div>
@@ -1054,7 +1054,7 @@ const BlogDetailPage = () => {
                       {/* View All Courses Button */}
                       <Link
                         href={`/course?category=${encodeURIComponent(blog.category || '')}`}
-                        className="mt-3 sm:mt-4 w-full px-3 sm:px-4 py-1.5 sm:py-2 bg-[#2147a8]/10 hover:bg-[#2147a8]/20 text-[#2147a8] rounded-lg text-xs sm:text-sm font-medium transition-colors flex items-center justify-center gap-1.5 sm:gap-2"
+                        className="mt-3 sm:mt-4 w-full px-3 sm:px-4 py-1.5 sm:py-2 bg-[#a0644c]/10 hover:bg-[#a0644c]/20 text-[#a0644c] rounded-lg text-xs sm:text-sm font-medium transition-colors flex items-center justify-center gap-1.5 sm:gap-2"
                       >
                         View All {blog.category || ''} Courses
                         <ChevronRightIcon className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
@@ -1115,12 +1115,12 @@ const BlogDetailPage = () => {
                     onClick={() => scrollToHeading(heading.id)}
                     className={`mb-1 flex w-full items-start gap-3 rounded-xl px-3 py-3 text-left transition-colors ${
                       isActive
-                        ? 'bg-[#2147a8]/10 text-[#2147a8]'
-                        : 'text-gray-700 hover:bg-gray-50 hover:text-[#2147a8]'
+                        ? 'bg-[#a0644c]/10 text-[#a0644c]'
+                        : 'text-gray-700 hover:bg-gray-50 hover:text-[#a0644c]'
                     }`}
                   >
                     <span className={`mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full text-[11px] font-bold ${
-                      isActive ? 'bg-[#2147a8] text-white' : 'bg-gray-100 text-gray-500'
+                      isActive ? 'bg-[#a0644c] text-white' : 'bg-gray-100 text-gray-500'
                     }`}>
                       {index + 1}
                     </span>
@@ -1165,7 +1165,7 @@ const BlogDetailPage = () => {
           font-weight: 700 !important;
           margin-top: 1.5em !important;
           margin-bottom: 0.75em !important;
-          color: #2147a8 !important;
+          color: #a0644c !important;
           line-height: 1.3 !important;
           scroll-margin-top: 80px !important;
         }
@@ -1229,18 +1229,18 @@ const BlogDetailPage = () => {
 
         /* Link styles */
         .blog-content-container a {
-          color: #2147a8 !important;
+          color: #a0644c !important;
           text-decoration: underline !important;
           transition: color 0.2s ease !important;
         }
 
         .blog-content-container a:hover {
-          color: #e8b53a !important;
+          color: #e8c6b5 !important;
         }
 
         /* Blockquote styles */
         .blog-content-container blockquote {
-          border-left: 4px solid #2147a8 !important;
+          border-left: 4px solid #a0644c !important;
           padding-left: 1.2em !important;
           margin: 1.2em 0 !important;
           font-style: italic !important;
@@ -1319,7 +1319,7 @@ const BlogDetailPage = () => {
           border-radius: 4px !important;
           font-family: 'Courier New', monospace !important;
           font-size: 0.9em !important;
-          color: #2147a8 !important;
+          color: #a0644c !important;
         }
 
         .blog-content-container pre {

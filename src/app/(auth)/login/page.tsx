@@ -88,7 +88,7 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#f7f9fc]">
+    <main className="relative min-h-screen overflow-hidden bg-[#fcf8f6]">
       {/* Background decorations */}
       <div
         aria-hidden="true"

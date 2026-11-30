@@ -46,7 +46,7 @@ const formatPeriod = (p: string, range: TrafficRange): string => {
 };
 
 const DEVICE_COLORS: Record<string, string> = {
-  mobile: '#2563eb',
+  mobile: '#bb8068',
   desktop: '#16a34a',
   tablet: '#ea580c',
 };
@@ -165,8 +165,8 @@ export default function TrafficStats() {
                   <AreaChart data={data.series} margin={{ top: 5, right: 8, left: -20, bottom: 0 }}>
                     <defs>
                       <linearGradient id="visitorsFill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#2563eb" stopOpacity={0.35} />
-                        <stop offset="100%" stopColor="#2563eb" stopOpacity={0} />
+                        <stop offset="0%" stopColor="#bb8068" stopOpacity={0.35} />
+                        <stop offset="100%" stopColor="#bb8068" stopOpacity={0} />
                       </linearGradient>
                       <linearGradient id="viewsFill" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stopColor="#16a34a" stopOpacity={0.25} />
@@ -184,7 +184,7 @@ export default function TrafficStats() {
                     <Tooltip labelFormatter={(l) => formatPeriod(String(l), range)} />
                     <Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
                     <Area type="monotone" dataKey="views" name="Total visits" stroke="#16a34a" strokeWidth={2} fill="url(#viewsFill)" />
-                    <Area type="monotone" dataKey="visitors" name="Unique visitors" stroke="#2563eb" strokeWidth={2} fill="url(#visitorsFill)" />
+                    <Area type="monotone" dataKey="visitors" name="Unique visitors" stroke="#bb8068" strokeWidth={2} fill="url(#visitorsFill)" />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>

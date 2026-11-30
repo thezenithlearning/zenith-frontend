@@ -197,7 +197,7 @@ const CategoryBlogPage = () => {
                       className="object-cover"
                     />
                   ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center">
+                    <div className="w-full h-full bg-gradient-to-br from-blue-400 to-blue-700 flex items-center justify-center">
                       <span className="text-white text-5xl font-bold">📄</span>
                     </div>
                   )}

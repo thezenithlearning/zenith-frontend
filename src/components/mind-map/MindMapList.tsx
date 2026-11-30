@@ -53,7 +53,7 @@ export default function MindMapList() {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by topic or title…"
             aria-label="Search mind maps"
-            className="w-full rounded-2xl border-0 bg-white py-4 pl-12 pr-4 text-sm text-slate-900 shadow-xl outline-none ring-2 ring-transparent focus:ring-[#f2c75c]"
+            className="w-full rounded-2xl border-0 bg-white py-4 pl-12 pr-4 text-sm text-slate-900 shadow-xl outline-none ring-2 ring-transparent focus:ring-[#f0d6c9]"
           />
         </div>
       </PublicHero>
@@ -82,7 +82,7 @@ export default function MindMapList() {
                     <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">{m.category?.name}</span>
                   </div>
                   <h2 className="mt-4 text-lg font-black leading-snug text-slate-900">
-                    <Link href={`/mind-maps/${m.slug}`} className="hover:text-[#2147a8]">
+                    <Link href={`/mind-maps/${m.slug}`} className="hover:text-[#a0644c]">
                       {m.title}
                     </Link>
                   </h2>

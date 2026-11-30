@@ -61,7 +61,7 @@ export default function Programs() {
             <Reveal key={program.title} delay={0.07 * i}>
               <Link
                 href={program.href}
-                className="group relative flex h-full min-h-[280px] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-1.5 hover:border-transparent hover:bg-brand-start hover:shadow-[0_28px_60px_-24px_rgba(12,29,74,0.6)]"
+                className="group relative flex h-full min-h-[280px] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-1.5 hover:border-transparent hover:bg-brand-start hover:shadow-[0_28px_60px_-24px_rgba(107, 63, 46,0.6)]"
               >
                 <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-start-soft text-brand-mid transition group-hover:bg-white/10 group-hover:text-accent">
                   <program.icon size={22} />

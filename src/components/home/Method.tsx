@@ -41,7 +41,7 @@ export default function Method() {
           />
           {STEPS.map((step, i) => (
             <Reveal key={step.n} delay={0.1 * i}>
-              <article className="group relative h-full rounded-3xl border border-slate-200 bg-white p-8 transition duration-300 hover:-translate-y-1 hover:border-brand-end/40 hover:shadow-[0_24px_50px_-24px_rgba(33,71,168,0.4)]">
+              <article className="group relative h-full rounded-3xl border border-slate-200 bg-white p-8 transition duration-300 hover:-translate-y-1 hover:border-brand-end/40 hover:shadow-[0_24px_50px_-24px_rgba(160, 100, 76,0.4)]">
                 <span className="font-display flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded-full bg-brand-start text-2xl text-accent ring-8 ring-surface-muted transition group-hover:bg-brand-mid">
                   {step.n}
                 </span>

@@ -10,13 +10,13 @@ const CategoryCard = ({ category }: CategoryCardProps) => {
   // Generate a gradient color based on category name
   const getGradientColor = (name: string) => {
     const colors = [
-      'from-blue-500 to-purple-600',
-      'from-green-500 to-indigo-600',
-      'from-red-500 to-pink-600',
-      'from-yellow-500 to-orange-600',
-      'from-indigo-500 to-blue-600',
-      'from-purple-500 to-pink-600',
-      'from-indigo-500 to-cyan-600',
+      'from-blue-500 to-blue-800',
+      'from-blue-400 to-blue-700',
+      'from-blue-600 to-blue-900',
+      'from-blue-300 to-blue-600',
+      'from-blue-500 to-blue-950',
+      'from-blue-400 to-blue-800',
+      'from-blue-700 to-blue-950',
     ];
     const index = name.length % colors.length;
     return colors[index];

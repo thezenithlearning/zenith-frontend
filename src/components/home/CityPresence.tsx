@@ -113,7 +113,7 @@ export default function CityPresence() {
                 <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-brand-mid" /> India, our home base
               </span>
               <span className="inline-flex items-center gap-2">
-                <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#c7d2ec]" /> Live online classes, wherever you are
+                <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#e8c6b5]" /> Live online classes, wherever you are
               </span>
             </figcaption>
           </figure>

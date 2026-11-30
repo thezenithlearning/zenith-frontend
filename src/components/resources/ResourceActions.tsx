@@ -167,7 +167,7 @@ export default function ResourceActions({
           type="button"
           disabled={busy !== null}
           onClick={() => onClick('view')}
-          className={`inline-flex items-center gap-2 rounded-xl border border-[#2147a8] font-bold text-[#2147a8] transition-colors hover:bg-blue-50 disabled:opacity-60 ${pad}`}
+          className={`inline-flex items-center gap-2 rounded-xl border border-[#a0644c] font-bold text-[#a0644c] transition-colors hover:bg-blue-50 disabled:opacity-60 ${pad}`}
         >
           {busy === 'view' ? <Loader2 className="h-4 w-4 animate-spin" /> : unlocked ? <Eye className="h-4 w-4" /> : <Lock className="h-4 w-4" />} View
         </button>
@@ -175,7 +175,7 @@ export default function ResourceActions({
           type="button"
           disabled={busy !== null}
           onClick={() => onClick('download')}
-          className={`inline-flex items-center gap-2 rounded-xl bg-[#2147a8] font-bold text-white transition-all hover:bg-[#1b3b8c] hover:shadow-md disabled:opacity-60 ${pad}`}
+          className={`inline-flex items-center gap-2 rounded-xl bg-[#a0644c] font-bold text-white transition-all hover:bg-[#87513d] hover:shadow-md disabled:opacity-60 ${pad}`}
         >
           {busy === 'download' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />} Download {fileLabel}
         </button>

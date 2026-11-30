@@ -55,7 +55,7 @@ export default function PyqList() {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by exam, year or title…"
             aria-label="Search PYQs"
-            className="w-full rounded-2xl border-0 bg-white py-4 pl-12 pr-4 text-sm text-slate-900 shadow-xl outline-none ring-2 ring-transparent focus:ring-[#f2c75c]"
+            className="w-full rounded-2xl border-0 bg-white py-4 pl-12 pr-4 text-sm text-slate-900 shadow-xl outline-none ring-2 ring-transparent focus:ring-[#f0d6c9]"
           />
         </div>
       </PublicHero>
@@ -82,12 +82,12 @@ export default function PyqList() {
                       <FileText className="h-6 w-6" />
                     </span>
                     <div className="flex flex-wrap justify-end gap-1.5">
-                      {p.year && <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-[#2147a8]">{p.year}</span>}
+                      {p.year && <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-[#a0644c]">{p.year}</span>}
                       <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">{p.category?.name}</span>
                     </div>
                   </div>
                   <h2 className="mt-4 text-lg font-black leading-snug text-slate-900">
-                    <Link href={`/pyqs/${p.slug}`} className="hover:text-[#2147a8]">
+                    <Link href={`/pyqs/${p.slug}`} className="hover:text-[#a0644c]">
                       {p.title}
                     </Link>
                   </h2>

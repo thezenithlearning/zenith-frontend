@@ -17,7 +17,7 @@ export default function ZenithMindset() {
           <div className="relative isolate overflow-hidden rounded-[2rem] bg-brand-start px-6 py-12 text-white sm:px-12 sm:py-16 lg:px-16">
             <div
               aria-hidden
-              className="absolute inset-0 -z-10 bg-[radial-gradient(700px_360px_at_100%_0%,#2147a8_0%,transparent_65%)]"
+              className="absolute inset-0 -z-10 bg-[radial-gradient(700px_360px_at_100%_0%,#a0644c_0%,transparent_65%)]"
             />
 
             <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_.85fr] lg:gap-16">

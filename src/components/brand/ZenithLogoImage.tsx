@@ -12,8 +12,8 @@ export default function ZenithLogoImage({
     <Image
       src="/zenith-logo.png"
       alt="Zenith Learning"
-      width={664}
-      height={453}
+      width={642}
+      height={287}
       unoptimized
       preload={preload}
       className={`block w-auto max-w-none ${className}`}

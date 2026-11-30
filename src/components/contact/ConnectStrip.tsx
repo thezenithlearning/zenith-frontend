@@ -19,7 +19,7 @@ export default function ConnectStrip() {
           <div className="relative isolate overflow-hidden rounded-[2rem] bg-brand-start px-6 py-10 text-white sm:px-12 sm:py-14">
             <div
               aria-hidden
-              className="absolute inset-0 -z-10 bg-[radial-gradient(700px_320px_at_90%_-10%,#2147a8_0%,transparent_65%)]"
+              className="absolute inset-0 -z-10 bg-[radial-gradient(700px_320px_at_90%_-10%,#a0644c_0%,transparent_65%)]"
             />
             <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr]">
               <div>

@@ -71,7 +71,7 @@ export default function FaqExplorer() {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search questions…"
             aria-label="Search FAQs"
-            className="w-full rounded-2xl border-0 bg-white py-4 pl-12 pr-4 text-sm text-slate-900 shadow-xl outline-none ring-2 ring-transparent focus:ring-[#f2c75c]"
+            className="w-full rounded-2xl border-0 bg-white py-4 pl-12 pr-4 text-sm text-slate-900 shadow-xl outline-none ring-2 ring-transparent focus:ring-[#f0d6c9]"
           />
         </div>
       </PublicHero>
@@ -94,7 +94,7 @@ export default function FaqExplorer() {
                   <li
                     key={faq._id}
                     className={`overflow-hidden rounded-2xl border bg-white transition-shadow ${
-                      open ? 'border-[#2147a8]/40 shadow-lg shadow-blue-900/5' : 'border-slate-200 hover:shadow-md'
+                      open ? 'border-[#a0644c]/40 shadow-lg shadow-blue-900/5' : 'border-slate-200 hover:shadow-md'
                     }`}
                   >
                     <h2>
@@ -107,13 +107,13 @@ export default function FaqExplorer() {
                       >
                         <span className="text-base font-bold text-slate-900">{faq.question}</span>
                         <ChevronDown
-                          className={`mt-1 h-5 w-5 shrink-0 text-[#2147a8] transition-transform ${open ? 'rotate-180' : ''}`}
+                          className={`mt-1 h-5 w-5 shrink-0 text-[#a0644c] transition-transform ${open ? 'rotate-180' : ''}`}
                         />
                       </button>
                     </h2>
                     <div id={`faq-${faq._id}`} hidden={!open} className="border-t border-slate-100 px-5 pb-5 pt-4 sm:px-6">
                       {faq.category && (
-                        <span className="mb-3 inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-[#2147a8]">
+                        <span className="mb-3 inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-[#a0644c]">
                           {faq.category.name}
                         </span>
                       )}

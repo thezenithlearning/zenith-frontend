@@ -15,11 +15,11 @@ export function PublicHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden bg-[#0a1a40] px-4 pb-14 pt-14 text-center text-white sm:pb-16 sm:pt-20">
-      <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-[#3b6fe0]/15 blur-3xl" />
+    <section className="relative overflow-hidden bg-[#4e2c20] px-4 pb-14 pt-14 text-center text-white sm:pb-16 sm:pt-20">
+      <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-[#bb8068]/15 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-28 -right-16 h-72 w-72 rounded-full bg-blue-400/10 blur-3xl" />
       <div className="relative mx-auto max-w-3xl">
-        <span className="text-xs font-bold uppercase tracking-[.2em] text-[#f2c75c]">{eyebrow}</span>
+        <span className="text-xs font-bold uppercase tracking-[.2em] text-[#f0d6c9]">{eyebrow}</span>
         <h1 className="mt-4 text-3xl font-black leading-tight sm:text-5xl">{title}</h1>
         <p className="mx-auto mt-4 max-w-2xl text-sm text-blue-50/70 sm:text-base">{text}</p>
         {children && <div className="mt-8">{children}</div>}
@@ -36,8 +36,8 @@ export function CategoryChips({ value, onChange }: { value: string; onChange: (s
   const chip = (active: boolean) =>
     `shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition-all ${
       active
-        ? 'border-[#2147a8] bg-[#2147a8] text-white shadow-md shadow-blue-900/10'
-        : 'border-slate-200 bg-white text-slate-600 hover:border-[#2147a8]/40 hover:text-[#2147a8]'
+        ? 'border-[#a0644c] bg-[#a0644c] text-white shadow-md shadow-blue-900/10'
+        : 'border-slate-200 bg-white text-slate-600 hover:border-[#a0644c]/40 hover:text-[#a0644c]'
     }`;
 
   return (
@@ -93,13 +93,13 @@ export function PublicPager({
   if (totalPages <= 1) return null;
   return (
     <div className="mt-10 flex items-center justify-center gap-3">
-      <button type="button" disabled={page <= 1} onClick={() => onPage(page - 1)} className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-[#2147a8] disabled:opacity-40">
+      <button type="button" disabled={page <= 1} onClick={() => onPage(page - 1)} className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-[#a0644c] disabled:opacity-40">
         Previous
       </button>
       <span className="text-sm text-slate-500">
         Page {page} of {totalPages}
       </span>
-      <button type="button" disabled={page >= totalPages} onClick={() => onPage(page + 1)} className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-[#2147a8] disabled:opacity-40">
+      <button type="button" disabled={page >= totalPages} onClick={() => onPage(page + 1)} className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-[#a0644c] disabled:opacity-40">
         Next
       </button>
     </div>

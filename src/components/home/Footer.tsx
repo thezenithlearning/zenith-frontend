@@ -59,7 +59,7 @@ const FooterColumn = ({
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-[#07153a] text-white">
+    <footer className="relative overflow-hidden bg-[#4e2c20] text-white">
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/70 to-transparent" />
 
       <div className="mx-auto max-w-7xl px-4 pb-10 pt-16 sm:px-6 lg:px-8">

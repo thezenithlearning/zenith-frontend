@@ -143,7 +143,7 @@ const BlogListingPage = () => {
           <p className="text-gray-600">Failed to load blog posts. Please try again later.</p>
           <button id="blog-blog-listing-retry-button"
             onClick={() => window.location.reload()}
-            className="mt-4 px-6 py-2 bg-[#2147a8] text-white rounded-lg hover:bg-[#0c1d4a] hover:shadow-lg hover:shadow-[#2147a8]/25 transition-all"
+            className="mt-4 px-6 py-2 bg-[#a0644c] text-white rounded-lg hover:bg-[#6b3f2e] hover:shadow-lg hover:shadow-[#a0644c]/25 transition-all"
           >
             Retry
           </button>
@@ -167,7 +167,7 @@ const BlogListingPage = () => {
                 onChange={(e) => {
                   setSearchTerm(e.target.value);
                 }}
-                className="w-full pl-12 pr-4 py-3.5 bg-white text-gray-900 placeholder-gray-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2147a8] transition-all shadow-sm border border-gray-200 text-sm"
+                className="w-full pl-12 pr-4 py-3.5 bg-white text-gray-900 placeholder-gray-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#a0644c] transition-all shadow-sm border border-gray-200 text-sm"
               />
               {searchTerm && (
                 <button id="blog-listing-clear-search-input-button"
@@ -195,7 +195,7 @@ const BlogListingPage = () => {
               }}
               className={`px-3 py-1.5 text-xs font-medium rounded-full transition-all ${
                 selectedCategory === ''
-                  ? 'bg-[#2147a8] text-white shadow-sm shadow-[#2147a8]/25'
+                  ? 'bg-[#a0644c] text-white shadow-sm shadow-[#a0644c]/25'
                   : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
               }`}
             >
@@ -210,7 +210,7 @@ const BlogListingPage = () => {
                 }}
                 className={`px-3 py-1.5 text-xs font-medium rounded-full transition-all ${
                   selectedCategory === category
-                    ? 'bg-[#2147a8] text-white shadow-sm shadow-[#2147a8]/25'
+                    ? 'bg-[#a0644c] text-white shadow-sm shadow-[#a0644c]/25'
                     : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
                 }`}
               >
@@ -289,7 +289,7 @@ const BlogListingPage = () => {
             {(searchTerm || selectedCategory) && (
               <button id="blog-blog-listing-clear-filters-button"
                 onClick={clearFilters}
-                className="mt-4 px-6 py-2 bg-[#2147a8] text-white rounded-lg hover:bg-[#0c1d4a] hover:shadow-lg hover:shadow-[#2147a8]/25 transition-all"
+                className="mt-4 px-6 py-2 bg-[#a0644c] text-white rounded-lg hover:bg-[#6b3f2e] hover:shadow-lg hover:shadow-[#a0644c]/25 transition-all"
               >
                 Clear Filters
               </button>
@@ -305,7 +305,7 @@ const BlogListingPage = () => {
                 <Link
                   key={blog._id}
                   href={`/blog/${blog.slug}`}
-                  className="group bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden hover:border-[#2147a8]/30"
+                  className="group bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden hover:border-[#a0644c]/30"
                 >
                   {/* Image with fixed aspect ratio like course cards */}
                   <div className="relative w-full pt-[56.25%] overflow-hidden">
@@ -320,21 +320,21 @@ const BlogListingPage = () => {
                         priority={false}
                       />
                     ) : (
-                      <div className="absolute inset-0 bg-[#2147a8] flex items-center justify-center">
+                      <div className="absolute inset-0 bg-[#a0644c] flex items-center justify-center">
                         <BookOpenIcon className="h-12 w-12 text-white/50" />
                       </div>
                     )}
                   </div>
 
                   <div className="p-5">
-                    <h2 className="text-lg font-semibold text-gray-900 group-hover:text-[#2147a8] transition-colors mb-2 line-clamp-2">
+                    <h2 className="text-lg font-semibold text-gray-900 group-hover:text-[#a0644c] transition-colors mb-2 line-clamp-2">
                       {blog.title}
                     </h2>
                     
                     <p className="text-sm text-gray-500 mb-2">
                       {truncatedDesc}
                       {isTruncated && (
-                        <span className="text-[#2147a8] font-medium ml-1 inline-block group-hover:text-[#e8b53a] transition-colors">
+                        <span className="text-[#a0644c] font-medium ml-1 inline-block group-hover:text-[#e8c6b5] transition-colors">
                           Read more
                         </span>
                       )}
@@ -381,7 +381,7 @@ const BlogListingPage = () => {
               <button id="blog-listing-previous-page-button"
                 onClick={() => handlePageChange(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="p-2 border border-gray-300 rounded-lg hover:bg-[#2147a8] hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors bg-white"
+                className="p-2 border border-gray-300 rounded-lg hover:bg-[#a0644c] hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors bg-white"
               >
                 <ChevronLeftIcon className="h-4 w-4" />
               </button>
@@ -391,7 +391,7 @@ const BlogListingPage = () => {
               <button id="blog-listing-next-page-button"
                 onClick={() => handlePageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="p-2 border border-gray-300 rounded-lg hover:bg-[#2147a8] hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors bg-white"
+                className="p-2 border border-gray-300 rounded-lg hover:bg-[#a0644c] hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors bg-white"
               >
                 <ChevronRightIcon className="h-4 w-4" />
               </button>

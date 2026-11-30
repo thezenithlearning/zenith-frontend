@@ -183,7 +183,7 @@ export default function Navbar() {
                         onMouseEnter={() => setActiveCategory(category)}
                         onFocus={() => setActiveCategory(category)}
                         className={`flex items-center justify-between gap-2 px-5 py-2.5 text-sm font-semibold transition-colors ${
-                          isActive ? "bg-white text-[#1b3b8c]" : "text-slate-700 hover:bg-white hover:text-[#1b3b8c]"
+                          isActive ? "bg-white text-[#87513d]" : "text-slate-700 hover:bg-white hover:text-[#87513d]"
                         }`}
                       >
                         {categoryLabel(category)}
@@ -202,14 +202,14 @@ export default function Navbar() {
                     <Link
                       key={course._id}
                       href={`/course/${course.slug}`}
-                      className="block py-2 text-sm leading-5 text-slate-700 transition-colors hover:text-[#1b3b8c]"
+                      className="block py-2 text-sm leading-5 text-slate-700 transition-colors hover:text-[#87513d]"
                     >
                       {course.title}
                     </Link>
                   ))}
                   <Link
                     href={`/course/category/${selectedGroup[0].toLowerCase()}`}
-                    className="mt-2 inline-flex items-center gap-1 text-xs font-black text-[#1b3b8c]"
+                    className="mt-2 inline-flex items-center gap-1 text-xs font-black text-[#87513d]"
                   >
                     View all {categoryLabel(selectedGroup[0])} courses <ArrowRight size={13} />
                   </Link>
@@ -270,7 +270,7 @@ export default function Navbar() {
               href={link.href}
               aria-current={isActiveLink(pathname, link.href) ? "page" : undefined}
               onClick={() => setMobileOpen(false)}
-              className={`block border-b border-slate-100 px-3 py-3 font-semibold ${isActiveLink(pathname, link.href) ? "bg-blue-50 text-[#1b3b8c]" : "text-slate-700 hover:bg-slate-50 hover:text-[#1b3b8c]"}`}
+              className={`block border-b border-slate-100 px-3 py-3 font-semibold ${isActiveLink(pathname, link.href) ? "bg-blue-50 text-[#87513d]" : "text-slate-700 hover:bg-slate-50 hover:text-[#87513d]"}`}
             >
               {link.label}
             </Link>

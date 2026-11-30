@@ -15,7 +15,7 @@ export default function MindMapDetail({ slug }: { slug: string }) {
   if (isLoading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-[#2147a8]" />
+        <Loader2 className="h-8 w-8 animate-spin text-[#a0644c]" />
       </div>
     );
   }
@@ -25,7 +25,7 @@ export default function MindMapDetail({ slug }: { slug: string }) {
       <div className="mx-auto max-w-xl px-4 py-24">
         <EmptyState title="Mind map not found" text="This mind map may have been removed or is not published yet." />
         <div className="mt-6 text-center">
-          <Link href="/mind-maps" className="font-semibold text-[#2147a8] hover:underline">
+          <Link href="/mind-maps" className="font-semibold text-[#a0644c] hover:underline">
             Browse all mind maps
           </Link>
         </div>
@@ -36,18 +36,18 @@ export default function MindMapDetail({ slug }: { slug: string }) {
   return (
     <main className="bg-slate-50 px-4 py-10 sm:py-16">
       <div className="mx-auto max-w-3xl">
-        <Link href="/mind-maps" className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-[#2147a8]">
+        <Link href="/mind-maps" className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-[#a0644c]">
           <ArrowLeft className="h-4 w-4" /> All mind maps
         </Link>
 
         <article className="mt-4 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-blue-900/5">
-          <div className="flex items-start gap-4 bg-[#0a1a40] px-6 py-8 text-white sm:px-10">
+          <div className="flex items-start gap-4 bg-[#4e2c20] px-6 py-8 text-white sm:px-10">
             <span className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/10 sm:flex">
-              <Network className="h-7 w-7 text-[#f2c75c]" />
+              <Network className="h-7 w-7 text-[#f0d6c9]" />
             </span>
             <div>
               <div className="flex flex-wrap gap-2 text-xs font-semibold">
-                <span className="rounded-full bg-white/10 px-3 py-1 text-[#f2c75c]">{mindMap.category?.name}</span>
+                <span className="rounded-full bg-white/10 px-3 py-1 text-[#f0d6c9]">{mindMap.category?.name}</span>
                 {mindMap.topic && <span className="rounded-full bg-white/10 px-3 py-1">{mindMap.topic}</span>}
               </div>
               <h1 className="mt-3 text-2xl font-black leading-tight sm:text-3xl">{mindMap.title}</h1>

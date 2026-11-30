@@ -14,7 +14,7 @@ export default function NotFound() {
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 overflow-hidden"
       >
-        <div className="absolute -left-32 -top-32 h-80 w-80 rounded-full bg-violet-100 blur-3xl sm:h-96 sm:w-96" />
+        <div className="absolute -left-32 -top-32 h-80 w-80 rounded-full bg-blue-100 blur-3xl sm:h-96 sm:w-96" />
 
         <div className="absolute -bottom-40 -right-32 h-96 w-96 rounded-full bg-indigo-100 blur-3xl sm:h-[28rem] sm:w-[28rem]" />
 
@@ -27,7 +27,7 @@ export default function NotFound() {
         {/* Animation */}
         <div className="order-1 flex min-h-0 items-center justify-center lg:order-2">
           <div className="relative">
-            <div className="absolute inset-8 rounded-full bg-gradient-to-br from-indigo-200 to-violet-200 blur-3xl" />
+            <div className="absolute inset-8 rounded-full bg-gradient-to-br from-indigo-200 to-blue-300 blur-3xl" />
 
             <div className="relative h-[220px] w-[220px] xs:h-[250px] xs:w-[250px] sm:h-[320px] sm:w-[320px] lg:h-[420px] lg:w-[420px]">
               <DotLottieReact
@@ -54,7 +54,7 @@ export default function NotFound() {
           <h1 className="break-words text-3xl font-bold leading-[1.15] tracking-tight text-slate-950 sm:text-4xl lg:text-5xl xl:text-6xl">
             Well, this is awkward.
 
-            <span className="mt-1 block bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
+            <span className="mt-1 block bg-gradient-to-r from-indigo-600 to-blue-400 bg-clip-text text-transparent">
               You landed on the wrong page.
             </span>
           </h1>

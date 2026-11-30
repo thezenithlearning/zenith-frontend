@@ -30,7 +30,7 @@ import { useGetDashboardStatsQuery } from '../../features/dashboard/api/dashboar
 import { getApiErrorMessage } from '../../lib/apiError';
 
 const COLORS = {
-  blue: '#2563eb',
+  blue: '#bb8068',
   green: '#16a34a',
   purple: '#9333ea',
   orange: '#ea580c',

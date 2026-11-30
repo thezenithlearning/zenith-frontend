@@ -3,37 +3,79 @@
 
 /* ==========================================================================
    Zenith Learning theme tokens (Tailwind v4 @theme)
-   Primary gradient: deep navy -> royal blue, with a gold accent
+   Palette built from two brand colours:
+     Terracotta (primary)  #BB8068  -> brand-end, blue-500
+     Soft Peach (secondary) #E8C6B5 -> accent, blue-300
+   Text and dark sections use deeper shades of the terracotta so white text
+   and body copy stay readable (#BB8068 with white text is only 3.3:1).
    Exposes: text/bg/border/from/to/via-brand-start | brand-end | brand-mid
    ========================================================================== */
 @theme {
-  --color-brand-start: #0c1d4a;
-  --color-brand-mid: #2147a8;
-  --color-brand-end: #3b6fe0;
+  --color-brand-start: #6b3f2e;  /* deep terracotta: headings, dark sections (8.8:1 with white) */
+  --color-brand-mid: #a0644c;    /* terracotta: buttons, links (4.8:1 with white) */
+  --color-brand-end: #bb8068;    /* primary terracotta */
 
-  --color-brand-start-dark: #07153a;
-  --color-brand-end-dark: #2a55c4;
+  --color-brand-start-dark: #4e2c20;
+  --color-brand-end-dark: #87513d;
 
-  --color-accent: #e8b53a;
-  --color-accent-soft: #fdf4dc;
-  --color-accent-dark: #9a6f0b;
+  --color-accent: #e8c6b5;       /* soft peach */
+  --color-accent-soft: #f8ece5;
+  --color-accent-dark: #87513d;
 
   --font-display: var(--font-fraunces), Georgia, serif;
 
   /* Tinted surfaces for subtle brand backgrounds */
-  --color-brand-start-soft: #eaf0ff;
-  --color-brand-end-soft: #f3f6ff;
+  --color-brand-start-soft: #f8ede7;
+  --color-brand-end-soft: #fcf6f2;
 
   /* Semantic surface tokens used instead of raw gray/slate/white utilities
      in a few components. Light-only. */
   --color-surface: #ffffff;
-  --color-surface-muted: #f7f8fc;
-  --color-surface-sunken: #edf0f8;
-  --color-ink: #0c1d4a;
-  --color-ink-muted: #4b5b7b;
-  --color-ink-faint: #94a3b8;
-  --color-line: #e2e8f0;
-  --color-line-soft: #f1f5f9;
+  --color-surface-muted: #fbf7f4;
+  --color-surface-sunken: #f3e9e3;
+  --color-ink: #4e2c20;
+  --color-ink-muted: #6e5a52;
+  --color-ink-faint: #a8968e;
+  --color-line: #eadfd8;
+  --color-line-soft: #f5eeea;
+
+  /* Tailwind's blue / indigo / sky scales are repointed at a terracotta scale,
+     so every bg-blue-600, text-indigo-700, ring-sky-500 etc. follows the brand. */
+  --color-blue-50: #fbf4f0;
+  --color-blue-100: #f6e7df;
+  --color-blue-200: #f0d9cd;
+  --color-blue-300: #e8c6b5;
+  --color-blue-400: #d29d84;
+  --color-blue-500: #bb8068;
+  --color-blue-600: #a0644c;
+  --color-blue-700: #87513d;
+  --color-blue-800: #6b3f2e;
+  --color-blue-900: #573226;
+  --color-blue-950: #3a2019;
+
+  --color-indigo-50: #fbf4f0;
+  --color-indigo-100: #f6e7df;
+  --color-indigo-200: #f0d9cd;
+  --color-indigo-300: #e8c6b5;
+  --color-indigo-400: #d29d84;
+  --color-indigo-500: #bb8068;
+  --color-indigo-600: #a0644c;
+  --color-indigo-700: #87513d;
+  --color-indigo-800: #6b3f2e;
+  --color-indigo-900: #573226;
+  --color-indigo-950: #3a2019;
+
+  --color-sky-50: #fbf4f0;
+  --color-sky-100: #f6e7df;
+  --color-sky-200: #f0d9cd;
+  --color-sky-300: #e8c6b5;
+  --color-sky-400: #d29d84;
+  --color-sky-500: #bb8068;
+  --color-sky-600: #a0644c;
+  --color-sky-700: #87513d;
+  --color-sky-800: #6b3f2e;
+  --color-sky-900: #573226;
+  --color-sky-950: #3a2019;
 }
 
 /* Reusable brand gradient utilities so components never hardcode hex values */
@@ -73,7 +115,7 @@
 }
 .btn-brand:hover {
   filter: saturate(1.08) brightness(1.03);
-  box-shadow: 0 10px 24px -8px rgba(33,71,168, 0.45);
+  box-shadow: 0 10px 24px -8px rgba(160, 100, 76, 0.45);
   transform: translateY(-1px);
 }
 
@@ -350,7 +392,7 @@ article {
 .seo-content-section blockquote {
   margin-top: 1.5rem;
   margin-bottom: 1.5rem;
-  border-left: 4px solid #e8b53a;
+  border-left: 4px solid #e8c6b5;
   padding-left: 1rem;
   font-style: italic;
   color: #475569;
@@ -361,13 +403,13 @@ article {
   display: inline-block;
   font-size: 0.9375rem;
   font-weight: 600;
-  color: #2147a8;
+  color: #a0644c;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .seo-content-section .seo-cta:hover {
-  color: #0c1d4a;
+  color: #6b3f2e;
   text-decoration: underline;
 }
 
@@ -413,7 +455,7 @@ article {
 .cms-content h2 {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #2147a8;
+  color: #a0644c;
   margin: 1.5rem 0 0.75rem;
   line-height: 1.3;
 }
@@ -433,11 +475,11 @@ article {
   margin: 0 0 1.1rem;
 }
 .cms-content a {
-  color: #2147a8;
+  color: #a0644c;
   text-decoration: underline;
 }
 .cms-content a:hover {
-  color: #0c1d4a;
+  color: #6b3f2e;
 }
 .cms-content ul,
 .cms-content ol {
@@ -454,7 +496,7 @@ article {
   margin-bottom: 0.35rem;
 }
 .cms-content blockquote {
-  border-left: 4px solid #e8b53a;
+  border-left: 4px solid #e8c6b5;
   padding: 0.25rem 0 0.25rem 1rem;
   margin: 1.25rem 0;
   font-style: italic;
@@ -486,7 +528,7 @@ article {
   min-width: 480px;
 }
 .cms-content thead {
-  background-image: linear-gradient(120deg, #2147a8 0%, #e8b53a 100%);
+  background-image: linear-gradient(120deg, #a0644c 0%, #e8c6b5 100%);
 }
 .cms-content thead th {
   color: #ffffff;
@@ -498,12 +540,12 @@ article {
 }
 .cms-content td {
   padding: 0.625rem 1rem;
-  border-bottom: 1px solid #e5f0fa;
-  border-right: 1px solid #e5f0fa;
+  border-bottom: 1px solid #f3e4dc;
+  border-right: 1px solid #f3e4dc;
   vertical-align: top;
 }
 .cms-content tbody tr:nth-child(even) {
-  background-color: #f0f7ff;
+  background-color: #fbf4f0;
 }
 
 /* src/app/globals.css */

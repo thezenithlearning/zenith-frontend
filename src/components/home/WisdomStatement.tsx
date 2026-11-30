@@ -7,7 +7,7 @@ export default function WisdomStatement() {
     <section aria-label="The Zenith Philosophy" className="relative isolate overflow-hidden bg-brand-start text-white">
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(800px_400px_at_0%_0%,#1a3a8f_0%,transparent_65%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(800px_400px_at_0%_0%,#87513d_0%,transparent_65%)]"
       />
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/50 to-transparent" />
 

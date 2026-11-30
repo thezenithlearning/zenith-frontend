@@ -25,8 +25,8 @@ export default function Hero() {
     <section className="relative isolate overflow-hidden bg-brand-start text-white">
       {/* Backdrop: layered peaks, grid and a gold glow */}
       <div aria-hidden className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-[radial-gradient(1200px_600px_at_80%_-10%,#2147a8_0%,transparent_60%)]" />
-        <div className="absolute -bottom-24 left-1/2 h-72 w-[140%] -translate-x-1/2 bg-[#07153a] opacity-70 [clip-path:polygon(0_100%,18%_35%,30%_62%,46%_18%,62%_58%,78%_30%,100%_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(1200px_600px_at_80%_-10%,#a0644c_0%,transparent_60%)]" />
+        <div className="absolute -bottom-24 left-1/2 h-72 w-[140%] -translate-x-1/2 bg-[#4e2c20] opacity-70 [clip-path:polygon(0_100%,18%_35%,30%_62%,46%_18%,62%_58%,78%_30%,100%_100%)]" />
         <div
           className="absolute inset-0 opacity-[0.07]"
           style={{

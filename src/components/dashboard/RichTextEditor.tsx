@@ -356,7 +356,7 @@ export default function RichTextEditor({
         .qf-editor-surface ol { list-style: decimal; padding-left: 1.5rem; margin: .75em 0; }
         .qf-editor-surface blockquote { border-left: 4px solid #bfdbfe; padding: .75rem 1rem; margin: 1rem 0; background: #eff6ff; color: #374151; }
         .qf-editor-surface pre { white-space: pre-wrap; background: #111827; color: #f9fafb; padding: 1rem; border-radius: .75rem; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-        .qf-editor-surface a { color: #2563eb; text-decoration: underline; }
+        .qf-editor-surface a { color: #bb8068; text-decoration: underline; }
         .qf-editor-surface figure { margin: 1.25rem 0; }
         .qf-editor-surface figcaption { color: #6b7280; text-align: center; font-size: .875rem; margin-top: .4rem; }
         .qf-editor-surface table { width: 100%; border-collapse: collapse; margin: 1rem 0; }

@@ -47,7 +47,7 @@ export default function CategoriesPage() {
               href={`/blog/category/${category.slug}`}
               className="block group"
             >
-              <div className="relative overflow-hidden rounded-xl shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 bg-gradient-to-br from-blue-500 to-purple-600 p-6 h-48 flex flex-col justify-between">
+              <div className="relative overflow-hidden rounded-xl shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 bg-gradient-to-br from-blue-500 to-blue-800 p-6 h-48 flex flex-col justify-between">
                 <div className="text-white">
                   <h3 className="text-xl font-bold mb-1 group-hover:underline">
                     {category.name}

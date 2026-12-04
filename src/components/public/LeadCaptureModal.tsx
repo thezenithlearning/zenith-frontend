@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Loader2, Lock, X } from 'lucide-react';
 
 export interface LeadValues {
@@ -46,16 +47,19 @@ export function LeadForm({
   onSubmit: (values: LeadValues) => Promise<void>;
   note?: string;
 }) {
-  const [values, setValues] = useState<LeadValues>({ name: '', email: '', phone: '' });
+  // Only mounted after a click (inside the open modal), so localStorage is available here.
+  const [values, setValues] = useState<LeadValues>(() => {
+    const saved = loadSavedLead();
+    return { name: saved.name ?? '', email: saved.email ?? '', phone: saved.phone ?? '' };
+  });
   const [errors, setErrors] = useState<Partial<Record<keyof LeadValues, string>>>({});
   const [serverError, setServerError] = useState('');
   const [busy, setBusy] = useState(false);
   const firstRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const saved = loadSavedLead();
-    setValues((v) => ({ name: saved.name ?? v.name, email: saved.email ?? v.email, phone: saved.phone ?? v.phone }));
-    firstRef.current?.focus();
+    // preventScroll: focusing must not scroll the page behind the modal.
+    firstRef.current?.focus({ preventScroll: true });
   }, []);
 
   const submit = async (e: React.FormEvent) => {
@@ -148,30 +152,43 @@ export default function LeadCaptureModal({
   cta: string;
   onSubmit: (values: LeadValues) => Promise<void>;
 }) {
+  // Callers pass a new onClose every render; keep the latest in a ref so the
+  // effect below runs only when the modal opens/closes, not on every render.
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onCloseRef.current();
     document.addEventListener('keydown', onKey);
-    const prev = document.body.style.overflow;
+    // Lock page scroll, padding for the removed scrollbar so the page doesn't shift sideways.
+    const { overflow, paddingRight } = document.body.style;
+    const scrollbar = window.innerWidth - document.documentElement.clientWidth;
     document.body.style.overflow = 'hidden';
+    if (scrollbar > 0) document.body.style.paddingRight = `${scrollbar}px`;
     return () => {
       document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = prev;
+      document.body.style.overflow = overflow;
+      document.body.style.paddingRight = paddingRight;
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
 
-  return (
+  // Portal to <body>: the resource cards lift on hover (CSS transform), and a
+  // transformed ancestor would trap this "fixed" overlay inside the card.
+  return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex items-end justify-center bg-slate-950/60 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-slate-950/60 p-4 backdrop-blur-sm"
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="lead-modal-title"
-        className="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-t-3xl bg-white p-6 shadow-2xl sm:rounded-3xl sm:p-8"
+        className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl sm:p-8"
       >
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
@@ -191,6 +208,7 @@ export default function LeadCaptureModal({
         </div>
         <LeadForm cta={cta} onSubmit={onSubmit} />
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

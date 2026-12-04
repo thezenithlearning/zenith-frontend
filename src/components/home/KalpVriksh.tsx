@@ -53,6 +53,9 @@ const fruitLabel = (title: string) => {
   return first.length > 7 ? `${first.slice(0, 6)}…` : first;
 };
 
+/** Capitalises the first letter of each word for display ("biology" → "Biology"); leaves acronyms like "IB" as they are. */
+const titleCase = (text: string) => text.replace(/(^|\s)(\S)/g, (_, space: string, letter: string) => space + letter.toUpperCase());
+
 const priceText = (course: CourseCardData) => {
   const original = Number(course.price ?? 0);
   const discounted = Number(course.discountedPrice ?? 0);
@@ -204,7 +207,7 @@ export default function KalpVriksh() {
                   {/* ---------- Preview card ---------- */}
                   <div aria-live="polite" className="flex min-h-72 flex-col justify-between rounded-2xl border border-gray-200 bg-white p-5 sm:p-6">
                     <div>
-                      <span className="inline-block rounded-full bg-red-50 px-2.5 py-0.5 text-xs text-red-700">{active.branch}</span>
+                      <span className="inline-block rounded-full bg-red-50 px-2.5 py-0.5 text-xs text-red-700">{titleCase(active.branch)}</span>
                       <p className="mt-2.5 font-display text-2xl leading-snug">{active.course.title}</p>
                       {(active.course.subCategory || active.course.heroHeadline) && (
                         <p className="mt-0.5 text-xs text-gray-500">{active.course.subCategory || active.course.heroHeadline}</p>
@@ -235,7 +238,7 @@ export default function KalpVriksh() {
                 <div className="mt-6 grid gap-4 border-t border-gray-200 pt-6 sm:grid-cols-2 lg:grid-cols-3">
                   {branches.map(branch => (
                     <div key={branch.name}>
-                      <p className="mb-1.5 text-xs text-gray-500">{branch.name}</p>
+                      <p className="mb-1.5 text-xs text-gray-500">{titleCase(branch.name)}</p>
                       {branch.items.map(course => {
                         const on = course._id === active.course._id;
                         return (

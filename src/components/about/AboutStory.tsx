@@ -1,9 +1,34 @@
 import type { LucideIcon } from "lucide-react";
-import { Eye, Globe2, HeartHandshake, Infinity as InfinityIcon, MessageCircle, Quote, Route, Target } from "lucide-react";
+import {
+  BookOpen,
+  Eye,
+  Globe2,
+  HeartHandshake,
+  Infinity as InfinityIcon,
+  Lightbulb,
+  MessageCircle,
+  MountainSnow,
+  Quote,
+  Route,
+  Sprout,
+  Target,
+} from "lucide-react";
 
 import { Reveal } from "@/components/home/ui";
 
 /* ---------------------------------------------------------------- content */
+
+const SHLOKA = {
+  lines: ["सरस्वति नमस्तुभ्यं वरदे कामरूपिणि ।", "विद्यारम्भं करिष्यामि सिद्धिर्भवतु मे सदा ॥"],
+  meaning:
+    "Salutations to Goddess Saraswati, the giver of boons who fulfils every wish. As I begin my learning, may I always be blessed with success.",
+};
+
+const STORY = [
+  "Long before Sustainable Literacy had a name, it was a childhood dream shared by two future educators who had not yet met.",
+  "When Yamini was in Grade 4, she spent her afternoons playing “teacher-teacher” after school, dreaming of the day she would build her own educational institute. Around the same time, in Grade 5, Rishabh was discovering his love for words: writing as a hobby and helping his mother teach neighbourhood tuitions.",
+  "Years later, their paths crossed. Both stepped into the world of education as full-time teachers and mentors, sharing the exact same calling. Through years of hands-on teaching, they realised a fundamental truth: every child is different. True, lasting literacy isn’t achieved by forcing every student into the same mould. It happens when we meet each child exactly where they stand and help them climb, step by step, ladder by ladder.",
+];
 
 const STATS = [
   { value: "2017", label: "Teaching since" },
@@ -27,29 +52,85 @@ const TAG_STYLE: Record<Tag, { label: string; className: string }> = {
   mission: { label: "Mission", className: "bg-accent text-brand-start" },
 };
 
-const MILESTONES: { eyebrow: string; title: string; lines: { tag: Tag; text: string }[]; peak?: boolean }[] = [
+const MILESTONES: {
+  icon: LucideIcon;
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  points: { tag: Tag; label: string; text: string }[];
+  peak?: boolean;
+}[] = [
   {
-    eyebrow: "Milestone 1 · Childhood",
+    icon: Sprout,
+    eyebrow: "Milestone 1 · Childhood dreams",
     title: "The childhood sparks",
-    lines: [
-      { tag: "yamini", text: "Grade 4 games of “teacher-teacher”." },
-      { tag: "rishabh", text: "Grade 5, helping his mother teach tuitions." },
+    subtitle: "Where the seeds were planted",
+    points: [
+      {
+        tag: "yamini",
+        label: "Yamini’s vision",
+        text: "In Grade 4, after-school games of “teacher-teacher” sparked a lifelong ambition to create a nurturing space for learning.",
+      },
+      {
+        tag: "rishabh",
+        label: "Rishabh’s foundation",
+        text: "Beginning in Grade 5, assisting his mother with tuition and nurturing a passion for writing laid the groundwork for mentoring young minds.",
+      },
     ],
   },
   {
+    icon: BookOpen,
     eyebrow: "Milestone 2 · 2017",
     title: "Stepping into the classroom",
-    lines: [{ tag: "together", text: "Both became full-time educators and saw rigid methods leave learners behind." }],
+    subtitle: "Turning passion into profession",
+    points: [
+      {
+        tag: "together",
+        label: "The beginning of a calling",
+        text: "Both Yamini and Rishabh officially began their full-time careers as educators, teachers and mentors.",
+      },
+      {
+        tag: "together",
+        label: "Hands-on experience",
+        text: "Working closely with diverse learners, they observed first-hand how traditional, rigid teaching methods often leave unique learners behind.",
+      },
+    ],
   },
   {
+    icon: Lightbulb,
     eyebrow: "Milestone 3 · The evolution",
     title: "Conceiving Sustainable Literacy",
-    lines: [{ tag: "together", text: "The ladder-by-ladder method: assess, then build a personal path." }],
+    subtitle: "Custom-made education for every kid",
+    points: [
+      {
+        tag: "together",
+        label: "A shared realisation",
+        text: "As their teaching evolved, Yamini and Rishabh joined forces to solve a core problem: how to make education truly personal and lasting.",
+      },
+      {
+        tag: "together",
+        label: "The “ladder-by-ladder” method",
+        text: "They conceived Sustainable Literacy, a custom-made educational model designed to assess where each child stands today and build a personalised path forward.",
+      },
+    ],
   },
   {
-    eyebrow: "Milestone 4 · Today and beyond",
+    icon: MountainSnow,
+    eyebrow: "Milestone 4 · Today & beyond",
     title: "Reaching the Zenith",
-    lines: [{ tag: "mission", text: "Every student climbs to their personal peak." }],
+    subtitle: "Elevating every learner to their peak",
+    points: [
+      {
+        tag: "mission",
+        label: "Empowered growth",
+        text: "Today, Sustainable Literacy stands for education that builds deep confidence, independent thinking and sustainable academic growth.",
+      },
+      {
+        tag: "mission",
+        label: "Our final destination: Zenith",
+        text: "Our mission continues until every student we mentor reaches their highest potential, their personal Zenith, equipped with knowledge that lasts a lifetime.",
+      },
+    ],
     peak: true,
   },
 ];
@@ -67,17 +148,17 @@ const FOUNDERS: {
     name: "Yamini",
     initial: "Y",
     photo: "https://media.thezenithlearning.com/uploads/yamini-man--67655092-1fdd-4729-abfb-4145d6fe46b8.jpeg",
-    role: "Co-founder, educator, and mentor",
+    role: "Co-founder, educator and mentor",
     headline: "Helping every child feel understood",
     tone: "bg-brand-start-soft text-brand-mid",
     sections: [
       {
         title: "Where it began",
-        text: "As a Grade 4 student, her favourite pastime was playing “teacher-teacher” after school, a game that planted the dream of building her own institute.",
+        text: "Yamini’s journey as an educator began long before she ever stepped into a formal classroom. As a Grade 4 student, her favourite pastime was playing “teacher-teacher” after school, a childhood game that quietly planted the seed for her dream of building her own educational institute.",
       },
       {
         title: "In the classroom",
-        text: "Teaching full-time since 2017, she has dedicated herself to understanding the unique learning style of every student she meets.",
+        text: "Since starting her full-time teaching career in 2017, Yamini has dedicated herself to understanding the unique learning style of every student she meets.",
       },
       {
         title: "What she believes",
@@ -90,21 +171,21 @@ const FOUNDERS: {
     name: "Rishabh",
     initial: "R",
     photo: "https://media.thezenithlearning.com/uploads/rishab--e3846604-974f-444c-92b2-aed27e424f40.jpeg",
-    role: "Co-founder, educator, and content strategist",
+    role: "Co-founder, educator and content strategist",
     headline: "A storyteller who builds learning paths",
     tone: "bg-accent-soft text-accent-dark",
     sections: [
       {
         title: "Where it began",
-        text: "From Grade 5 he spent afternoons writing and helping his mother teach neighbourhood tuitions, learning how patience and clear communication transform a student's confidence.",
+        text: "Rishabh discovered the joy of sharing knowledge early on. Starting in Grade 5, he spent his afternoons writing as a hobby and helping his mother teach neighbourhood tuitions, learning first-hand how patience and clear communication can transform a student’s confidence.",
       },
       {
         title: "In the classroom",
-        text: "Entering education full-time in 2017, he combined his passion for storytelling with structured mentorship.",
+        text: "Entering the education profession full-time in 2017, Rishabh combined his passion for storytelling with structured mentorship.",
       },
       {
-        title: "At Zenith Learning",
-        text: "He crafts custom learning paths that meet each child where they are and guide them, ladder by ladder, toward their Zenith.",
+        title: "What he does today",
+        text: "At Sustainable Literacy, he focuses on crafting custom learning paths that meet each child exactly where they are and guide them, ladder by ladder, toward their Zenith.",
       },
     ],
   },
@@ -118,6 +199,29 @@ function Eyebrow({ children, className = "" }: { children: React.ReactNode; clas
       <span aria-hidden className="h-px w-8 bg-current opacity-60" />
       {children}
     </p>
+  );
+}
+
+/** Mango-leaf toran (festive doorway garland): a rope with hanging leaves and marigolds, tiled across the full width. */
+function Toran() {
+  return (
+    <svg aria-hidden className="block h-14 w-full" preserveAspectRatio="none">
+      <defs>
+        <pattern id="mango-toran" width="56" height="56" patternUnits="userSpaceOnUse">
+          {/* leaf */}
+          <path d="M28 7 C39 18 39 35 28 52 C17 35 17 18 28 7 Z" fill="#5f8a3a" />
+          <path d="M28 7 C33 20 33 37 28 52" fill="none" stroke="#86b05a" strokeWidth="1.2" />
+          <path d="M28 10 V50" stroke="#3f6526" strokeWidth="0.9" />
+          {/* marigold between leaves */}
+          <circle cx="0" cy="8" r="6.5" fill="#f2a93b" />
+          <circle cx="56" cy="8" r="6.5" fill="#f2a93b" />
+          <circle cx="0" cy="8" r="3" fill="#e07b1a" />
+          <circle cx="56" cy="8" r="3" fill="#e07b1a" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="56" fill="url(#mango-toran)" />
+      <rect width="100%" height="3" y="6.5" fill="#a0644c" opacity="0.55" />
+    </svg>
   );
 }
 
@@ -192,21 +296,63 @@ function RoadMap() {
 export default function AboutStory() {
   return (
     <>
+      {/* ---------- Saraswati shloka under a mango toran ---------- */}
+      <section aria-label="Saraswati Vandana" className="bg-accent-soft">
+        <Toran />
+        <div className="mx-auto max-w-3xl px-5 pb-10 pt-6 text-center sm:px-8">
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-accent-dark">Saraswati Vandana</p>
+          <blockquote lang="sa" className="mt-4 text-xl font-semibold leading-relaxed text-brand-start sm:text-2xl">
+            {SHLOKA.lines.map(line => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
+          </blockquote>
+          <p className="mx-auto mt-4 max-w-xl text-sm italic leading-6 text-ink-muted">{SHLOKA.meaning}</p>
+        </div>
+      </section>
+
       {/* ---------- Story intro ---------- */}
       <section className="relative overflow-hidden bg-surface-muted">
         <div aria-hidden className="absolute -right-40 -top-40 h-[30rem] w-[30rem] rounded-full bg-brand-start-soft blur-3xl" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 pb-12 pt-16 sm:px-8 sm:pt-24 lg:grid-cols-[1.4fr_1fr]">
           <Reveal>
             <Eyebrow>About · Our story</Eyebrow>
-            <h1 className="font-display mt-5 text-5xl font-medium leading-[1.05] tracking-tight text-brand-start sm:text-6xl">Our story</h1>
+            <h1 className="font-display mt-5 text-5xl font-medium leading-[1.05] tracking-tight text-brand-start sm:text-6xl">
+              Every child deserves their own <span className="italic text-brand-mid">ladder</span>
+            </h1>
             <p className="font-display mt-4 text-2xl italic text-brand-mid sm:text-3xl">Every child&apos;s path. Every child&apos;s pace.</p>
             <p className="mt-6 max-w-xl text-lg leading-8 text-ink-muted">
-              Zenith Learning is built on Sustainable Literacy, a personalised education model founded by two educators, Yamini and Rishabh. We assess where each child
-              stands today and build a custom path forward, so learning lasts beyond the next exam.
+              At Sustainable Literacy, we believe education is never one-size-fits-all. Zenith Learning is built on this personalised model, founded by two
+              educators, Yamini and Rishabh.
+            </p>
+            <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-accent bg-white px-4 py-2 text-sm font-semibold text-brand-start">
+              <span aria-hidden className="h-2 w-2 rounded-full bg-brand-end" />
+              Hands on. Minds on.
             </p>
           </Reveal>
           <Reveal delay={0.1}>
             <LadderArt />
+          </Reveal>
+        </div>
+
+        {/* ---------- Full story ---------- */}
+        <div className="relative mx-auto max-w-7xl px-5 pb-12 sm:px-8">
+          <Reveal>
+            <div className="grid gap-8 rounded-3xl border border-line bg-white p-7 shadow-sm sm:p-10 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-14">
+              <div>
+                <Eyebrow>How it began</Eyebrow>
+                <p className="font-display mt-4 text-2xl font-medium leading-snug text-brand-start">A dream shared by two educators who had not yet met.</p>
+              </div>
+              <div className="space-y-5 text-[17px] leading-8 text-ink-muted">
+                {STORY.map(paragraph => (
+                  <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+                ))}
+                <p className="font-display border-l-4 border-accent pl-5 text-xl italic leading-relaxed text-brand-start">
+                  That is how Sustainable Literacy was born: an approach to learning built to stay with a child for life.
+                </p>
+              </div>
+            </div>
           </Reveal>
         </div>
 
@@ -222,6 +368,126 @@ export default function AboutStory() {
               </Reveal>
             ))}
           </dl>
+        </div>
+      </section>
+
+      {/* ---------- Hero quote, between story and journey ---------- */}
+      <section className="bg-white px-5 pt-16 sm:px-8 sm:pt-20">
+        <Reveal>
+          <figure className="mx-auto flex max-w-5xl gap-4 rounded-3xl bg-brand-start p-7 text-white sm:p-10">
+            <Quote aria-hidden className="h-8 w-8 shrink-0 text-accent" />
+            <blockquote className="font-display text-xl leading-relaxed sm:text-3xl">
+              We meet each child exactly where they stand and help them climb, <span className="italic text-accent">ladder by ladder.</span>
+            </blockquote>
+          </figure>
+        </Reveal>
+      </section>
+
+      {/* ---------- Journey ---------- */}
+      <section className="bg-white px-5 py-16 sm:px-8 sm:py-20">
+        <div className="mx-auto max-w-7xl">
+          <Reveal>
+            <Eyebrow>Our journey &amp; milestones</Eyebrow>
+            <h2 className="font-display mt-4 text-3xl font-medium leading-tight text-brand-start sm:text-4xl lg:text-[2.75rem]">
+              Four milestones on the road to <span className="italic text-brand-mid">Zenith</span>
+            </h2>
+            <p className="mt-4 max-w-2xl text-lg leading-8 text-ink-muted">One journey, walked by both founders: from childhood dreams to a model of learning built for every child.</p>
+            <RoadMap />
+          </Reveal>
+
+          <ol className="relative mx-auto mt-12 max-w-4xl space-y-8 before:absolute before:bottom-6 before:left-6 before:top-6 before:w-0.5 before:bg-line sm:before:left-7">
+            {MILESTONES.map(({ icon: Icon, ...m }, i) => (
+              <li key={m.title} className="relative grid grid-cols-[3rem_minmax(0,1fr)] gap-4 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:gap-6">
+                <span
+                  className={`relative z-10 flex h-12 w-12 items-center justify-center rounded-full ring-4 ring-white sm:h-14 sm:w-14 ${
+                    m.peak ? "bg-accent text-brand-start" : "bg-brand-start text-accent"
+                  }`}
+                >
+                  <Icon aria-hidden className="h-6 w-6" />
+                </span>
+                <Reveal delay={i * 0.04}>
+                  <article
+                    className={`rounded-3xl bg-white p-6 sm:p-8 ${m.peak ? "border-2 border-accent shadow-lg shadow-accent/20" : "border border-line shadow-sm"}`}
+                  >
+                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-mid">{m.eyebrow}</p>
+                    <h3 className="font-display mt-2 text-2xl font-medium text-brand-start sm:text-3xl">{m.title}</h3>
+                    <p className="mt-1 italic text-ink-muted">{m.subtitle}</p>
+                    <ul className="mt-5 space-y-4">
+                      {m.points.map(point => (
+                        <li key={point.label} className="rounded-2xl bg-surface-muted p-4 sm:p-5">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${TAG_STYLE[point.tag].className}`}>
+                              {TAG_STYLE[point.tag].label}
+                            </span>
+                            <span className="font-semibold text-brand-start">{point.label}</span>
+                          </div>
+                          <p className="mt-2 leading-7 text-ink-muted">{point.text}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ---------- Founders ---------- */}
+      <section className="bg-surface-muted px-5 py-16 sm:px-8 sm:py-24">
+        <div className="mx-auto max-w-7xl">
+          <Reveal>
+            <Eyebrow>About · Our founders</Eyebrow>
+            <h2 className="font-display mt-4 text-3xl font-medium leading-tight text-brand-start sm:text-4xl lg:text-[2.75rem]">
+              Meet our <span className="italic text-brand-mid">founders</span>
+            </h2>
+          </Reveal>
+
+          <div className="mt-10 space-y-6">
+            {FOUNDERS.map((f, i) => (
+              <Reveal key={f.name} delay={i * 0.08}>
+                <article className="grid gap-8 rounded-3xl border border-line bg-white p-6 shadow-sm sm:p-8 md:grid-cols-[13rem_minmax(0,1fr)]">
+                  <div>
+                    <div className={`relative aspect-[4/5] w-full max-w-52 overflow-hidden rounded-2xl ring-1 ring-line ${f.tone}`}>
+                      <span aria-hidden className="font-display absolute inset-0 flex items-center justify-center text-7xl font-medium">
+                        {f.initial}
+                      </span>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={f.photo}
+                        alt={`${f.name}, ${f.role}`}
+                        loading="lazy"
+                        className="relative h-full w-full object-cover object-top"
+                      />
+                    </div>
+                    <p className="mt-4 text-lg font-semibold text-brand-start">{f.name}</p>
+                    <p className="text-sm text-ink-muted">{f.role}</p>
+                  </div>
+                  <div>
+                    <h3 className="font-display text-2xl font-medium text-brand-start sm:text-3xl">
+                      {f.name}: <span className="italic text-brand-mid">{f.headline.charAt(0).toLowerCase() + f.headline.slice(1)}</span>
+                    </h3>
+                    <dl className="mt-5 space-y-5">
+                      {f.sections.map(s => (
+                        <div key={s.title}>
+                          <dt className="text-xs font-bold uppercase tracking-[0.16em] text-brand-mid">{s.title}</dt>
+                          <dd
+                            className={
+                              s.quote
+                                ? "font-display mt-1.5 border-l-4 border-accent pl-4 text-lg italic leading-relaxed text-brand-start"
+                                : "mt-1.5 leading-7 text-ink-muted"
+                            }
+                          >
+                            {s.text}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -265,107 +531,6 @@ export default function AboutStory() {
               </article>
             </Reveal>
           ))}
-        </div>
-      </section>
-
-      {/* ---------- Journey ---------- */}
-      <section className="bg-surface-muted px-5 py-16 sm:px-8 sm:py-24">
-        <div className="mx-auto max-w-7xl">
-          <Reveal>
-            <Eyebrow>Our journey</Eyebrow>
-            <h2 className="font-display mt-4 text-3xl font-medium leading-tight text-brand-start sm:text-4xl lg:text-[2.75rem]">
-              Four milestones on the road to <span className="italic text-brand-mid">Zenith</span>
-            </h2>
-            <RoadMap />
-          </Reveal>
-
-          <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {MILESTONES.map((m, i) => (
-              <Reveal key={m.title} delay={i * 0.06} className="h-full">
-                <li className={`h-full rounded-2xl bg-white p-6 ${m.peak ? "border-2 border-accent shadow-lg shadow-accent/15" : "border border-line"}`}>
-                  <p className="text-xs font-semibold text-ink-muted">{m.eyebrow}</p>
-                  <h3 className="mt-2 text-lg font-semibold text-brand-start">{m.title}</h3>
-                  <div className="mt-3 space-y-2.5">
-                    {m.lines.map(line => (
-                      <p key={line.text} className="text-sm leading-6 text-ink-muted">
-                        <span className={`mr-1.5 inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${TAG_STYLE[line.tag].className}`}>
-                          {TAG_STYLE[line.tag].label}
-                        </span>
-                        {line.text}
-                      </p>
-                    ))}
-                  </div>
-                </li>
-              </Reveal>
-            ))}
-          </ol>
-
-          <Reveal>
-            <figure className="mt-8 flex gap-4 rounded-3xl bg-brand-start p-7 text-white sm:p-10">
-              <Quote aria-hidden className="h-8 w-8 shrink-0 text-accent" />
-              <blockquote className="font-display text-xl leading-relaxed sm:text-2xl">
-                We meet each child exactly where they stand and help them climb, ladder by ladder.
-              </blockquote>
-            </figure>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ---------- Founders ---------- */}
-      <section className="bg-white px-5 py-16 sm:px-8 sm:py-24">
-        <div className="mx-auto max-w-7xl">
-          <Reveal>
-            <Eyebrow>About · Our founders</Eyebrow>
-            <h2 className="font-display mt-4 text-3xl font-medium leading-tight text-brand-start sm:text-4xl lg:text-[2.75rem]">
-              Meet our <span className="italic text-brand-mid">founders</span>
-            </h2>
-          </Reveal>
-
-          <div className="mt-10 space-y-6">
-            {FOUNDERS.map((f, i) => (
-              <Reveal key={f.name} delay={i * 0.08}>
-                <article className="grid gap-8 rounded-3xl border border-line p-6 shadow-sm sm:p-8 md:grid-cols-[13rem_minmax(0,1fr)]">
-                  <div>
-                    <div className={`relative aspect-[4/5] w-full max-w-52 overflow-hidden rounded-2xl ring-1 ring-line ${f.tone}`}>
-                      <span aria-hidden className="font-display absolute inset-0 flex items-center justify-center text-7xl font-medium">
-                        {f.initial}
-                      </span>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={f.photo}
-                        alt={`${f.name}, ${f.role}`}
-                        loading="lazy"
-                        className="relative h-full w-full object-cover object-top"
-                      />
-                    </div>
-                    <p className="mt-4 text-lg font-semibold text-brand-start">{f.name}</p>
-                    <p className="text-sm text-ink-muted">{f.role}</p>
-                  </div>
-                  <div>
-                    <h3 className="font-display text-2xl font-medium text-brand-start sm:text-3xl">
-                      {f.name}: <span className="italic text-brand-mid">{f.headline.charAt(0).toLowerCase() + f.headline.slice(1)}</span>
-                    </h3>
-                    <dl className="mt-5 space-y-5">
-                      {f.sections.map(s => (
-                        <div key={s.title}>
-                          <dt className="text-xs font-bold uppercase tracking-[0.16em] text-brand-mid">{s.title}</dt>
-                          <dd
-                            className={
-                              s.quote
-                                ? "font-display mt-1.5 border-l-4 border-accent pl-4 text-lg italic leading-relaxed text-brand-start"
-                                : "mt-1.5 leading-7 text-ink-muted"
-                            }
-                          >
-                            {s.text}
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
     </>

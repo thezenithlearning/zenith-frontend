@@ -34,15 +34,19 @@ function ThankYouPopup({ name, onClose }: { name?: string; onClose: () => void }
   const firstName = name?.trim().split(/\s+/)[0];
 
   useEffect(() => {
-    closeRef.current?.focus();
-    const previousOverflow = document.body.style.overflow;
+    closeRef.current?.focus({ preventScroll: true });
+    // Lock page scroll, padding for the removed scrollbar so the page doesn't shift sideways.
+    const { overflow: previousOverflow, paddingRight: previousPadding } = document.body.style;
+    const scrollbar = window.innerWidth - document.documentElement.clientWidth;
     document.body.style.overflow = 'hidden';
+    if (scrollbar > 0) document.body.style.paddingRight = `${scrollbar}px`;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
     };
     document.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = previousOverflow;
+      document.body.style.paddingRight = previousPadding;
       document.removeEventListener('keydown', onKey);
     };
   }, [onClose]);
@@ -76,7 +80,7 @@ function ThankYouPopup({ name, onClose }: { name?: string; onClose: () => void }
           Thank you{firstName ? `, ${firstName}` : ''}!
         </h2>
         <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-slate-600">
-          We&apos;ve received your details. Our team will get in touch with you shortly.
+          Got it on our radar &ndash; we&rsquo;ll get in touch with you shortly.
         </p>
 
         <button

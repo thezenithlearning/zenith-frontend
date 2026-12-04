@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Plus, Eye, Edit, Trash2, MoreVertical, RefreshCw } from "lucide-react";
+import { Plus, Eye, Edit, Trash2, MoreVertical, RefreshCw, Download, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useLead } from "@/features/lead/hooks/useLead";
+import { useExportLeadsMutation } from "@/features/lead/api/leadApi";
 import type { ILead, LeadStatus } from "@/features/lead/api/leadApi";
 
 const statusColors: Record<LeadStatus, string> = {
@@ -27,6 +28,8 @@ export function LeadsList() {
   } = useLead();
 
   const [searchTerm, setSearchTerm] = useState("");
+  const [exportLeads, { isLoading: isExporting }] = useExportLeadsMutation();
+  const [exportError, setExportError] = useState("");
 
   const { data, isLoading, error, refetch } = useGetLeads({
     page: filters.page || 1,
@@ -67,6 +70,37 @@ export function LeadsList() {
       } catch (error) {
         console.error("Failed to delete lead:", error);
       }
+    }
+  };
+
+  // Downloads every lead in the database (ignores the search, filter and page above).
+  const handleExport = async () => {
+    setExportError("");
+    try {
+      const csv = await exportLeads().unwrap();
+      // BOM so Excel reads the file as UTF-8.
+      const blob = new Blob(["﻿", csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `zenith-leads-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (err) {
+      const data = (err as { data?: unknown })?.data;
+      let message = "Could not export leads. Please try again.";
+      if (typeof data === "string") {
+        try {
+          message = (JSON.parse(data) as { message?: string }).message || message;
+        } catch {
+          /* not JSON: keep the generic message */
+        }
+      } else if (data && typeof data === "object" && "message" in data) {
+        message = String((data as { message: unknown }).message);
+      }
+      setExportError(message);
     }
   };
 
@@ -148,7 +182,17 @@ export function LeadsList() {
               Total: {pagination?.total || 0} leads
             </p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
+            <button id="dashboard-leads-leads-list-export-button"
+              type="button"
+              onClick={handleExport}
+              disabled={isExporting}
+              title="Download every lead in the database as a CSV file (opens in Excel or Google Sheets)"
+              className="bg-white hover:bg-gray-50 border border-gray-300 text-gray-700 px-4 py-2 rounded-lg flex items-center gap-2 transition-colors disabled:opacity-60 disabled:cursor-wait"
+            >
+              {isExporting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
+              {isExporting ? "Exporting…" : "Export all leads"}
+            </button>
             <button id="dashboard-leads-leads-list-refresh-button"
               onClick={() => refetch()}
               className="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg flex items-center gap-2 transition-colors"
@@ -165,6 +209,12 @@ export function LeadsList() {
             </Link>
           </div>
         </div>
+
+        {exportError && (
+          <div role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm text-red-700">
+            {exportError}
+          </div>
+        )}
 
         <div className="mb-6 flex flex-wrap gap-4">
           <input

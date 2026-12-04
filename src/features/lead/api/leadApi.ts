@@ -198,6 +198,15 @@ export const leadApi = baseApi.injectEndpoints({
       ],
     }),
 
+    /** Every lead in the database as CSV text (admin only). A mutation, so it is never cached. */
+    exportLeads: builder.mutation<string, void>({
+      query: () => ({
+        url: '/leads/export',
+        method: 'GET',
+        responseHandler: 'text',
+      }),
+    }),
+
     updateLeadStatus: builder.mutation<LeadResponse, UpdateStatusRequest>({
       query: ({ id, status }) => ({
         url: `/leads/${id}`,
@@ -223,4 +232,5 @@ export const {
   useDeleteLeadMutation,
   useDeleteMultipleLeadsMutation,
   useUpdateLeadStatusMutation,
+  useExportLeadsMutation,
 } = leadApi;

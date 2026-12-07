@@ -14,8 +14,8 @@ const circle = (size: number): React.CSSProperties => ({
 
 const AVATAR_TONES = [
   ["var(--color-brand-start)", "var(--color-brand-end)"],
-  ["#0f6b52", "#3fae6b"],
-  ["#1a7a3c", "#8bc34a"],
+  ["#bb8068", "#e8c6b5"],
+  ["#bb8068", "#e8c6b5"],
 ];
 
 const initialsOf = (name: string) =>
@@ -184,14 +184,14 @@ export default function TestimonialCarousel({
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.4, delay: (index % 3) * 0.08 }}
                 style={{ scrollSnapAlign: "start" }}
-                className="relative flex w-[85%] shrink-0 flex-col border border-slate-200 bg-[#fbfdf9] p-7 transition-shadow hover:shadow-lg hover:shadow-slate-900/5 sm:w-[46%] lg:w-[31.5%]"
+                className="relative flex w-[85%] shrink-0 flex-col border border-slate-200 bg-[#fcf8f6] p-7 transition-shadow hover:shadow-lg hover:shadow-slate-900/5 sm:w-[46%] lg:w-[31.5%]"
               >
                 <Quote
                   className="absolute right-6 top-6 h-8 w-8 text-brand-mid/10"
                   fill="currentColor"
                 />
 
-                <div className="flex gap-1 text-amber-400">
+                <div className="flex gap-1 text-brand-end">
                   {Array.from({ length: story.rating ?? 5 }).map((_, i) => (
                     <Star key={i} size={16} fill="currentColor" />
                   ))}

@@ -17,7 +17,7 @@ export default function ZenithMindset() {
           <div className="relative isolate overflow-hidden rounded-[2rem] bg-brand-start px-6 py-12 text-white sm:px-12 sm:py-16 lg:px-16">
             <div
               aria-hidden
-              className="absolute inset-0 -z-10 bg-[radial-gradient(700px_360px_at_100%_0%,#a0644c_0%,transparent_65%)]"
+              className="absolute inset-0 -z-10 bg-[radial-gradient(700px_360px_at_100%_0%,#bb8068_0%,transparent_65%)]"
             />
 
             <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_.85fr] lg:gap-16">
@@ -26,18 +26,18 @@ export default function ZenithMindset() {
                 <SectionHeading
                   tone="light"
                   eyebrow="The Zenith Mindset"
-                  title={<>We don&apos;t fear competition.<br /><span className="italic text-accent">We prepare for it.</span></>}
+                  title={<>We don&apos;t fear competition.<br /><span className="italic text-white">We prepare for it.</span></>}
                   description="Healthy competition sharpens focus and builds resilience. We help students welcome a challenge rather than avoid it."
                 />
 
                 <ul className="mt-10 grid gap-4 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
                   {POINTS.map(({ icon: Icon, title, text }) => (
                     <li key={title} className="rounded-2xl border border-white/10 bg-white/5 p-5">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-brand-start">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-ink">
                         <Icon size={20} />
                       </span>
                       <p className="mt-4 font-semibold">{title}</p>
-                      <p className="mt-1 text-sm leading-6 text-blue-100/70">{text}</p>
+                      <p className="mt-1 text-sm leading-6 text-white">{text}</p>
                     </li>
                   ))}
                 </ul>

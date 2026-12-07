@@ -7,6 +7,7 @@ import { ArrowLeft, FileText, FileUp, Loader2, Save, X } from 'lucide-react';
 import RichTextEditor from '@/components/dashboard/RichTextEditor';
 import PublishPanel, { type PublishState } from '@/components/dashboard/content/PublishPanel';
 import CategorySelect from '@/components/dashboard/content/CategorySelect';
+import AttachmentsEditor from '@/components/dashboard/content/AttachmentsEditor';
 import { inputClass } from '@/components/dashboard/content/ListParts';
 import {
   buildPyqFormData,
@@ -14,7 +15,13 @@ import {
   useUpdatePyqMutation,
   type IPyq,
 } from '@/features/pyq/api/pyqApi';
-import { errorMessage, fromLocalInput, toLocalInput } from '@/features/content/types';
+import {
+  draftFromAttachments,
+  errorMessage,
+  fromLocalInput,
+  toLocalInput,
+  type AttachmentDraft,
+} from '@/features/content/types';
 
 const MAX_PDF_MB = 50;
 
@@ -37,6 +44,7 @@ export default function PyqForm({ pyq }: { pyq?: IPyq }) {
   const [seoTitle, setSeoTitle] = useState(pyq?.seoTitle ?? '');
   const [seoDescription, setSeoDescription] = useState(pyq?.seoDescription ?? '');
   const [pdf, setPdf] = useState<File | null>(null);
+  const [attachments, setAttachments] = useState<AttachmentDraft>(() => draftFromAttachments(pyq?.attachments));
   const [publish, setPublish] = useState<PublishState>({
     status: pyq?.status ?? 'published',
     publishAt: toLocalInput(pyq?.publishAt),
@@ -67,6 +75,9 @@ export default function PyqForm({ pyq }: { pyq?: IPyq }) {
     if (title.trim().length < 3) return setError('Enter a title (at least 3 characters).');
     if (!category) return setError('Choose the course category for this PYQ.');
     if (!pyq && !pdf) return setError('Upload the PYQ PDF file.');
+    if ([...attachments.keep, ...attachments.added].some((a) => !a.label.trim())) {
+      return setError('Give every additional file a label, e.g. "Answer sheet".');
+    }
 
     const publishAt = fromLocalInput(publish.publishAt);
     if (publish.status === 'scheduled' && !publishAt) {
@@ -86,7 +97,7 @@ export default function PyqForm({ pyq }: { pyq?: IPyq }) {
       status: publish.status,
       ...(publish.status === 'scheduled' ? { publishAt } : {}),
     };
-    const body = buildPyqFormData(values, pdf);
+    const body = buildPyqFormData(values, pdf, attachments);
 
     try {
       if (pyq) await updatePyq({ id: pyq._id, body }).unwrap();
@@ -248,6 +259,13 @@ export default function PyqForm({ pyq }: { pyq?: IPyq }) {
               </>
             )}
           </section>
+
+          <AttachmentsEditor
+            idPrefix="pyq"
+            value={attachments}
+            onChange={setAttachments}
+            suggestions={['Answer sheet', 'Mark scheme', 'Solutions', 'Examiner report', 'Notes']}
+          />
 
           <section className="space-y-5 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
             <h2 className="text-sm font-bold text-gray-900">SEO</h2>

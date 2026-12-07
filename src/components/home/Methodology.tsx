@@ -30,14 +30,14 @@ export default function Methodology() {
 
             <Reveal delay={0.1}>
               <div className="mt-10 rounded-3xl bg-brand-start p-8 text-white">
-                <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-accent">How we teach</p>
+                <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-white">How we teach</p>
                 <h3 className="font-display mt-2 text-2xl font-medium">
                   Five principles behind every learning experience
                 </h3>
                 <ul className="mt-6 space-y-3">
                   {PRINCIPLES.map((item) => (
                     <li key={item} className="flex items-center gap-3 text-[15px] text-blue-50">
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent text-brand-start">
+                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent text-ink">
                         <Check size={14} strokeWidth={3} />
                       </span>
                       {item}

@@ -18,11 +18,20 @@ export interface ResourceFile {
   size: number;
 }
 
+/** An additional file (answer sheet, mark scheme…) released with the main one. */
+export interface ResourceAttachmentFile {
+  id: string;
+  label: string;
+  file: ResourceFile;
+}
+
 export interface ResourceAccessResult {
   leadId: string;
   accessToken: string;
   title: string;
   file: ResourceFile;
+  /** Missing from servers that predate additional files. */
+  attachments?: ResourceAttachmentFile[];
 }
 
 /** Body for `POST /<resource>/:id/access`: either lead details or the pass. */

@@ -53,7 +53,7 @@ export default function MindMapList() {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by topic or title…"
             aria-label="Search mind maps"
-            className="w-full rounded-2xl border-0 bg-white py-4 pl-12 pr-4 text-sm text-slate-900 shadow-xl outline-none ring-2 ring-transparent focus:ring-[#f0d6c9]"
+            className="w-full rounded-2xl border-0 bg-white py-4 pl-12 pr-4 text-sm text-slate-900 shadow-xl outline-none ring-2 ring-transparent focus:ring-[#e8c6b5]"
           />
         </div>
       </PublicHero>
@@ -76,13 +76,13 @@ export default function MindMapList() {
                   className="flex flex-col rounded-3xl border border-slate-200 bg-white p-6 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-900/10"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-soft text-brand-end">
                       <Network className="h-6 w-6" />
                     </span>
                     <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">{m.category?.name}</span>
                   </div>
                   <h2 className="mt-4 text-lg font-black leading-snug text-slate-900">
-                    <Link href={`/mind-maps/${m.slug}`} className="hover:text-[#a0644c]">
+                    <Link href={`/mind-maps/${m.slug}`} className="hover:text-[#bb8068]">
                       {m.title}
                     </Link>
                   </h2>

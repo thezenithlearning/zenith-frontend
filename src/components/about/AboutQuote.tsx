@@ -10,28 +10,28 @@ export default function AboutQuote() {
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
         {/* Copy */}
         <div>
-          <p className="text-xs font-bold uppercase tracking-[.24em] text-accent">A thought we live by</p>
+          <p className="text-xs font-bold uppercase tracking-[.24em] text-white">A thought we live by</p>
 
-          <Quote aria-hidden className="mt-8 h-12 w-12 text-accent" strokeWidth={1.5} />
+          <Quote aria-hidden className="mt-8 h-12 w-12 text-white" strokeWidth={1.5} />
 
           <blockquote className="mt-4">
             <p className="font-display text-4xl leading-[1.15] tracking-tight sm:text-5xl">
-              Competition always makes you <span className="italic text-accent">stronger</span> and{" "}
-              <span className="italic text-accent">better</span>.
+              Competition always makes you <span className="italic text-white">stronger</span> and{" "}
+              <span className="italic text-white">better</span>.
             </p>
-            <p className="font-display mt-4 text-2xl leading-snug text-blue-100/80 sm:text-3xl">
+            <p className="font-display mt-4 text-2xl leading-snug text-white sm:text-3xl">
               Competition is feared only by the weak.
             </p>
           </blockquote>
 
           <div className="mt-8 flex items-center gap-4">
             <span aria-hidden className="h-px w-12 bg-accent" />
-            <p className="text-sm font-semibold uppercase tracking-[.18em] text-blue-100/90">
+            <p className="text-sm font-semibold uppercase tracking-[.18em] text-white">
               H.H. Sheikh Mohammed bin Rashid
             </p>
           </div>
 
-          <p className="mt-10 max-w-lg border-l-2 border-white/15 pl-5 leading-7 text-blue-100/75">
+          <p className="mt-10 max-w-lg border-l-2 border-white/15 pl-5 leading-7 text-white">
             We teach our students to welcome a challenge rather than fear it, and to measure progress against who they were yesterday.
           </p>
         </div>

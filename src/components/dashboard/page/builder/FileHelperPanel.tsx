@@ -20,6 +20,7 @@ import { uploadPageFile } from '@/features/page/api/uploadPageFile';
 import { FilePickerDialog, type Asset } from './FilePickerDialog';
 
 import { embedSnippet } from '@/features/page/utils/sections';
+import { copyTextOrThrow } from '@/lib/clipboard';
 
 function formatSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -62,7 +63,7 @@ export function FileHelperPanel() {
 
   async function copy(key: string, value: string) {
     try {
-      await navigator.clipboard.writeText(value);
+      await copyTextOrThrow(value);
       setCopied(key);
       setTimeout(() => setCopied((current) => (current === key ? null : current)), 1500);
     } catch {

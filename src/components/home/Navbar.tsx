@@ -183,7 +183,7 @@ export default function Navbar() {
                         onMouseEnter={() => setActiveCategory(category)}
                         onFocus={() => setActiveCategory(category)}
                         className={`flex items-center justify-between gap-2 px-5 py-2.5 text-sm font-semibold transition-colors ${
-                          isActive ? "bg-white text-[#87513d]" : "text-slate-700 hover:bg-white hover:text-[#87513d]"
+                          isActive ? "bg-white text-[#bb8068]" : "text-slate-700 hover:bg-white hover:text-[#bb8068]"
                         }`}
                       >
                         {categoryLabel(category)}
@@ -202,14 +202,14 @@ export default function Navbar() {
                     <Link
                       key={course._id}
                       href={`/course/${course.slug}`}
-                      className="block py-2 text-sm leading-5 text-slate-700 transition-colors hover:text-[#87513d]"
+                      className="block py-2 text-sm leading-5 text-slate-700 transition-colors hover:text-[#bb8068]"
                     >
                       {course.title}
                     </Link>
                   ))}
                   <Link
                     href={`/course/category/${selectedGroup[0].toLowerCase()}`}
-                    className="mt-2 inline-flex items-center gap-1 text-xs font-black text-[#87513d]"
+                    className="mt-2 inline-flex items-center gap-1 text-xs font-black text-[#bb8068]"
                   >
                     View all {categoryLabel(selectedGroup[0])} courses <ArrowRight size={13} />
                   </Link>
@@ -240,7 +240,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => openLeadForm("navbar-start-learning")}
-            className="hidden h-11 cursor-pointer items-center gap-2 rounded-full bg-accent px-5 text-sm font-bold text-brand-start transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-mid sm:flex"
+            className="hidden h-11 cursor-pointer items-center gap-2 rounded-full bg-accent px-5 text-sm font-bold text-ink transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-mid sm:flex"
           >
             Start Your Journey
             <ArrowRight size={15} aria-hidden="true" />
@@ -270,7 +270,7 @@ export default function Navbar() {
               href={link.href}
               aria-current={isActiveLink(pathname, link.href) ? "page" : undefined}
               onClick={() => setMobileOpen(false)}
-              className={`block border-b border-slate-100 px-3 py-3 font-semibold ${isActiveLink(pathname, link.href) ? "bg-blue-50 text-[#87513d]" : "text-slate-700 hover:bg-slate-50 hover:text-[#87513d]"}`}
+              className={`block border-b border-slate-100 px-3 py-3 font-semibold ${isActiveLink(pathname, link.href) ? "bg-blue-50 text-[#bb8068]" : "text-slate-700 hover:bg-slate-50 hover:text-[#bb8068]"}`}
             >
               {link.label}
             </Link>
@@ -282,7 +282,7 @@ export default function Navbar() {
               setMobileOpen(false);
               openLeadForm("navbar-start-learning");
             }}
-            className="mt-4 flex h-11 w-full items-center justify-center rounded-full bg-accent text-sm font-bold text-brand-start"
+            className="mt-4 flex h-11 w-full items-center justify-center rounded-full bg-accent text-sm font-bold text-ink"
           >
             Start Your Journey
           </button>

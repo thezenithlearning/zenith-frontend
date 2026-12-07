@@ -48,13 +48,13 @@ export default function AILearning() {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <p className="inline-flex items-center gap-2 rounded-full border border-accent/40 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-accent">
+          <p className="inline-flex items-center gap-2 rounded-full border border-accent/40 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-white">
             <Sparkles size={13} /> AI-Enhanced Learning
           </p>
           <h2 className="font-display mt-5 max-w-3xl text-3xl font-medium leading-[1.15] sm:text-4xl lg:text-5xl">
-            Human expertise. AI intelligence. <span className="italic text-accent">Better learning.</span>
+            Human expertise. AI intelligence. <span className="italic text-white">Better learning.</span>
           </h2>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-blue-100/75">
+          <p className="mt-5 max-w-2xl text-lg leading-8 text-white">
             Zenith combines expert teaching with AI-supported analysis to identify learning gaps, personalise
             practice and track progress more precisely.
           </p>
@@ -65,11 +65,11 @@ export default function AILearning() {
             <Reveal key={card.tag} delay={0.07 * i}>
               <article className="group h-full rounded-3xl border border-white/10 bg-white/[0.04] p-7 backdrop-blur transition hover:border-accent/50 hover:bg-white/[0.07]">
                 <div className="flex items-center justify-between">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">{card.tag}</p>
-                  <card.icon className="text-blue-200/70 transition group-hover:text-accent" size={22} />
+                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-white">{card.tag}</p>
+                  <card.icon className="text-white transition group-hover:text-white" size={22} />
                 </div>
                 <h3 className="font-display mt-5 text-2xl font-medium">{card.title}</h3>
-                <p className="mt-2 text-[15px] leading-7 text-blue-100/70">{card.text}</p>
+                <p className="mt-2 text-[15px] leading-7 text-white">{card.text}</p>
               </article>
             </Reveal>
           ))}
@@ -80,7 +80,7 @@ export default function AILearning() {
             <p className="font-display text-2xl font-medium sm:text-3xl">
               AI supports the teacher. The teacher guides the student.
             </p>
-            <p className="mt-2 text-blue-100/70">
+            <p className="mt-2 text-white">
               Technology identifies the pattern. The teacher understands the student. Zenith combines both.
             </p>
             <ol className="mt-8 flex flex-wrap items-center gap-y-3">
@@ -89,13 +89,13 @@ export default function AILearning() {
                   <span
                     className={`rounded-full border px-4 py-2 text-sm font-semibold ${
                       i === FLOW.length - 1
-                        ? "border-accent bg-accent text-brand-start"
+                        ? "border-accent bg-accent text-ink"
                         : "border-white/20 bg-white/5 text-white"
                     }`}
                   >
                     {item}
                   </span>
-                  {i < FLOW.length - 1 && <ArrowRight className="mx-2 text-accent/80" size={16} />}
+                  {i < FLOW.length - 1 && <ArrowRight className="mx-2 text-white" size={16} />}
                 </li>
               ))}
             </ol>

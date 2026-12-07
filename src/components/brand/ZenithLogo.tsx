@@ -11,7 +11,7 @@ export function ZenithMark({ className = "h-9 w-9" }: { className?: string }) {
     <svg viewBox="0 0 40 40" className={className} role="img" aria-label="Zenith Learning">
       <defs>
         <linearGradient id="zl-g" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stopColor="#6b3f2e" />
+          <stop offset="0" stopColor="#bb8068" />
           <stop offset="1" stopColor="#bb8068" />
         </linearGradient>
       </defs>
@@ -27,7 +27,7 @@ export default function ZenithLogo({
   tone = "dark",
   showWordmark = true,
 }: ZenithLogoProps) {
-  const ink = tone === "light" ? "text-white" : "text-[#6b3f2e]";
+  const ink = tone === "light" ? "text-white" : "text-[#bb8068]";
   const sub = tone === "light" ? "text-white/60" : "text-slate-500";
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>

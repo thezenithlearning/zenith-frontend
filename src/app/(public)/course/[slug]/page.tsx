@@ -136,7 +136,7 @@ const STATUS_LABEL: Record<string, string> = {
 };
 
 const STATUS_DOT_CLASS: Record<string, string> = {
-  upcoming: "text-amber-500",
+  upcoming: "text-brand-end",
   active: "text-brand-mid",
   ended: "text-gray-400",
 };

@@ -20,9 +20,9 @@ export default function AboutExperience() {
       <div aria-hidden className="absolute -right-32 top-0 h-[36rem] w-[36rem] rounded-full bg-brand-mid/40 blur-3xl" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1.15fr_1fr]">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[.24em] text-accent">The people. The purpose. The progress.</p>
-          <h1 className="font-display mt-6 text-5xl leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">Big ambitions.<br />Personal guidance.<br /><span className="italic text-accent">Your Zenith.</span></h1>
-          <p className="mt-7 max-w-lg text-lg leading-8 text-blue-100/80">Learning feels different when someone understands how you think. We help students turn difficult concepts into clarity, confidence and a way forward.</p>
+          <p className="text-xs font-bold uppercase tracking-[.24em] text-white">The people. The purpose. The progress.</p>
+          <h1 className="font-display mt-6 text-5xl leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">Big ambitions.<br />Personal guidance.<br /><span className="italic text-white">Your Zenith.</span></h1>
+          <p className="mt-7 max-w-lg text-lg leading-8 text-white">Learning feels different when someone understands how you think. We help students turn difficult concepts into clarity, confidence and a way forward.</p>
           <div className="mt-9 flex flex-wrap gap-4">
             <Link href="/contact-us" className="btn-brand inline-flex items-center gap-3 rounded-full px-6 py-3.5 text-sm font-bold">Meet your next chapter <ArrowUpRight size={18} /></Link>
             <a href="#learning-journey" className="inline-flex items-center gap-3 rounded-full border border-white/25 px-6 py-3.5 text-sm font-semibold transition hover:bg-white/10">How we help <ArrowDown size={16} /></a>
@@ -31,12 +31,12 @@ export default function AboutExperience() {
         <div className="relative mx-auto w-full max-w-lg py-6" aria-label="Learning grows from curiosity through clarity to confidence">
           <div aria-hidden className="absolute inset-8 rounded-full border border-white/10" />
           <div className="relative space-y-4">
-            {[{ word: "Curiosity", caption: "Every great question is a beginning.", width: "w-[75%]", color: "bg-white/10" }, { word: "Clarity", caption: "A little guidance. A new perspective.", width: "w-[87%]", color: "bg-brand-mid" }, { word: "Confidence", caption: "The moment you know: I can do this.", width: "w-full", color: "bg-accent text-brand-start" }].map((item, i) => <motion.div key={item.word} initial={false} animate={reduced ? {} : { y: [0, -6, 0] }} transition={{ duration: 3, delay: i * .4, ease: "easeInOut" }} className={`relative ml-auto rounded-2xl border border-white/15 p-6 shadow-xl sm:p-8 ${item.width} ${item.color}`}>
+            {[{ word: "Curiosity", caption: "Every great question is a beginning.", width: "w-[75%]", color: "bg-white/10" }, { word: "Clarity", caption: "A little guidance. A new perspective.", width: "w-[87%]", color: "bg-brand-mid" }, { word: "Confidence", caption: "The moment you know: I can do this.", width: "w-full", color: "bg-accent text-ink" }].map((item, i) => <motion.div key={item.word} initial={false} animate={reduced ? {} : { y: [0, -6, 0] }} transition={{ duration: 3, delay: i * .4, ease: "easeInOut" }} className={`relative ml-auto rounded-2xl border border-white/15 p-6 shadow-xl sm:p-8 ${item.width} ${item.color}`}>
               <span className="text-xs font-semibold opacity-70">0{i + 1} / THE LEARNING JOURNEY</span>
               <p className="font-display mt-3 text-3xl sm:text-4xl">{item.word}</p><p className="mt-2 text-sm opacity-80">{item.caption}</p>
             </motion.div>)}
           </div>
-          <p className="mt-7 text-center text-xs uppercase tracking-[.2em] text-blue-100/60">Small breakthroughs. Lasting confidence.</p>
+          <p className="mt-7 text-center text-xs uppercase tracking-[.2em] text-white">Small breakthroughs. Lasting confidence.</p>
         </div>
       </div>
     </section>
@@ -45,7 +45,7 @@ export default function AboutExperience() {
         <div className="grid gap-6 lg:grid-cols-2 lg:items-end"><div><p className="text-xs font-bold uppercase tracking-[.2em] text-brand-mid">Built around you</p><h2 className="font-display mt-4 text-4xl leading-tight text-brand-start sm:text-5xl">A clear path.<br /><span className="italic text-brand-mid">At your pace.</span></h2></div><p className="max-w-lg text-lg leading-8 text-slate-600">Good mentoring is a partnership. Explore the three stages that guide our approach, from the first conversation to your next breakthrough.</p></div>
         <div className="mt-12 grid overflow-hidden rounded-[2rem] border border-slate-200 lg:grid-cols-[.8fr_1.2fr]">
           <div className="bg-surface-muted p-5 sm:p-8" role="group" aria-label="Explore our learning stages">
-            {steps.map((item, i) => <button key={item.title} type="button" aria-pressed={active === i} aria-controls="journey-detail" onClick={() => setActive(i)} className={`mb-3 flex w-full cursor-pointer items-center gap-5 rounded-2xl p-5 text-left transition last:mb-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-mid ${active === i ? "bg-brand-start text-white shadow-lg" : "text-brand-start hover:bg-white"}`}><span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${active === i ? "bg-white/10 text-accent" : "bg-white text-brand-mid"}`}><item.icon size={23} /></span><span><span className="block text-xs opacity-60">0{i + 1}</span><span className="text-xl font-semibold">{item.title}</span></span><ArrowUpRight className="ml-auto" size={20} /></button>)}
+            {steps.map((item, i) => <button key={item.title} type="button" aria-pressed={active === i} aria-controls="journey-detail" onClick={() => setActive(i)} className={`mb-3 flex w-full cursor-pointer items-center gap-5 rounded-2xl p-5 text-left transition last:mb-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-mid ${active === i ? "bg-brand-start text-white shadow-lg" : "text-brand-start hover:bg-white"}`}><span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${active === i ? "bg-white/10 text-white" : "bg-white text-brand-mid"}`}><item.icon size={23} /></span><span><span className="block text-xs opacity-60">0{i + 1}</span><span className="text-xl font-semibold">{item.title}</span></span><ArrowUpRight className="ml-auto" size={20} /></button>)}
           </div>
           <div id="journey-detail" aria-live="polite" className="p-7 sm:p-12">
             <motion.div key={active} initial={reduced ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .25 }}>

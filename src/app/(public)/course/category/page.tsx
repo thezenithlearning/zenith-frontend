@@ -36,32 +36,32 @@ const CARD_STYLES = [
   {
     gradient: "from-brand-start to-brand-end",
     glow: "bg-brand-end",
-    accent: "text-brand-start-soft",
+    accent: "text-white",
   },
   {
     gradient: "from-indigo-700 via-blue-700 to-brand-mid",
     glow: "bg-indigo-300",
-    accent: "text-indigo-100",
+    accent: "text-white",
   },
   {
     gradient: "from-brand-start-dark via-brand-mid to-brand-end",
     glow: "bg-accent",
-    accent: "text-accent-soft",
+    accent: "text-white",
   },
   {
     gradient: "from-brand-mid via-brand-end-dark to-brand-start",
     glow: "bg-accent",
-    accent: "text-accent-soft",
+    accent: "text-white",
   },
   {
     gradient: "from-blue-950 via-blue-900 to-brand-start",
     glow: "bg-blue-300",
-    accent: "text-blue-200",
+    accent: "text-white",
   },
   {
     gradient: "from-blue-800 via-indigo-700 to-brand-mid",
     glow: "bg-blue-300",
-    accent: "text-blue-100",
+    accent: "text-white",
   },
 ];
 

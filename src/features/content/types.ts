@@ -44,6 +44,58 @@ export interface ItemResponse<T> {
   data: T;
 }
 
+/**
+ * An additional file on a PYQ or mind map (answer sheet, mark scheme…).
+ * Public responses carry only the label and file format/size; the admin API
+ * also returns the URL and original name.
+ */
+export interface ResourceAttachmentMeta {
+  _id: string;
+  label: string;
+  file?: {
+    size?: number;
+    mimeType?: string;
+    extension?: string;
+    pages?: number;
+    originalName?: string;
+    url?: string;
+  };
+}
+
+/** Admin form state for additional files: existing ones to keep, and new uploads. */
+export interface AttachmentDraft {
+  keep: { id: string; label: string; name: string; size?: number; url?: string }[];
+  added: { key: string; file: File; label: string }[];
+  /** True once the admin changed the existing list (renamed/removed), so it is sent. */
+  touched: boolean;
+}
+
+export const MAX_ATTACHMENTS = 10;
+
+export const draftFromAttachments = (attachments?: ResourceAttachmentMeta[]): AttachmentDraft => ({
+  keep: (attachments ?? []).map((a) => ({
+    id: a._id,
+    label: a.label,
+    name: a.file?.originalName ?? a.label,
+    size: a.file?.size,
+    url: a.file?.url,
+  })),
+  added: [],
+  touched: false,
+});
+
+/** Adds the additional-file fields to a PYQ / mind map multipart body. */
+export const appendAttachments = (fd: FormData, draft?: AttachmentDraft): void => {
+  if (!draft) return;
+  if (draft.touched) {
+    fd.append('attachmentsKeep', JSON.stringify(draft.keep.map(({ id, label }) => ({ id, label: label.trim() }))));
+  }
+  if (draft.added.length) {
+    draft.added.forEach(({ file }) => fd.append('attachments', file));
+    fd.append('attachmentLabels', JSON.stringify(draft.added.map(({ label }) => label.trim())));
+  }
+};
+
 export interface PublishInput {
   status: PublishStatus;
   /** ISO string, only meaningful when status === 'scheduled' */

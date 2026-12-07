@@ -197,9 +197,9 @@ export default function LeadPage() {
         <div className="grid w-full overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/50 lg:grid-cols-[0.85fr_1.15fr]">
           {/* Left Section */}
           <section className="relative hidden overflow-hidden bg-blue-600 p-10 text-white lg:flex lg:flex-col lg:justify-between">
-            <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-blue-500" />
+            <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/10" />
 
-            <div className="absolute -bottom-28 -left-28 h-80 w-80 rounded-full bg-green-400/20" />
+            <div className="absolute -bottom-28 -left-28 h-80 w-80 rounded-full bg-accent/30" />
 
             <div className="relative z-10">
               <div className="mb-10 inline-flex items-center rounded-full bg-white/10 px-4 py-2 text-sm font-medium backdrop-blur">
@@ -210,7 +210,7 @@ export default function LeadPage() {
                 Take the next step towards your career.
               </h1>
 
-              <p className="mt-5 max-w-md text-base leading-7 text-blue-100">
+              <p className="mt-5 max-w-md text-base leading-7 text-white">
                 Fill in your details and our team will connect with you to
                 help you choose the right course.
               </p>
@@ -218,42 +218,42 @@ export default function LeadPage() {
 
             <div className="relative z-10 mt-12 space-y-5">
               <div className="flex items-center gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-400 font-bold text-green-950">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent font-bold text-ink">
                   ✓
                 </div>
 
                 <div>
                   <p className="font-semibold">Expert guidance</p>
 
-                  <p className="text-sm text-blue-100">
+                  <p className="text-sm text-white">
                     Get help selecting the right course.
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-400 font-bold text-green-950">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent font-bold text-ink">
                   ✓
                 </div>
 
                 <div>
                   <p className="font-semibold">Quick response</p>
 
-                  <p className="text-sm text-blue-100">
+                  <p className="text-sm text-white">
                     Our team will contact you shortly.
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-400 font-bold text-green-950">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent font-bold text-ink">
                   ✓
                 </div>
 
                 <div>
                   <p className="font-semibold">No obligation</p>
 
-                  <p className="text-sm text-blue-100">
+                  <p className="text-sm text-white">
                     Ask questions before making a decision.
                   </p>
                 </div>
@@ -265,7 +265,7 @@ export default function LeadPage() {
           <section className="p-6 sm:p-10 lg:p-12">
             <div className="mx-auto max-w-xl">
               <div className="mb-8">
-                <div className="mb-3 inline-flex rounded-full bg-green-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-green-700">
+                <div className="mb-3 inline-flex rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand-end">
                   Enquire Now
                 </div>
 
@@ -280,19 +280,19 @@ export default function LeadPage() {
 
               {/* Success Message */}
               {success && (
-                <div className="mb-6 rounded-xl border border-green-200 bg-green-50 p-4">
+                <div className="mb-6 rounded-xl border border-accent bg-accent-soft p-4">
                   <div className="flex gap-3">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-green-500 font-bold text-white">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-end font-bold text-white">
                       ✓
                     </div>
 
                     <div>
-                      <p className="font-semibold text-green-800">
+                      <p className="font-semibold text-ink">
                         {success}
                       </p>
 
                       {leadId && (
-                        <p className="mt-1 text-xs text-green-700">
+                        <p className="mt-1 text-xs text-ink-muted">
                           Reference ID: {leadId}
                         </p>
                       )}
@@ -342,7 +342,7 @@ export default function LeadPage() {
                       className="mb-2 block text-sm font-semibold text-slate-700"
                     >
                       Phone Number
-                      <span className="ml-1 text-red-500">*</span>
+                      <span className="ml-1 text-brand-end">*</span>
                     </label>
 
                     <input
@@ -365,7 +365,7 @@ export default function LeadPage() {
                       className="mb-2 block text-sm font-semibold text-slate-700"
                     >
                       Email Address
-                      <span className="ml-1 text-red-500">*</span>
+                      <span className="ml-1 text-brand-end">*</span>
                     </label>
 
                     <input
@@ -390,7 +390,7 @@ export default function LeadPage() {
                       className="mb-2 block text-sm font-semibold text-slate-700"
                     >
                       Interested Course
-                      <span className="ml-1 text-red-500">*</span>
+                      <span className="ml-1 text-brand-end">*</span>
                     </label>
 
                     {isCoursesError ? (
@@ -479,7 +479,7 @@ export default function LeadPage() {
                       className="mb-2 block text-sm font-semibold text-slate-700"
                     >
                       How did you hear about us?
-                      <span className="ml-1 text-red-500">*</span>
+                      <span className="ml-1 text-brand-end">*</span>
                     </label>
 
                     <div className="relative">

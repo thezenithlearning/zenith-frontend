@@ -26,7 +26,7 @@ function Avatar({ member, className }: { member: TeamMember; className: string }
       ) : (
         <span
           aria-hidden
-          className="font-display absolute inset-0 flex items-center justify-center text-2xl font-medium text-accent sm:text-3xl"
+          className="font-display absolute inset-0 flex items-center justify-center text-2xl font-medium text-white sm:text-3xl"
         >
           {initials(member.name)}
         </span>

@@ -6,7 +6,7 @@ import { Reveal, SectionHeading } from "./ui";
 const TONES = [
   "from-brand-start to-brand-mid",
   "from-brand-mid to-brand-end",
-  "from-[#6b3f2e] to-[#a0644c]",
+  "from-[#bb8068] to-[#bb8068]",
   "from-accent-dark to-accent",
 ];
 

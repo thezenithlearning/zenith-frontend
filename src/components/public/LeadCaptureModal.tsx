@@ -102,7 +102,7 @@ export function LeadForm({
         placeholder={placeholder}
         aria-invalid={Boolean(errors[key])}
         onChange={(e) => setValues((v) => ({ ...v, [key]: e.target.value }))}
-        className={`w-full rounded-xl border px-4 py-3 text-sm outline-none transition-all focus:border-[#a0644c] focus:ring-2 focus:ring-[#a0644c]/20 ${
+        className={`w-full rounded-xl border px-4 py-3 text-sm outline-none transition-all focus:border-[#bb8068] focus:ring-2 focus:ring-[#bb8068]/20 ${
           errors[key] ? 'border-red-400 bg-red-50' : 'border-slate-200 bg-white'
         }`}
       />
@@ -125,7 +125,7 @@ export function LeadForm({
       <button
         type="submit"
         disabled={busy}
-        className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#a0644c] px-6 py-3.5 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-[#87513d] hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-70"
+        className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#bb8068] px-6 py-3.5 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-[#bb8068] hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-70"
       >
         {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Lock className="h-4 w-4" />}
         {busy ? 'Please wait…' : cta}

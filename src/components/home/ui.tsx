@@ -45,7 +45,7 @@ export function SectionHeading({
     <div className={`max-w-3xl ${center ? "mx-auto text-center" : ""}`}>
       <p
         className={`inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] ${
-          tone === "light" ? "text-accent" : "text-brand-mid"
+          tone === "light" ? "text-white" : "text-brand-mid"
         }`}
       >
         <span aria-hidden className="h-px w-8 bg-current opacity-60" />
@@ -61,7 +61,7 @@ export function SectionHeading({
       {description && (
         <p
           className={`mt-4 text-base leading-7 sm:text-lg ${
-            tone === "light" ? "text-blue-100/75" : "text-slate-600"
+            tone === "light" ? "text-white" : "text-slate-600"
           }`}
         >
           {description}

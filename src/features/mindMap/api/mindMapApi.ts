@@ -1,10 +1,13 @@
 import { baseApi } from '../../../services/baseApi';
-import type {
-  CategoryRef,
-  ItemResponse,
-  ListResponse,
-  PublishFields,
-  PublishInput,
+import {
+  appendAttachments,
+  type AttachmentDraft,
+  type CategoryRef,
+  type ItemResponse,
+  type ListResponse,
+  type PublishFields,
+  type PublishInput,
+  type ResourceAttachmentMeta,
 } from '../../content/types';
 import type { ResourceAccessBody, ResourceAccessResult } from '../../../lib/resourceAccess';
 
@@ -30,6 +33,8 @@ export interface IMindMap extends Partial<PublishFields> {
     originalName?: string;
     url?: string;
   };
+  /** Notes, practice sheet… (labels are public, locations are not). */
+  attachments?: ResourceAttachmentMeta[];
 }
 
 export interface MindMapQuery {
@@ -51,14 +56,19 @@ export interface MindMapFormValues extends PublishInput {
   seoDescription: string;
 }
 
-/** Builds the multipart body the API expects (text fields + optional `file`). */
-export const buildMindMapFormData = (values: Partial<MindMapFormValues>, file?: File | null): FormData => {
+/** Builds the multipart body the API expects (text fields, optional `file`, additional files). */
+export const buildMindMapFormData = (
+  values: Partial<MindMapFormValues>,
+  file?: File | null,
+  attachments?: AttachmentDraft,
+): FormData => {
   const fd = new FormData();
   Object.entries(values).forEach(([key, value]) => {
     if (value === undefined || value === null) return;
     fd.append(key, String(value));
   });
   if (file) fd.append('file', file);
+  appendAttachments(fd, attachments);
   return fd;
 };
 

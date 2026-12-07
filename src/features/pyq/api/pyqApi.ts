@@ -1,10 +1,13 @@
 import { baseApi } from '../../../services/baseApi';
-import type {
-  CategoryRef,
-  ItemResponse,
-  ListResponse,
-  PublishFields,
-  PublishInput,
+import {
+  appendAttachments,
+  type AttachmentDraft,
+  type CategoryRef,
+  type ItemResponse,
+  type ListResponse,
+  type PublishFields,
+  type PublishInput,
+  type ResourceAttachmentMeta,
 } from '../../content/types';
 import type { ResourceAccessBody, ResourceAccessResult } from '../../../lib/resourceAccess';
 
@@ -24,6 +27,8 @@ export interface IPyq extends Partial<PublishFields> {
   createdAt: string;
   /** Public API only exposes size/pages – never the file location. */
   pdf?: { size?: number; pages?: number; originalName?: string; url?: string };
+  /** Answer sheet, mark scheme… (labels are public, locations are not). */
+  attachments?: ResourceAttachmentMeta[];
 }
 
 export type PyqAccess = ResourceAccessResult;
@@ -49,14 +54,19 @@ export interface PyqFormValues extends PublishInput {
   seoDescription: string;
 }
 
-/** Builds the multipart body the API expects (text fields + optional `pdf`). */
-export const buildPyqFormData = (values: Partial<PyqFormValues>, pdf?: File | null): FormData => {
+/** Builds the multipart body the API expects (text fields, optional `pdf`, additional files). */
+export const buildPyqFormData = (
+  values: Partial<PyqFormValues>,
+  pdf?: File | null,
+  attachments?: AttachmentDraft,
+): FormData => {
   const fd = new FormData();
   Object.entries(values).forEach(([key, value]) => {
     if (value === undefined || value === null) return;
     fd.append(key, String(value));
   });
   if (pdf) fd.append('pdf', pdf);
+  appendAttachments(fd, attachments);
   return fd;
 };
 

@@ -17,7 +17,7 @@ const LeadModalContext = createContext<LeadModalContextValue>({ open: () => unde
 export const useLeadModal = () => useContext(LeadModalContext);
 
 const fieldClass =
-  'w-full border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#87513d] focus:ring-2 focus:ring-[#87513d]/20';
+  'w-full border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#bb8068] focus:ring-2 focus:ring-[#bb8068]/20';
 
 const errorMessageOf = (error: unknown) => {
   const data = (error as { data?: { message?: string } })?.data;
@@ -262,7 +262,7 @@ function LeadModal({ source, initialCourse, onClose }: { source: string; initial
                             type="button"
                             onClick={() => pickCourse(title)}
                             className={`block w-full px-3 py-2.5 text-left text-sm transition hover:bg-blue-50 ${
-                              title === course ? 'bg-blue-50 font-bold text-[#87513d]' : 'text-slate-700'
+                              title === course ? 'bg-blue-50 font-bold text-[#bb8068]' : 'text-slate-700'
                             }`}
                           >
                             {title}
@@ -293,7 +293,7 @@ function LeadModal({ source, initialCourse, onClose }: { source: string; initial
             <button
               type="submit"
               disabled={submitting}
-              className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 bg-[#87513d] text-sm font-bold text-white transition hover:bg-[#6b3f2e] disabled:opacity-60"
+              className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 bg-[#bb8068] text-sm font-bold text-white transition hover:bg-[#bb8068] disabled:opacity-60"
             >
               {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
               {submitting ? 'Submitting…' : 'Submit'}

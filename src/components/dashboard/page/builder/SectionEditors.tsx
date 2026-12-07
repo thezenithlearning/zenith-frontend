@@ -40,6 +40,7 @@ import {
   replaceAt,
 } from './fields';
 import { RichHtmlEditor } from './RichHtmlEditor';
+import { copyTextOrThrow } from '@/lib/clipboard';
 
 interface EditorProps<T> {
   data: T;
@@ -521,7 +522,7 @@ export function FaqEditor({ data, onData }: EditorProps<FaqData>) {
 
   async function copyJson() {
     try {
-      await navigator.clipboard.writeText(
+      await copyTextOrThrow(
         JSON.stringify(
           data.items.map(({ question, answer }) => ({ question, answer })),
           null,

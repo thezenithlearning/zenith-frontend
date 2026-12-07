@@ -145,7 +145,7 @@ export default function HeroSection() {
 
                 <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
                   {slide.title}
-                  <span className="block bg-gradient-to-r from-[#a0644c] to-[#e8c6b5] bg-clip-text text-transparent">
+                  <span className="block bg-gradient-to-r from-[#bb8068] to-[#e8c6b5] bg-clip-text text-transparent">
                     {slide.highlight}
                   </span>
                 </h1>
@@ -157,7 +157,7 @@ export default function HeroSection() {
                 <div className="mt-6 sm:mt-10">
                   <button id={`course-landing-hero-get-started-${index}-button`}
                     onClick={() => setIsPopupOpen(true)}
-                    className="inline-flex items-center justify-center rounded-lg bg-[#a0644c] px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base font-semibold text-white shadow-lg transition-all hover:bg-[#6b3f2e] hover:scale-105 hover:shadow-[#a0644c]/25"
+                    className="inline-flex items-center justify-center rounded-lg bg-[#bb8068] px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base font-semibold text-white shadow-lg transition-all hover:bg-[#bb8068] hover:scale-105 hover:shadow-[#bb8068]/25"
                   >
                     Get Started Now
                   </button>
@@ -170,7 +170,7 @@ export default function HeroSection() {
         {/* Left Arrow */}
         <button id="course-landing-hero-previous-slide-button"
           onClick={prevSlide}
-          className="absolute left-2 sm:left-4 top-1/2 z-30 -translate-y-1/2 rounded-full bg-white/20 p-1.5 sm:p-2 text-white backdrop-blur-md transition hover:bg-[#a0644c] hover:text-white"
+          className="absolute left-2 sm:left-4 top-1/2 z-30 -translate-y-1/2 rounded-full bg-white/20 p-1.5 sm:p-2 text-white backdrop-blur-md transition hover:bg-[#bb8068] hover:text-white"
         >
           <ChevronLeft size={16} className="sm:w-5 sm:h-5" />
         </button>
@@ -178,7 +178,7 @@ export default function HeroSection() {
         {/* Right Arrow */}
         <button id="course-landing-hero-next-slide-button"
           onClick={nextSlide}
-          className="absolute right-2 sm:right-4 top-1/2 z-30 -translate-y-1/2 rounded-full bg-white/20 p-1.5 sm:p-2 text-white backdrop-blur-md transition hover:bg-[#a0644c] hover:text-white"
+          className="absolute right-2 sm:right-4 top-1/2 z-30 -translate-y-1/2 rounded-full bg-white/20 p-1.5 sm:p-2 text-white backdrop-blur-md transition hover:bg-[#bb8068] hover:text-white"
         >
           <ChevronRight size={16} className="sm:w-5 sm:h-5" />
         </button>
@@ -191,7 +191,7 @@ export default function HeroSection() {
               onClick={() => setCurrent(index)}
               className={`h-1.5 sm:h-2 rounded-full transition-all ${
                 current === index
-                  ? 'w-4 sm:w-8 bg-[#a0644c]'
+                  ? 'w-4 sm:w-8 bg-[#bb8068]'
                   : 'w-1.5 sm:w-2 bg-white/50'
               }`}
             />
@@ -241,7 +241,7 @@ export default function HeroSection() {
                     value={formData.name}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#a0644c] focus:border-transparent outline-none transition text-sm"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#bb8068] focus:border-transparent outline-none transition text-sm"
                     placeholder="John Doe"
                   />
                 </div>
@@ -257,7 +257,7 @@ export default function HeroSection() {
                     value={formData.email}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#a0644c] focus:border-transparent outline-none transition text-sm"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#bb8068] focus:border-transparent outline-none transition text-sm"
                     placeholder="john@example.com"
                   />
                 </div>
@@ -273,7 +273,7 @@ export default function HeroSection() {
                     value={formData.phone}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#a0644c] focus:border-transparent outline-none transition text-sm"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#bb8068] focus:border-transparent outline-none transition text-sm"
                     placeholder="+1 (555) 000-0000"
                   />
                 </div>
@@ -285,7 +285,7 @@ export default function HeroSection() {
                 )}
 
                 {submitStatus === 'success' && (
-                  <div className="p-3 bg-green-50 border border-green-200 rounded-lg text-green-700 text-sm">
+                  <div className="p-3 bg-accent-soft border border-accent rounded-lg text-ink text-sm">
                     ✅ Success! We'll be in touch soon.
                   </div>
                 )}
@@ -293,7 +293,7 @@ export default function HeroSection() {
                 <button id="course-landing-hero-submit-enquiry-button"
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3 bg-[#a0644c] text-white font-semibold rounded-lg transition-all hover:bg-[#6b3f2e] hover:scale-[1.02] hover:shadow-lg disabled:opacity-70 disabled:cursor-not-allowed text-sm sm:text-base"
+                  className="w-full py-3 bg-[#bb8068] text-white font-semibold rounded-lg transition-all hover:bg-[#bb8068] hover:scale-[1.02] hover:shadow-lg disabled:opacity-70 disabled:cursor-not-allowed text-sm sm:text-base"
                 >
                   {isSubmitting ? (
                     <span className="flex items-center justify-center gap-2">

@@ -106,7 +106,7 @@ export default function CourseCard({
         )}
 
         {hasDiscount && (
-          <span className="absolute bottom-3 right-3 rounded-full bg-accent px-3 py-1.5 text-[11px] font-bold text-brand-start shadow-sm">
+          <span className="absolute bottom-3 right-3 rounded-full bg-accent px-3 py-1.5 text-[11px] font-bold text-ink shadow-sm">
             {discountPct}% off
           </span>
         )}
@@ -179,7 +179,7 @@ export default function CourseCard({
                 href={purchaseUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-accent px-3 py-2 text-sm font-bold text-brand-start transition hover:brightness-110"
+                className="flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-accent px-3 py-2 text-sm font-bold text-ink transition hover:brightness-110"
               >
                 <ShoppingBag className="h-3.5 w-3.5" />
                 Buy now
@@ -191,7 +191,7 @@ export default function CourseCard({
               className="mt-4 flex min-h-12 items-center justify-between gap-2 rounded-full bg-brand-start px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-mid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-mid"
             >
               View course
-              <ArrowRight aria-hidden="true" className="h-4 w-4 text-accent transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight aria-hidden="true" className="h-4 w-4 text-brand-end transition-transform group-hover:translate-x-0.5" />
             </Link>
           )}
         </div>

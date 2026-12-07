@@ -137,7 +137,7 @@ export default function BlogHeroSection() {
                 {/* Title - Responsive */}
                 <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight">
                   {slide.title}
-                  <span className="block bg-gradient-to-r from-[#a0644c] to-[#e8c6b5] bg-clip-text text-transparent">
+                  <span className="block bg-gradient-to-r from-[#bb8068] to-[#e8c6b5] bg-clip-text text-transparent">
                     {slide.highlight}
                   </span>
                 </h1>
@@ -151,7 +151,7 @@ export default function BlogHeroSection() {
                 <div className="mt-6 sm:mt-8 md:mt-10">
                   <button id={`blog-hero-open-subscribe-modal-${index}-button`}
                     onClick={() => setIsModalOpen(true)}
-                    className="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-[#a0644c] to-[#e8c6b5] px-4 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base font-semibold text-white shadow-lg transition-all hover:scale-105 hover:shadow-[#a0644c]/25 w-full sm:w-auto"
+                    className="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-[#bb8068] to-[#e8c6b5] px-4 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base font-semibold text-white shadow-lg transition-all hover:scale-105 hover:shadow-[#bb8068]/25 w-full sm:w-auto"
                   >
                     Subscribe Now
                   </button>
@@ -164,7 +164,7 @@ export default function BlogHeroSection() {
         {/* Navigation Arrows - Hidden on mobile, visible on tablet+ */}
         <button id="blog-blog-hero-previous-slide-button"
           onClick={prevSlide}
-          className="hidden sm:flex absolute left-2 sm:left-4 top-1/2 z-30 -translate-y-1/2 rounded-full bg-white/20 p-1.5 sm:p-2 text-white backdrop-blur-md transition hover:bg-gradient-to-r hover:from-[#a0644c] hover:to-[#e8c6b5] hover:text-white"
+          className="hidden sm:flex absolute left-2 sm:left-4 top-1/2 z-30 -translate-y-1/2 rounded-full bg-white/20 p-1.5 sm:p-2 text-white backdrop-blur-md transition hover:bg-gradient-to-r hover:from-[#bb8068] hover:to-[#e8c6b5] hover:text-white"
           aria-label="Previous slide"
         >
           <ChevronLeft size={16} className="sm:w-5 sm:h-5" />
@@ -172,7 +172,7 @@ export default function BlogHeroSection() {
 
         <button id="blog-blog-hero-next-slide-button"
           onClick={nextSlide}
-          className="hidden sm:flex absolute right-2 sm:right-4 top-1/2 z-30 -translate-y-1/2 rounded-full bg-white/20 p-1.5 sm:p-2 text-white backdrop-blur-md transition hover:bg-gradient-to-r hover:from-[#a0644c] hover:to-[#e8c6b5] hover:text-white"
+          className="hidden sm:flex absolute right-2 sm:right-4 top-1/2 z-30 -translate-y-1/2 rounded-full bg-white/20 p-1.5 sm:p-2 text-white backdrop-blur-md transition hover:bg-gradient-to-r hover:from-[#bb8068] hover:to-[#e8c6b5] hover:text-white"
           aria-label="Next slide"
         >
           <ChevronRight size={16} className="sm:w-5 sm:h-5" />
@@ -186,7 +186,7 @@ export default function BlogHeroSection() {
               onClick={() => setCurrent(index)}
               className={`h-1.5 sm:h-2 rounded-full transition-all ${
                 current === index
-                  ? 'w-4 sm:w-6 md:w-8 bg-gradient-to-r from-[#a0644c] to-[#e8c6b5]'
+                  ? 'w-4 sm:w-6 md:w-8 bg-gradient-to-r from-[#bb8068] to-[#e8c6b5]'
                   : 'w-1.5 sm:w-2 bg-white/50'
               }`}
               aria-label={`Go to slide ${index + 1}`}
@@ -217,7 +217,7 @@ export default function BlogHeroSection() {
 
             {/* Modal Content */}
             <div className="text-center mb-4 sm:mb-6">
-              <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-[#a0644c] to-[#e8c6b5] rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+              <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-[#bb8068] to-[#e8c6b5] rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
                 <svg className="w-6 h-6 sm:w-8 sm:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
@@ -230,8 +230,8 @@ export default function BlogHeroSection() {
 
             {submitStatus === 'success' ? (
               <div className="text-center py-6 sm:py-8">
-                <div className="w-14 h-14 sm:w-16 sm:h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
-                  <svg className="w-7 h-7 sm:w-8 sm:h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="w-14 h-14 sm:w-16 sm:h-16 bg-accent-soft rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                  <svg className="w-7 h-7 sm:w-8 sm:h-8 text-brand-end" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
@@ -253,7 +253,7 @@ export default function BlogHeroSection() {
                     onChange={handleInputChange}
                     required
                     placeholder="John Doe"
-                    className="w-full px-3 sm:px-4 py-2 sm:py-2.5 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#a0644c] focus:border-transparent transition-all text-gray-900 placeholder-gray-400 text-sm sm:text-base"
+                    className="w-full px-3 sm:px-4 py-2 sm:py-2.5 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#bb8068] focus:border-transparent transition-all text-gray-900 placeholder-gray-400 text-sm sm:text-base"
                   />
                 </div>
 
@@ -270,7 +270,7 @@ export default function BlogHeroSection() {
                     onChange={handleInputChange}
                     required
                     placeholder="john@example.com"
-                    className="w-full px-3 sm:px-4 py-2 sm:py-2.5 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#a0644c] focus:border-transparent transition-all text-gray-900 placeholder-gray-400 text-sm sm:text-base"
+                    className="w-full px-3 sm:px-4 py-2 sm:py-2.5 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#bb8068] focus:border-transparent transition-all text-gray-900 placeholder-gray-400 text-sm sm:text-base"
                   />
                 </div>
 
@@ -287,7 +287,7 @@ export default function BlogHeroSection() {
                     onChange={handleInputChange}
                     required
                     placeholder="+1 234 567 8900"
-                    className="w-full px-3 sm:px-4 py-2 sm:py-2.5 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#a0644c] focus:border-transparent transition-all text-gray-900 placeholder-gray-400 text-sm sm:text-base"
+                    className="w-full px-3 sm:px-4 py-2 sm:py-2.5 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#bb8068] focus:border-transparent transition-all text-gray-900 placeholder-gray-400 text-sm sm:text-base"
                   />
                 </div>
 
@@ -300,7 +300,7 @@ export default function BlogHeroSection() {
                 <button id="blog-hero-submit-subscription-button"
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-2.5 sm:py-3 bg-gradient-to-r from-[#a0644c] to-[#e8c6b5] text-white font-semibold rounded-lg transition-all hover:shadow-lg hover:shadow-[#a0644c]/25 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center text-sm sm:text-base"
+                  className="w-full py-2.5 sm:py-3 bg-gradient-to-r from-[#bb8068] to-[#e8c6b5] text-white font-semibold rounded-lg transition-all hover:shadow-lg hover:shadow-[#bb8068]/25 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center text-sm sm:text-base"
                 >
                   {isSubmitting ? (
                     <>

@@ -61,22 +61,22 @@ export default function Programs() {
             <Reveal key={program.title} delay={0.07 * i}>
               <Link
                 href={program.href}
-                className="group relative flex h-full min-h-[280px] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-1.5 hover:border-transparent hover:bg-brand-start hover:shadow-[0_28px_60px_-24px_rgba(107, 63, 46,0.6)]"
+                className="group relative flex h-full min-h-[280px] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-1.5 hover:border-transparent hover:bg-brand-start hover:shadow-[0_28px_60px_-24px_rgba(187, 128, 104,0.6)]"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-start-soft text-brand-mid transition group-hover:bg-white/10 group-hover:text-accent">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-start-soft text-brand-mid transition group-hover:bg-white/10 group-hover:text-white">
                   <program.icon size={22} />
                 </span>
-                <p className="mt-7 text-[11px] font-bold uppercase tracking-[0.2em] text-accent-dark transition group-hover:text-accent">
+                <p className="mt-7 text-[11px] font-bold uppercase tracking-[0.2em] text-accent-dark transition group-hover:text-white">
                   {program.tag}
                 </p>
                 <h3 className="font-display mt-2 text-2xl font-medium text-brand-start transition group-hover:text-white">
                   {program.title}
                 </h3>
-                <p className="mt-3 text-[15px] leading-7 text-slate-600 transition group-hover:text-blue-100/80">
+                <p className="mt-3 text-[15px] leading-7 text-slate-600 transition group-hover:text-white">
                   {program.text}
                 </p>
                 <ArrowUpRight
-                  className="mt-auto self-end text-slate-300 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+                  className="mt-auto self-end text-slate-300 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white"
                   size={22}
                 />
               </Link>

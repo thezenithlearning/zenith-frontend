@@ -27,11 +27,11 @@ export default function CTASection({
           <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
               <h2 className="font-display text-3xl font-medium leading-tight sm:text-4xl">{heading}</h2>
-              <p className="mt-3 text-lg leading-8 text-blue-100/75">{description}</p>
+              <p className="mt-3 text-lg leading-8 text-white">{description}</p>
             </div>
             <Link
               href={buttonHref}
-              className="group inline-flex h-12 w-fit shrink-0 items-center gap-2 rounded-full bg-accent px-8 text-sm font-bold text-brand-start transition hover:brightness-110"
+              className="group inline-flex h-12 w-fit shrink-0 items-center gap-2 rounded-full bg-accent px-8 text-sm font-bold text-ink transition hover:brightness-110"
             >
               {buttonText}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

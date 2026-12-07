@@ -69,22 +69,22 @@ export default function Enquiry({ variant = "default" }: { variant?: "default" |
 
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-20 lg:px-8">
         <Reveal>
-          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-accent">{isContact ? "Let's find your starting point" : "Admissions & Enquiries"}</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-white">{isContact ? "Let's find your starting point" : "Admissions & Enquiries"}</p>
           <h2 className="font-display mt-4 text-4xl font-medium leading-[1.1] text-white sm:text-5xl">
-            {isContact ? <>A little about you.<br /><span className="italic text-accent">A plan for what&apos;s next.</span></> : <>Ready to reach your <span className="italic text-accent">Zenith?</span></>}
+            {isContact ? <>A little about you.<br /><span className="italic text-white">A plan for what&apos;s next.</span></> : <>Ready to reach your <span className="italic text-white">Zenith?</span></>}
           </h2>
-          <p className="mt-5 max-w-md text-lg leading-8 text-blue-100/75">
+          <p className="mt-5 max-w-md text-lg leading-8 text-white">
             Tell us the student&apos;s curriculum, grade, target exam and goals. We&apos;ll recommend the right
             learning pathway.
           </p>
           {isContact && <div className="mt-8">
             <p className="mb-3 text-sm font-semibold text-white">What would you like to explore?</p>
             <div className="flex flex-wrap gap-2" role="group" aria-label="Quick program selection">
-              {PROGRAM_OPTIONS.map(option => <button key={option} type="button" aria-pressed={form.program === option} onClick={() => setForm(previous => ({ ...previous, program: option }))} className={`cursor-pointer rounded-full border px-4 py-2.5 text-sm transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${form.program === option ? "border-accent bg-accent font-semibold text-brand-start" : "border-white/25 text-white hover:bg-white/10"}`}>{option}</button>)}
+              {PROGRAM_OPTIONS.map(option => <button key={option} type="button" aria-pressed={form.program === option} onClick={() => setForm(previous => ({ ...previous, program: option }))} className={`cursor-pointer rounded-full border px-4 py-2.5 text-sm transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${form.program === option ? "border-accent bg-accent font-semibold text-ink" : "border-white/25 text-white hover:bg-white/10"}`}>{option}</button>)}
             </div>
-            <p className="mt-4 text-xs leading-6 text-blue-100/65">Choose a pathway to prefill the form, or select “Not sure yet” and we&apos;ll help you decide.</p>
+            <p className="mt-4 text-xs leading-6 text-white">Choose a pathway to prefill the form, or select “Not sure yet” and we&apos;ll help you decide.</p>
           </div>}
-          <p className="mt-8 text-sm text-blue-100/60">
+          <p className="mt-8 text-sm text-white">
             Prefer email? Write to{" "}
             <a className="font-semibold text-white underline-offset-4 hover:underline" href={`mailto:${BRAND.email}`}>
               {BRAND.email}

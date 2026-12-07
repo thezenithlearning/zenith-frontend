@@ -7,6 +7,7 @@ import { ArrowLeft, FileText, ImageUp, Loader2, Save, X } from 'lucide-react';
 import RichTextEditor from '@/components/dashboard/RichTextEditor';
 import PublishPanel, { type PublishState } from '@/components/dashboard/content/PublishPanel';
 import CategorySelect from '@/components/dashboard/content/CategorySelect';
+import AttachmentsEditor from '@/components/dashboard/content/AttachmentsEditor';
 import { inputClass } from '@/components/dashboard/content/ListParts';
 import {
   buildMindMapFormData,
@@ -14,7 +15,13 @@ import {
   useUpdateMindMapMutation,
   type IMindMap,
 } from '@/features/mindMap/api/mindMapApi';
-import { errorMessage, fromLocalInput, toLocalInput } from '@/features/content/types';
+import {
+  draftFromAttachments,
+  errorMessage,
+  fromLocalInput,
+  toLocalInput,
+  type AttachmentDraft,
+} from '@/features/content/types';
 
 /** Must match MAX_MIND_MAP_MB in the backend mind map routes. */
 const MAX_MB = 25;
@@ -46,6 +53,7 @@ export default function MindMapForm({ mindMap }: { mindMap?: IMindMap }) {
   const [seoTitle, setSeoTitle] = useState(mindMap?.seoTitle ?? '');
   const [seoDescription, setSeoDescription] = useState(mindMap?.seoDescription ?? '');
   const [file, setFile] = useState<File | null>(null);
+  const [attachments, setAttachments] = useState<AttachmentDraft>(() => draftFromAttachments(mindMap?.attachments));
   const [publish, setPublish] = useState<PublishState>({
     status: mindMap?.status ?? 'published',
     publishAt: toLocalInput(mindMap?.publishAt),
@@ -84,6 +92,9 @@ export default function MindMapForm({ mindMap }: { mindMap?: IMindMap }) {
     if (title.trim().length < 3) return setError('Enter a title (at least 3 characters).');
     if (!category) return setError('Choose the course category for this mind map.');
     if (!mindMap && !file) return setError('Upload the mind map image or PDF.');
+    if ([...attachments.keep, ...attachments.added].some((a) => !a.label.trim())) {
+      return setError('Give every additional file a label, e.g. "Notes".');
+    }
 
     const publishAt = fromLocalInput(publish.publishAt);
     if (publish.status === 'scheduled' && !publishAt) {
@@ -102,7 +113,7 @@ export default function MindMapForm({ mindMap }: { mindMap?: IMindMap }) {
       status: publish.status,
       ...(publish.status === 'scheduled' ? { publishAt } : {}),
     };
-    const body = buildMindMapFormData(values, file);
+    const body = buildMindMapFormData(values, file, attachments);
 
     try {
       if (mindMap) await updateMindMap({ id: mindMap._id, body }).unwrap();
@@ -274,6 +285,13 @@ export default function MindMapForm({ mindMap }: { mindMap?: IMindMap }) {
               </>
             )}
           </section>
+
+          <AttachmentsEditor
+            idPrefix="mind-map"
+            value={attachments}
+            onChange={setAttachments}
+            suggestions={['Notes', 'Practice sheet', 'Answer sheet', 'Printable version', 'Summary']}
+          />
 
           <section className="space-y-5 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
             <h2 className="text-sm font-bold text-gray-900">SEO</h2>

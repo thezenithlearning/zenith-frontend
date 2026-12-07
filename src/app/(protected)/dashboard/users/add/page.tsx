@@ -22,7 +22,7 @@ import {
 import { useUser } from '../../../../../features/user/hooks/useUser';
 import { getApiErrorMessage, getPasswordError, PASSWORD_RULES } from '../../../../../lib/apiError';
 
-type UserRole = 'user' | 'admin' | 'superadmin';
+type UserRole = 'user' | 'admin';
 
 export default function AddUserPage() {
   const router = useRouter();
@@ -261,7 +261,6 @@ export default function AddUserPage() {
                 >
                   <option value="user">User</option>
                   <option value="admin">Admin</option>
-                  <option value="superadmin">Super Admin</option>
                 </select>
               </div>
             </div>

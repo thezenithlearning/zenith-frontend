@@ -60,7 +60,7 @@ export default function GeneralFaqsExplorer() {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search FAQs…"
             aria-label="Search FAQs"
-            className="w-full rounded-2xl border-0 bg-white py-4 pl-12 pr-4 text-sm text-slate-900 shadow-xl outline-none ring-2 ring-transparent focus:ring-[#f0d6c9]"
+            className="w-full rounded-2xl border-0 bg-white py-4 pl-12 pr-4 text-sm text-slate-900 shadow-xl outline-none ring-2 ring-transparent focus:ring-[#e8c6b5]"
           />
         </div>
       </PublicHero>
@@ -84,7 +84,7 @@ export default function GeneralFaqsExplorer() {
                   <li
                     key={faq._id}
                     className={`overflow-hidden rounded-2xl border bg-white transition-shadow ${
-                      open ? 'border-[#a0644c]/40 shadow-lg shadow-blue-900/5' : 'border-slate-200 hover:shadow-md'
+                      open ? 'border-[#bb8068]/40 shadow-lg shadow-blue-900/5' : 'border-slate-200 hover:shadow-md'
                     }`}
                   >
                     <h2>
@@ -97,7 +97,7 @@ export default function GeneralFaqsExplorer() {
                       >
                         <span className="text-base font-bold text-slate-900">{faq.question}</span>
                         <ChevronDown
-                          className={`mt-1 h-5 w-5 shrink-0 text-[#a0644c] transition-transform ${open ? 'rotate-180' : ''}`}
+                          className={`mt-1 h-5 w-5 shrink-0 text-[#bb8068] transition-transform ${open ? 'rotate-180' : ''}`}
                         />
                       </button>
                     </h2>

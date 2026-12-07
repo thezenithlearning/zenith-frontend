@@ -29,6 +29,7 @@ import {
 } from 'lucide-react';
 
 import { useFile } from '../../../../features/file/hooks/useFile';
+import { absoluteUrl, copyText } from '../../../../lib/clipboard';
 import type { IFile } from '../../../../features/file/api/fileApi';
 import { MAX_UPLOAD_BYTES, uploadFileWithProgress, waitForFileReady } from '../../../../features/file/api/uploadWithProgress';
 
@@ -393,8 +394,18 @@ export default function FilesPage() {
   };
 
   const copyToClipboard = async (text: string) => {
-    await navigator.clipboard.writeText(text);
-    showSuccess('Copied to clipboard.');
+    if (!text) {
+      setActionError('This file has no link to copy yet.');
+      return;
+    }
+    const url = absoluteUrl(text);
+    if (await copyText(url)) {
+      setActionError(null);
+      showSuccess('Link copied to clipboard.');
+    } else {
+      // Last resort: let the admin copy it by hand.
+      window.prompt('Copy this link (Ctrl+C / Cmd+C):', url);
+    }
   };
 
   const folders = useMemo(

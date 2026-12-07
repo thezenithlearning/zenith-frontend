@@ -41,7 +41,7 @@ export default function CityPresence() {
             <p className="mt-6 max-w-md text-base leading-8 text-ink-muted">
               Families from {PRESENCE_CITIES.length}+ cities in {countryCount} countries learn with Zenith through live online classes, wherever their next chapter begins.
             </p>
-            <Link href="/contact-us" className="mt-8 inline-flex min-h-12 items-center gap-3 rounded-full bg-accent px-6 py-3 text-sm font-bold text-brand-start transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-mid">
+            <Link href="/contact-us" className="mt-8 inline-flex min-h-12 items-center gap-3 rounded-full bg-accent px-6 py-3 text-sm font-bold text-ink transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-mid">
               Find your learning pathway <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </Link>
           </Reveal>

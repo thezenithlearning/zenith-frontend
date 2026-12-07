@@ -25,7 +25,7 @@ export default function AdmissionSteps() {
           {ADMISSION_STEPS.map((step, i) => (
             <Reveal key={step.title} delay={i * 0.08} className="h-full">
               <li className="relative h-full rounded-3xl border border-slate-200 bg-white p-6 text-center transition hover:-translate-y-1 hover:shadow-lg">
-                <span className="font-display relative mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-start text-xl font-medium text-accent ring-8 ring-surface-muted">
+                <span className="font-display relative mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-start text-xl font-medium text-white ring-8 ring-surface-muted">
                   {i + 1}
                 </span>
                 <h3 className="mt-5 text-lg font-semibold text-brand-start">{step.title}</h3>

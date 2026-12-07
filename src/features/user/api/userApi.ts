@@ -7,7 +7,7 @@ export interface IUser {
   _id: string;
   name: string; // Added name field
   email: string;
-  role: 'user' | 'admin' | 'superadmin';
+  role: 'user' | 'admin';
   isVerified: boolean;
   failedLoginAttempts: number;
   lockedUntil?: string | null;
@@ -47,7 +47,7 @@ export interface CreateUserRequest {
   email: string;
   password: string;
   isVerified?: boolean;
-  role?: 'user' | 'admin' | 'superadmin';
+  role?: 'user' | 'admin';
 }
 
 export interface UpdateUserRequest {
@@ -55,13 +55,13 @@ export interface UpdateUserRequest {
   email?: string;
   password?: string;
   isVerified?: boolean;
-  role?: 'user' | 'admin' | 'superadmin';
+  role?: 'user' | 'admin';
 }
 
 export interface GetUsersQuery {
   page?: number;
   limit?: number;
-  role?: 'user' | 'admin' | 'superadmin';
+  role?: 'user' | 'admin';
   isVerified?: boolean;
   search?: string;
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import ResourceActions from '@/components/resources/ResourceActions';
+import ResourceActions, { type ResourceExtra } from '@/components/resources/ResourceActions';
 import { useRequestPyqAccessMutation } from '@/features/pyq/api/pyqApi';
 
 /** View / download buttons for a PYQ, behind the shared lead form gate. */
@@ -8,7 +8,7 @@ export default function PyqActions({
   pyq,
   size = 'md',
 }: {
-  pyq: { _id: string; title: string };
+  pyq: { _id: string; title: string; attachments?: ResourceExtra[] };
   size?: 'sm' | 'md';
 }) {
   const [requestAccess] = useRequestPyqAccessMutation();
@@ -19,6 +19,7 @@ export default function PyqActions({
       fileLabel="PDF"
       fallbackFileName={`${pyq.title}.pdf`}
       requestAccess={async (body) => (await requestAccess({ id: pyq._id, ...body }).unwrap()).data}
+      extras={pyq.attachments}
       size={size}
     />
   );

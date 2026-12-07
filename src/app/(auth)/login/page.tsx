@@ -103,7 +103,7 @@ export default function LoginPage() {
       <div className="relative flex min-h-screen items-center justify-center p-4 sm:p-6 lg:p-8">
         <div className="grid w-full max-w-5xl overflow-hidden rounded-[28px] border border-white/60 bg-white shadow-[0_25px_70px_-20px_rgba(15,23,42,0.25)] lg:grid-cols-[1.05fr_0.95fr]">
           {/* Left section */}
-          <section className="relative hidden overflow-hidden bg-gradient-to-br from-brand-start via-[#175231] to-brand-end p-10 text-white lg:flex lg:min-h-[650px] lg:flex-col lg:justify-between">
+          <section className="relative hidden overflow-hidden bg-gradient-to-br from-brand-start via-[#BB8068] to-brand-end p-10 text-white lg:flex lg:min-h-[650px] lg:flex-col lg:justify-between">
             {/* Decorative circles */}
             <div
               aria-hidden="true"

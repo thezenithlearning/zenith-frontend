@@ -49,7 +49,7 @@ const TAG_STYLE: Record<Tag, { label: string; className: string }> = {
   yamini: { label: "Yamini", className: "bg-brand-start-soft text-brand-mid" },
   rishabh: { label: "Rishabh", className: "bg-accent-soft text-accent-dark" },
   together: { label: "Together", className: "border border-line bg-white text-ink-muted" },
-  mission: { label: "Mission", className: "bg-accent text-brand-start" },
+  mission: { label: "Mission", className: "bg-accent text-ink" },
 };
 
 const MILESTONES: {
@@ -148,7 +148,7 @@ const FOUNDERS: {
     name: "Yamini",
     initial: "Y",
     photo: "https://media.thezenithlearning.com/uploads/yamini-man--67655092-1fdd-4729-abfb-4145d6fe46b8.jpeg",
-    role: "Co-founder, educator and mentor",
+    role: "Co-Founder, Educator and Mentor",
     headline: "Helping every child feel understood",
     tone: "bg-brand-start-soft text-brand-mid",
     sections: [
@@ -171,7 +171,7 @@ const FOUNDERS: {
     name: "Rishabh",
     initial: "R",
     photo: "https://media.thezenithlearning.com/uploads/rishab--e3846604-974f-444c-92b2-aed27e424f40.jpeg",
-    role: "Co-founder, educator and content strategist",
+    role: "Co-Founder, Educator and Content Strategist",
     headline: "A storyteller who builds learning paths",
     tone: "bg-accent-soft text-accent-dark",
     sections: [
@@ -209,18 +209,18 @@ function Toran() {
       <defs>
         <pattern id="mango-toran" width="56" height="56" patternUnits="userSpaceOnUse">
           {/* leaf */}
-          <path d="M28 7 C39 18 39 35 28 52 C17 35 17 18 28 7 Z" fill="#5f8a3a" />
-          <path d="M28 7 C33 20 33 37 28 52" fill="none" stroke="#86b05a" strokeWidth="1.2" />
-          <path d="M28 10 V50" stroke="#3f6526" strokeWidth="0.9" />
+          <path d="M28 7 C39 18 39 35 28 52 C17 35 17 18 28 7 Z" fill="#bb8068" />
+          <path d="M28 7 C33 20 33 37 28 52" fill="none" stroke="#e8c6b5" strokeWidth="1.2" />
+          <path d="M28 10 V50" stroke="#e8c6b5" strokeWidth="0.9" />
           {/* marigold between leaves */}
-          <circle cx="0" cy="8" r="6.5" fill="#f2a93b" />
-          <circle cx="56" cy="8" r="6.5" fill="#f2a93b" />
-          <circle cx="0" cy="8" r="3" fill="#e07b1a" />
-          <circle cx="56" cy="8" r="3" fill="#e07b1a" />
+          <circle cx="0" cy="8" r="6.5" fill="#e8c6b5" />
+          <circle cx="56" cy="8" r="6.5" fill="#e8c6b5" />
+          <circle cx="0" cy="8" r="3" fill="#bb8068" />
+          <circle cx="56" cy="8" r="3" fill="#bb8068" />
         </pattern>
       </defs>
       <rect width="100%" height="56" fill="url(#mango-toran)" />
-      <rect width="100%" height="3" y="6.5" fill="#a0644c" opacity="0.55" />
+      <rect width="100%" height="3" y="6.5" fill="#bb8068" opacity="0.55" />
     </svg>
   );
 }
@@ -375,9 +375,9 @@ export default function AboutStory() {
       <section className="bg-white px-5 pt-16 sm:px-8 sm:pt-20">
         <Reveal>
           <figure className="mx-auto flex max-w-5xl gap-4 rounded-3xl bg-brand-start p-7 text-white sm:p-10">
-            <Quote aria-hidden className="h-8 w-8 shrink-0 text-accent" />
+            <Quote aria-hidden className="h-8 w-8 shrink-0 text-white" />
             <blockquote className="font-display text-xl leading-relaxed sm:text-3xl">
-              We meet each child exactly where they stand and help them climb, <span className="italic text-accent">ladder by ladder.</span>
+              We meet each child exactly where they stand and help them climb, <span className="italic text-white">ladder by ladder.</span>
             </blockquote>
           </figure>
         </Reveal>
@@ -400,7 +400,7 @@ export default function AboutStory() {
               <li key={m.title} className="relative grid grid-cols-[3rem_minmax(0,1fr)] gap-4 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:gap-6">
                 <span
                   className={`relative z-10 flex h-12 w-12 items-center justify-center rounded-full ring-4 ring-white sm:h-14 sm:w-14 ${
-                    m.peak ? "bg-accent text-brand-start" : "bg-brand-start text-accent"
+                    m.peak ? "bg-accent text-ink" : "bg-brand-start text-white"
                   }`}
                 >
                   <Icon aria-hidden className="h-6 w-6" />
@@ -499,7 +499,7 @@ export default function AboutStory() {
             {VALUES.map(({ icon: Icon, title, text }, i) => (
               <Reveal key={title} delay={i * 0.06}>
                 <div className="group h-full rounded-2xl border border-line p-6 transition hover:-translate-y-1 hover:border-brand-mid/30 hover:shadow-lg">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-start-soft text-brand-mid transition group-hover:bg-brand-start group-hover:text-accent">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-start-soft text-brand-mid transition group-hover:bg-brand-start group-hover:text-white">
                     <Icon aria-hidden className="h-6 w-6" />
                   </span>
                   <h3 className="mt-5 text-lg font-semibold text-brand-start">{title}</h3>
@@ -523,11 +523,11 @@ export default function AboutStory() {
                 className={`relative h-full overflow-hidden rounded-3xl p-8 sm:p-10 ${dark ? "bg-brand-start text-white" : "border border-accent/40 bg-accent-soft text-brand-start"}`}
               >
                 <Icon aria-hidden className={`absolute -right-6 -top-6 h-40 w-40 ${dark ? "text-white/5" : "text-accent/15"}`} />
-                <span className={`flex h-12 w-12 items-center justify-center rounded-full ${dark ? "bg-white/10 text-accent" : "bg-white text-accent-dark"}`}>
+                <span className={`flex h-12 w-12 items-center justify-center rounded-full ${dark ? "bg-white/10 text-white" : "bg-white text-accent-dark"}`}>
                   <Icon aria-hidden className="h-6 w-6" />
                 </span>
                 <h3 className="font-display mt-6 text-3xl font-medium">{title}</h3>
-                <p className={`mt-3 max-w-md text-lg leading-8 ${dark ? "text-blue-100/80" : "text-ink-muted"}`}>{text}</p>
+                <p className={`mt-3 max-w-md text-lg leading-8 ${dark ? "text-white" : "text-ink-muted"}`}>{text}</p>
               </article>
             </Reveal>
           ))}

@@ -54,6 +54,7 @@ import { formatDateTime } from '@/features/page/utils';
 import { NodePicker } from './NodePicker';
 import { RowMenu, type MenuItem } from './RowMenu';
 import { FlagBadges, NodeIcon, StatusBadge } from './StatusBadge';
+import { copyTextOrThrow } from '@/lib/clipboard';
 
 interface NodeExplorerProps {
   /** Folder being browsed; null = top level. */
@@ -176,7 +177,7 @@ export function NodeExplorer({ folderId, onNavigate, onChanged }: NodeExplorerPr
 
   async function copyUrl(node: IPageNode) {
     try {
-      await navigator.clipboard.writeText(node.publicUrl);
+      await copyTextOrThrow(node.publicUrl);
       setFeedback({ tone: 'success', message: `Copied ${node.publicUrl}` });
     } catch {
       setFeedback({ tone: 'error', message: 'Could not copy to the clipboard.' });

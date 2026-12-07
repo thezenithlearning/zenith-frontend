@@ -106,7 +106,7 @@ export default function CompanyStory() {
           {PILLARS.map((pillar, i) => (
             <Reveal key={pillar.title} delay={i * 0.08} className="h-full">
               <div className="h-full rounded-3xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg sm:p-7">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-start text-accent">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-start text-white">
                   <pillar.icon size={22} />
                 </span>
                 <h3 className="mt-5 text-lg font-semibold text-brand-start">{pillar.title}</h3>

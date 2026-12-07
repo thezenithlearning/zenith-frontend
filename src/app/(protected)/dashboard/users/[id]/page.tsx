@@ -25,7 +25,7 @@ import {
 import { useUser } from '@/features/user/hooks/useUser';
 import { UpdateUserRequest } from '@/features/user/api/userApi';
 
-type UserRole = 'user' | 'admin' | 'superadmin';
+type UserRole = 'user' | 'admin';
 
 export default function EditUserPage() {
   const router = useRouter();
@@ -428,7 +428,6 @@ export default function EditUserPage() {
                   >
                     <option value="user">User</option>
                     <option value="admin">Admin</option>
-                    <option value="superadmin">Super Admin</option>
                   </select>
                 </div>
               </div>

@@ -1,6 +1,6 @@
 'use client';
 
-import ResourceActions from '@/components/resources/ResourceActions';
+import ResourceActions, { type ResourceExtra } from '@/components/resources/ResourceActions';
 import { useRequestMindMapAccessMutation } from '@/features/mindMap/api/mindMapApi';
 
 /** View / download buttons for a mind map, behind the shared lead form gate. */
@@ -8,7 +8,7 @@ export default function MindMapActions({
   mindMap,
   size = 'md',
 }: {
-  mindMap: { _id: string; title: string; file?: { extension?: string } };
+  mindMap: { _id: string; title: string; file?: { extension?: string }; attachments?: ResourceExtra[] };
   size?: 'sm' | 'md';
 }) {
   const [requestAccess] = useRequestMindMapAccessMutation();
@@ -20,6 +20,7 @@ export default function MindMapActions({
       fileLabel=""
       fallbackFileName={`${mindMap.title}${ext}`}
       requestAccess={async (body) => (await requestAccess({ id: mindMap._id, ...body }).unwrap()).data}
+      extras={mindMap.attachments}
       size={size}
     />
   );

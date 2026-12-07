@@ -102,9 +102,9 @@ export default function KalpVriksh() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="rounded-3xl border border-gray-200 bg-white px-5 py-8 text-[#1A1A1A] shadow-sm sm:px-8 sm:py-10 lg:px-12">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-red-700">The Kalpavriksha of learning</p>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-brand-end">The Kalpavriksha of learning</p>
             <h2 className="font-display text-2xl leading-snug sm:text-3xl lg:text-4xl">
-              One tree. <em className="text-red-600">Every ambition within reach.</em>
+              One tree. <em className="text-brand-end">Every ambition within reach.</em>
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-gray-500 sm:text-base">
               The Kalpavriksha grants what you wish for. Pick the fruit that matches your goal.
@@ -112,7 +112,7 @@ export default function KalpVriksh() {
 
             {isLoading && (
               <div className="mt-8 grid gap-6 md:grid-cols-[1.35fr_1fr]" aria-label="Loading courses">
-                <div className="aspect-[420/430] animate-pulse rounded-2xl bg-red-50" />
+                <div className="aspect-[420/430] animate-pulse rounded-2xl bg-accent-soft" />
                 <div className="h-72 animate-pulse rounded-2xl bg-gray-100" />
               </div>
             )}
@@ -120,7 +120,7 @@ export default function KalpVriksh() {
             {isError && (
               <p role="alert" className="mt-8 text-center text-gray-500">
                 We couldn’t load the courses.{" "}
-                <button type="button" onClick={() => refetch()} className="font-semibold text-red-700 underline">Try again</button>
+                <button type="button" onClick={() => refetch()} className="font-semibold text-brand-end underline">Try again</button>
               </p>
             )}
 
@@ -135,13 +135,13 @@ export default function KalpVriksh() {
                   <svg viewBox="0 0 420 430" role="img" aria-labelledby="kalp-title" className="mx-auto w-full max-w-lg">
                     <title id="kalp-title">Course tree with {courses.length} course fruits</title>
                     <ellipse cx="210" cy="412" rx="150" ry="9" fill="#F3F4F6" />
-                    <g fill="#FEF1F1">
+                    <g fill="#F6E8E1">
                       <circle cx="105" cy="150" r="98" />
                       <circle cx="210" cy="105" r="104" />
                       <circle cx="315" cy="150" r="98" />
                       <circle cx="210" cy="195" r="92" />
                     </g>
-                    <g fill="#FBD5D5">
+                    <g fill="#E8C6B5">
                       {LEAVES.map(([x, y, r]) => (
                         <ellipse key={`${x}-${y}`} cx={x} cy={y} rx="7" ry="4" transform={`rotate(${r} ${x} ${y})`} />
                       ))}
@@ -184,10 +184,10 @@ export default function KalpVriksh() {
                               r="34"
                               fill="none"
                               strokeWidth="3"
-                              className={`stroke-red-600 transition-opacity duration-200 ${on ? "opacity-35" : "opacity-0 group-focus-visible:opacity-60"}`}
+                              className={`stroke-brand-end transition-opacity duration-200 ${on ? "opacity-35" : "opacity-0 group-focus-visible:opacity-60"}`}
                             />
                             <path d={`M${x} ${y - 27} q5 -11 13 -8 q-2 9 -13 8`} fill="#2D2A2A" />
-                            <circle cx={x} cy={y} r="28" className={`transition-colors duration-200 ${on ? "fill-red-700" : "fill-red-600"}`} />
+                            <circle cx={x} cy={y} r="28" className={`transition-colors duration-200 ${on ? "fill-brand-end" : "fill-brand-end"}`} />
                             <text
                               x={x}
                               y={y}
@@ -207,7 +207,7 @@ export default function KalpVriksh() {
                   {/* ---------- Preview card ---------- */}
                   <div aria-live="polite" className="flex min-h-72 flex-col justify-between rounded-2xl border border-gray-200 bg-white p-5 sm:p-6">
                     <div>
-                      <span className="inline-block rounded-full bg-red-50 px-2.5 py-0.5 text-xs text-red-700">{titleCase(active.branch)}</span>
+                      <span className="inline-block rounded-full bg-accent-soft px-2.5 py-0.5 text-xs text-brand-end">{titleCase(active.branch)}</span>
                       <p className="mt-2.5 font-display text-2xl leading-snug">{active.course.title}</p>
                       {(active.course.subCategory || active.course.heroHeadline) && (
                         <p className="mt-0.5 text-xs text-gray-500">{active.course.subCategory || active.course.heroHeadline}</p>
@@ -219,7 +219,7 @@ export default function KalpVriksh() {
                     <div className="mt-5">
                       <Link
                         href={`/course/${active.course.slug}`}
-                        className="flex h-11 w-full items-center justify-center gap-1.5 rounded-full bg-red-600 px-4 text-sm font-medium text-white transition-colors hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+                        className="flex h-11 w-full items-center justify-center gap-1.5 rounded-full bg-brand-end px-4 text-sm font-medium text-white transition-colors hover:bg-brand-end/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-end"
                       >
                         <span className="truncate">Explore {fruitLabel(active.course.title)} course</span>
                         <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
@@ -227,7 +227,7 @@ export default function KalpVriksh() {
                       <p className="mt-2 text-center text-xs text-gray-500">
                         Starting at <span className="font-semibold text-gray-700">{priceText(active.course)}</span> · Click a fruit or the button
                       </p>
-                      <Link href="#admissions" className="mt-2.5 block text-center text-[13px] text-red-700 hover:underline">
+                      <Link href="#admissions" className="mt-2.5 block text-center text-[13px] text-brand-end hover:underline">
                         Not sure which fruit is yours? Help me choose
                       </Link>
                     </div>
@@ -247,10 +247,10 @@ export default function KalpVriksh() {
                             href={`/course/${course.slug}`}
                             onMouseEnter={() => setActiveId(course._id)}
                             onFocus={() => setActiveId(course._id)}
-                            className={`group flex items-center gap-1.5 py-1.5 text-sm outline-none focus-visible:underline ${on ? "font-medium text-red-700" : "text-[#1A1A1A] hover:text-red-700"}`}
+                            className={`group flex items-center gap-1.5 py-1.5 text-sm outline-none focus-visible:underline ${on ? "font-medium text-brand-end" : "text-[#1A1A1A] hover:text-brand-end"}`}
                           >
                             <span className="truncate">{course.title}</span>
-                            <ArrowRight aria-hidden="true" className={`h-3.5 w-3.5 shrink-0 text-red-600 transition-opacity duration-200 ${on ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`} />
+                            <ArrowRight aria-hidden="true" className={`h-3.5 w-3.5 shrink-0 text-brand-end transition-opacity duration-200 ${on ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`} />
                           </Link>
                         );
                       })}

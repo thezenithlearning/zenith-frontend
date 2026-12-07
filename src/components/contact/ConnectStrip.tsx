@@ -19,43 +19,43 @@ export default function ConnectStrip() {
           <div className="relative isolate overflow-hidden rounded-[2rem] bg-brand-start px-6 py-10 text-white sm:px-12 sm:py-14">
             <div
               aria-hidden
-              className="absolute inset-0 -z-10 bg-[radial-gradient(700px_320px_at_90%_-10%,#a0644c_0%,transparent_65%)]"
+              className="absolute inset-0 -z-10 bg-[radial-gradient(700px_320px_at_90%_-10%,#bb8068_0%,transparent_65%)]"
             />
             <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr]">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-accent">Stay connected</p>
+                <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-white">Stay connected</p>
                 <h2 className="font-display mt-3 text-3xl font-medium leading-tight sm:text-4xl">
                   Prefer a quick word? Reach us directly.
                 </h2>
-                <p className="mt-3 max-w-xl text-blue-100/75">
+                <p className="mt-3 max-w-xl text-white">
                   Call, WhatsApp or write to us, and follow Zenith for study tips, exam updates and
                   student stories.
                 </p>
               </div>
 
               <div className="space-y-4">
-                <p className="text-xs font-bold uppercase tracking-widest text-accent">Call or WhatsApp</p>
+                <p className="text-xs font-bold uppercase tracking-widest text-white">Call or WhatsApp</p>
                 <a
                   href={`tel:${BRAND.phone.replace(/\s/g, "")}`}
                   className="flex items-center gap-3 rounded-2xl bg-white/10 px-5 py-4 text-sm font-semibold transition hover:bg-white/20"
                 >
-                  <Phone size={18} className="shrink-0 text-accent" />
+                  <Phone size={18} className="shrink-0 text-white" />
                   {BRAND.phone}
                 </a>
-                <p className="pt-3 text-xs font-bold uppercase tracking-widest text-accent">Email</p>
+                <p className="pt-3 text-xs font-bold uppercase tracking-widest text-white">Email</p>
                 <a
                   href={`mailto:${BRAND.email}`}
                   className="flex items-center gap-3 break-all rounded-2xl bg-white/10 px-5 py-4 text-sm font-semibold transition hover:bg-white/20"
                 >
-                  <Mail size={18} className="shrink-0 text-accent" />
+                  <Mail size={18} className="shrink-0 text-white" />
                   {BRAND.email}
                 </a>
-                <p className="pt-3 text-xs font-bold uppercase tracking-widest text-accent">Based in</p>
+                <p className="pt-3 text-xs font-bold uppercase tracking-widest text-white">Based in</p>
                 <p className="flex items-center gap-3 rounded-2xl bg-white/10 px-5 py-4 text-sm font-semibold">
-                  <MapPin size={18} className="shrink-0 text-accent" />
+                  <MapPin size={18} className="shrink-0 text-white" />
                   {BRAND.address.city}, {BRAND.address.country}
                 </p>
-                <p className="pt-3 text-xs font-bold uppercase tracking-widest text-accent">Follow Zenith</p>
+                <p className="pt-3 text-xs font-bold uppercase tracking-widest text-white">Follow Zenith</p>
                 <ul className="flex flex-wrap gap-3 pt-1">
                   {SOCIALS.map((social) => (
                     <li key={social.label}>

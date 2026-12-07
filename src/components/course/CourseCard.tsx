@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, BarChart3, Clock, ShoppingBag, Video } from "lucide-react";
 
 import CourseThumbnail from "./CourseThumbnail";
+import { isCoursePriceHidden } from "@/lib/coursePrice";
 
 export interface CourseCardData {
   _id: string;
@@ -15,6 +16,7 @@ export interface CourseCardData {
   heroHeadline?: string | null;
   price?: number | null;
   discountedPrice?: number | null;
+  showFreePrice?: boolean | null;
   currency?: string | null;
   purchaseUrl?: string | null;
   bannerImage?: {
@@ -156,16 +158,18 @@ export default function CourseCard({
         )}
 
         <div className="mt-5 border-t border-line-soft pt-4">
-          <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-bold tracking-tight text-brand-start">
-              {formatPrice(finalPrice, course.currency ?? "INR")}
-            </span>
-            {hasDiscount && (
-              <span className="text-sm text-ink-muted line-through">
-                {formatPrice(originalPrice, course.currency ?? "INR")}
+          {!isCoursePriceHidden(course) && (
+            <div className="flex items-baseline gap-2">
+              <span className="text-2xl font-bold tracking-tight text-brand-start">
+                {formatPrice(finalPrice, course.currency ?? "INR")}
               </span>
-            )}
-          </div>
+              {hasDiscount && (
+                <span className="text-sm text-ink-muted line-through">
+                  {formatPrice(originalPrice, course.currency ?? "INR")}
+                </span>
+              )}
+            </div>
+          )}
 
           {purchaseUrl ? (
             <div className="mt-3 grid grid-cols-2 gap-2">

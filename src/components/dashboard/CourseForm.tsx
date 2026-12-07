@@ -92,6 +92,8 @@ interface CourseFormData {
   shortDescription: string;
   price: number;
   discountedPrice: number;
+  /** With no price (0): true shows "Free" on the website, false hides the price. */
+  showFreePrice: boolean;
   currency: string;
   purchaseUrl: string;
   metaTitle: string;
@@ -194,6 +196,7 @@ const CourseForm: React.FC<CourseFormProps> = ({
     shortDescription: '',
     price: 0,
     discountedPrice: 0,
+    showFreePrice: true,
     currency: 'INR',
     purchaseUrl: '',
     metaTitle: '',
@@ -254,6 +257,7 @@ const CourseForm: React.FC<CourseFormProps> = ({
         ...initialData,
         level: normalizeCourseLevel(initialData.level),
         purchaseUrl: initialData.purchaseUrl ?? '',
+        showFreePrice: initialData.showFreePrice ?? true,
         highlights: initialData.highlights ?? [],
         whatYouWillLearn: initialData.whatYouWillLearn ?? [],
         requirements: initialData.requirements ?? [],
@@ -591,6 +595,9 @@ const CourseForm: React.FC<CourseFormProps> = ({
       ) {
         next.discountedPrice = imported.discountedPrice;
       }
+      if (typeof imported.showFreePrice === 'boolean') {
+        next.showFreePrice = imported.showFreePrice;
+      }
       if (
         typeof imported.durationWeeks === 'number' &&
         Number.isFinite(imported.durationWeeks)
@@ -776,6 +783,7 @@ const CourseForm: React.FC<CourseFormProps> = ({
   "shortDescription": "Learn frontend, backend, databases, APIs, deployment, and modern development workflows by building production-ready projects.",
   "price": 24999,
   "discountedPrice": 14999,
+  "showFreePrice": true,
   "purchaseUrl": "https://example.com/checkout/full-stack-web-development",
   "metaTitle": "Full Stack Web Development Bootcamp | Learn React and Node.js",
   "metaDescription": "Become a job-ready full stack developer by learning HTML, CSS, JavaScript, React, Node.js, Express, MongoDB, APIs, Git, testing, and deployment.",
@@ -1616,6 +1624,53 @@ const CourseForm: React.FC<CourseFormProps> = ({
             <p className="text-xs text-gray-400 mt-1">Set to 0 for no discount</p>
           </div>
         </div>
+
+        {!(Number(formData.price) > 0) && (
+          <fieldset className="mt-5 rounded-xl border border-indigo-100 bg-indigo-50/60 p-4">
+            <legend className="px-1 text-sm font-semibold text-gray-800">No price set – what should visitors see?</legend>
+            <div className="mt-2 grid gap-3 sm:grid-cols-2">
+              {[
+                {
+                  value: true,
+                  icon: Eye,
+                  title: 'Show “Free”',
+                  hint: 'The course card and page show the price as Free.',
+                },
+                {
+                  value: false,
+                  icon: EyeOff,
+                  title: 'Hide price',
+                  hint: 'No price is shown anywhere on the website.',
+                },
+              ].map((option) => {
+                const selected = formData.showFreePrice === option.value;
+                return (
+                  <label
+                    key={String(option.value)}
+                    className={`flex cursor-pointer items-start gap-3 rounded-xl border bg-white p-3 transition-colors ${
+                      selected ? 'border-indigo-500 ring-2 ring-indigo-500/20' : 'border-gray-200 hover:border-indigo-300'
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="showFreePrice"
+                      checked={selected}
+                      onChange={() => setFormData((prev) => ({ ...prev, showFreePrice: option.value }))}
+                      className="mt-1 accent-indigo-600"
+                    />
+                    <span>
+                      <span className="flex items-center gap-1.5 text-sm font-semibold text-gray-900">
+                        <option.icon className="h-4 w-4 text-indigo-600" aria-hidden="true" />
+                        {option.title}
+                      </span>
+                      <span className="mt-0.5 block text-xs text-gray-500">{option.hint}</span>
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+        )}
 
         <div className="mt-5">
           <label className="block text-sm font-medium text-gray-700 mb-1.5">

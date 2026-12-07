@@ -10,6 +10,7 @@ import { useCourse } from "@/features/course/hooks/useCourse";
 import ContentPreview from "@/components/editor/ContentPreview";
 import { useLeadModal } from "@/components/lead/LeadModal";
 import TestimonialCarousel from "@/components/shared/TestimonialCarousel";
+import { isCoursePriceHidden } from "@/lib/coursePrice";
 
 import type {
   ICurriculumSection,
@@ -353,6 +354,9 @@ export default function CourseDetailPage() {
     ? discountedPrice
     : originalPrice;
 
+  // No price + admin chose "Hide price": leave every price block out.
+  const showPrice = !isCoursePriceHidden(course);
+
   const discountPercentage = hasDiscount
     ? Math.round(
         ((originalPrice - discountedPrice) / originalPrice) *
@@ -484,14 +488,16 @@ export default function CourseDetailPage() {
             {course.title}
           </p>
           <div className="flex shrink-0 items-center gap-5">
-            <span className="text-base font-bold text-gray-900">
-              {formatPrice(finalPrice, course.currency)}
-              {hasDiscount && (
-                <span className="ml-2 text-xs font-medium text-gray-400 line-through">
-                  {formatPrice(originalPrice, course.currency)}
-                </span>
-              )}
-            </span>
+            {showPrice && (
+              <span className="text-base font-bold text-gray-900">
+                {formatPrice(finalPrice, course.currency)}
+                {hasDiscount && (
+                  <span className="ml-2 text-xs font-medium text-gray-400 line-through">
+                    {formatPrice(originalPrice, course.currency)}
+                  </span>
+                )}
+              </span>
+            )}
             {purchaseUrl && canEnroll ? (
               <a
                 href={purchaseUrl}
@@ -606,7 +612,7 @@ export default function CourseDetailPage() {
               <div className="mt-6">{metaRow}</div>
 
               <div className="mt-9 flex flex-wrap items-center gap-6">
-                <div>
+                <div className={showPrice ? undefined : "hidden"}>
                   <span className="text-3xl font-extrabold text-gray-900">
                     {formatPrice(finalPrice, course.currency)}
                   </span>
@@ -1213,7 +1219,7 @@ export default function CourseDetailPage() {
 
       {/* Mobile sticky purchase bar */}
       <div className="fixed bottom-0 left-0 right-0 z-50 flex items-center justify-between border-t border-gray-200 bg-white px-4 py-3 shadow-lg md:hidden">
-        <div>
+        <div className={showPrice ? undefined : "invisible"} aria-hidden={!showPrice || undefined}>
           <p className="text-base font-bold text-gray-900">
             {formatPrice(finalPrice, course.currency)}
           </p>

@@ -99,6 +99,8 @@ export interface ICourse {
   shortDescription: string;
   price: number;
   discountedPrice: number;
+  /** With no price (0): true shows "Free", false hides the price. Missing on older courses = true. */
+  showFreePrice?: boolean;
   currency: string;
   purchaseUrl: string;
 

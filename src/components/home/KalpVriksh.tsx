@@ -7,6 +7,7 @@ import { ArrowRight } from "lucide-react";
 
 import type { CourseCardData } from "@/components/course/CourseCard";
 import { useGetCoursesQuery } from "@/features/course/api/courseApi";
+import { isCoursePriceHidden } from "@/lib/coursePrice";
 
 import { Reveal } from "./ui";
 
@@ -225,7 +226,12 @@ export default function KalpVriksh() {
                         <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
                       </Link>
                       <p className="mt-2 text-center text-xs text-gray-500">
-                        Starting at <span className="font-semibold text-gray-700">{priceText(active.course)}</span> · Click a fruit or the button
+                        {!isCoursePriceHidden(active.course) && (
+                          <>
+                            Starting at <span className="font-semibold text-gray-700">{priceText(active.course)}</span> ·{" "}
+                          </>
+                        )}
+                        Click a fruit or the button
                       </p>
                       <Link href="#admissions" className="mt-2.5 block text-center text-[13px] text-brand-end hover:underline">
                         Not sure which fruit is yours? Help me choose

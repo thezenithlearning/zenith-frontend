@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { Download, Eye, FileText, Loader2, Lock } from 'lucide-react';
 import LeadCaptureModal, { type LeadValues } from '@/components/public/LeadCaptureModal';
 import { useThankYou } from '@/components/lead/ThankYouPopup';
@@ -74,6 +75,8 @@ export default function ResourceActions({
   fallbackFileName,
   requestAccess,
   extras = [],
+  viewHref,
+  hideView = false,
   size = 'md',
 }: {
   id: string;
@@ -84,6 +87,10 @@ export default function ResourceActions({
   requestAccess: (body: ResourceAccessBody) => Promise<ResourceAccessResult>;
   /** Additional files (answer sheet, mark scheme…), unlocked together with the main one. */
   extras?: ResourceExtra[];
+  /** "View" opens this page instead of the gated file (e.g. a free read-only preview). */
+  viewHref?: string;
+  /** Leave out "View" for the main file (the page already shows it). */
+  hideView?: boolean;
   size?: 'sm' | 'md';
 }) {
   const hasPass = useHasResourcePass();
@@ -205,14 +212,20 @@ export default function ResourceActions({
   return (
     <>
       <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          disabled={anyBusy}
-          onClick={() => onClick('view', MAIN)}
-          className={`inline-flex items-center gap-2 rounded-xl border border-[#bb8068] font-bold text-[#bb8068] transition-colors hover:bg-[#E8C6B5]/30 disabled:opacity-60 ${pad}`}
-        >
-          {busy === `${MAIN}:view` ? spinner : unlocked ? <Eye className="h-4 w-4" /> : <Lock className="h-4 w-4" />} View
-        </button>
+        {hideView ? null : viewHref ? (
+          <Link href={viewHref} className={`inline-flex items-center gap-2 rounded-xl border border-[#bb8068] font-bold text-[#bb8068] transition-colors hover:bg-[#E8C6B5]/30 ${pad}`}>
+            <Eye className="h-4 w-4" /> View
+          </Link>
+        ) : (
+          <button
+            type="button"
+            disabled={anyBusy}
+            onClick={() => onClick('view', MAIN)}
+            className={`inline-flex items-center gap-2 rounded-xl border border-[#bb8068] font-bold text-[#bb8068] transition-colors hover:bg-[#E8C6B5]/30 disabled:opacity-60 ${pad}`}
+          >
+            {busy === `${MAIN}:view` ? spinner : unlocked ? <Eye className="h-4 w-4" /> : <Lock className="h-4 w-4" />} View
+          </button>
+        )}
         <button
           type="button"
           disabled={anyBusy}

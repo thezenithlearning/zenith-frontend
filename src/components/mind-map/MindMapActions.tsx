@@ -7,9 +7,12 @@ import { useRequestMindMapAccessMutation } from '@/features/mindMap/api/mindMapA
 export default function MindMapActions({
   mindMap,
   size = 'md',
+  onDetailPage = false,
 }: {
-  mindMap: { _id: string; title: string; file?: { extension?: string }; attachments?: ResourceExtra[] };
+  mindMap: { _id: string; slug: string; title: string; file?: { extension?: string }; attachments?: ResourceExtra[] };
   size?: 'sm' | 'md';
+  /** The page already shows the map, so only Download is offered. */
+  onDetailPage?: boolean;
 }) {
   const [requestAccess] = useRequestMindMapAccessMutation();
   const ext = mindMap.file?.extension ? `.${mindMap.file.extension}` : '';
@@ -21,6 +24,9 @@ export default function MindMapActions({
       fallbackFileName={`${mindMap.title}${ext}`}
       requestAccess={async (body) => (await requestAccess({ id: mindMap._id, ...body }).unwrap()).data}
       extras={mindMap.attachments}
+      // Reading the map is free on its page; only downloads go through the lead form.
+      viewHref={onDetailPage ? undefined : `/mind-maps/${mindMap.slug}`}
+      hideView={onDetailPage}
       size={size}
     />
   );

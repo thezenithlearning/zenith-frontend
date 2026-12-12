@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { ArrowLeft, Loader2, Network } from 'lucide-react';
 import MindMapActions, { describeMindMapFile } from './MindMapActions';
+import MindMapPreview from './MindMapPreview';
 import ContentPreview from '@/components/editor/ContentPreview';
 import { EmptyState } from '@/components/public/PublicParts';
 import { useGetMindMapBySlugQuery } from '@/features/mindMap/api/mindMapApi';
@@ -56,12 +57,13 @@ export default function MindMapDetail({ slug }: { slug: string }) {
           </div>
 
           <div className="space-y-6 px-6 py-7 sm:px-10">
-            {mindMap.description && <ContentPreview html={mindMap.description} className="text-sm leading-relaxed text-slate-600" />}
+            <MindMapPreview id={mindMap._id} title={mindMap.title} mimeType={mindMap.file?.mimeType} />
             <div className="rounded-2xl bg-slate-50 p-5">
-              <p className="mb-1 text-sm font-semibold text-slate-700">Free access — just tell us where to send updates.</p>
+              <p className="mb-1 text-sm font-semibold text-slate-700">Want to keep it? Download it free — just tell us where to send updates.</p>
               <p className="mb-3 text-xs text-slate-500">{describeMindMapFile(mindMap.file)}</p>
-              <MindMapActions mindMap={mindMap} />
+              <MindMapActions mindMap={mindMap} onDetailPage />
             </div>
+            {mindMap.description && <ContentPreview html={mindMap.description} className="text-sm leading-relaxed text-slate-600" />}
           </div>
         </article>
       </div>

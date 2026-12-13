@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { FileText, Search } from 'lucide-react';
 import { CardSkeletons, CategoryChips, EmptyState, PublicHero, PublicPager } from '@/components/public/PublicParts';
-import PyqActions from './PyqActions';
+import ResourceActions from '@/components/resources/ResourceActions';
 import { useGetPyqsQuery } from '@/features/pyq/api/pyqApi';
 import { isNotFoundError } from '@/features/content/types';
 
@@ -97,7 +97,7 @@ export default function PyqList() {
                     {p.pdf?.pages ? ` · ${p.pdf.pages} pages` : ''}
                   </p>
                   <div className="mt-5 pt-1">
-                    <PyqActions pyq={p} size="sm" />
+                    <ResourceActions section="pyqs" resource={p} downloadLabel="Download PDF" size="sm" />
                   </div>
                 </article>
               ))}

@@ -5,7 +5,8 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Network, Search } from 'lucide-react';
 import { CardSkeletons, CategoryChips, EmptyState, PublicHero, PublicPager } from '@/components/public/PublicParts';
-import MindMapActions, { describeMindMapFile } from './MindMapActions';
+import { describeMindMapFile } from './describeMindMapFile';
+import ResourceActions from '@/components/resources/ResourceActions';
 import { useGetMindMapsQuery } from '@/features/mindMap/api/mindMapApi';
 import { isNotFoundError } from '@/features/content/types';
 
@@ -89,7 +90,7 @@ export default function MindMapList() {
                   {m.topic && <p className="mt-1 text-sm text-slate-500">{m.topic}</p>}
                   <p className="mt-3 text-xs font-medium text-slate-400">{describeMindMapFile(m.file)}</p>
                   <div className="mt-auto pt-5">
-                    <MindMapActions mindMap={m} size="sm" />
+                    <ResourceActions section="mind-maps" resource={m} downloadLabel="Download" size="sm" />
                   </div>
                 </article>
               ))}

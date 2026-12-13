@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Loader2, Maximize2, Minimize2, ZoomIn, ZoomOut } from 'lucide-react';
 
 const ZOOM_STEPS = [1, 1.5, 2, 3];
-/** Widest a page is drawn at 100%, so full screen on a desktop stays readable. */
+/** Widest a PDF page is drawn at 100%, so full screen on a desktop stays readable. */
 const MAX_FIT_WIDTH = 1000;
 /** Phones refuse or drop very large canvases. */
 const MAX_CANVAS_PIXELS = 8_000_000;
@@ -145,7 +145,7 @@ function Viewer({ src, title, mimeType, onRetry }: PreviewProps & { onRetry: () 
   const [doc, setDoc] = useState<PreviewDocument | null>(null);
   const [failed, setFailed] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [available, setAvailable] = useState(0);
+  const [available, setAvailable] = useState({ width: 0, height: 0 });
   const [zoom, setZoom] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);
 
@@ -175,7 +175,9 @@ function Viewer({ src, title, mimeType, onRetry }: PreviewProps & { onRetry: () 
   useEffect(() => {
     const scroller = scrollerRef.current;
     if (!scroller) return;
-    const observer = new ResizeObserver(([entry]) => setAvailable(Math.floor(entry.contentRect.width)));
+    const observer = new ResizeObserver(([{ contentRect }]) =>
+      setAvailable({ width: Math.floor(contentRect.width), height: Math.floor(contentRect.height) }),
+    );
     observer.observe(scroller);
     return () => observer.disconnect();
   }, []);
@@ -191,14 +193,17 @@ function Viewer({ src, title, mimeType, onRetry }: PreviewProps & { onRetry: () 
     else void frameRef.current?.requestFullscreen();
   };
 
-  const pageWidth = Math.floor(Math.min(available, MAX_FIT_WIDTH) * ZOOM_STEPS[zoom]);
+  const isImage = Boolean(mimeType?.startsWith('image/'));
+  // Images use the full width, and fit entirely on screen in full screen.
+  const widest = !isImage ? MAX_FIT_WIDTH : fullscreen && doc ? available.height / doc.ratio : Infinity;
+  const pageWidth = Math.floor(Math.min(available.width, widest) * ZOOM_STEPS[zoom]);
   const button = 'rounded-full p-2 transition-colors hover:bg-white/15 disabled:opacity-40';
 
   return (
     <div
       ref={frameRef}
       className={`flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-slate-800 ${
-        fullscreen ? 'h-full' : 'h-[75vh] min-h-[420px]'
+        fullscreen ? 'h-full' : isImage && doc ? 'max-h-[80vh]' : 'h-[75vh] min-h-[420px]'
       }`}
     >
       <div className="flex shrink-0 items-center justify-between gap-3 bg-slate-900 px-4 py-1.5 text-white">
@@ -263,7 +268,7 @@ function Viewer({ src, title, mimeType, onRetry }: PreviewProps & { onRetry: () 
             {progress > 0 ? `Loading… ${progress}%` : 'Loading…'}
           </div>
         ) : (
-          available > 0 && (
+          available.width > 0 && (
             <div className="w-max min-w-full space-y-3">
               {Array.from({ length: doc.pageCount }, (_, i) => (
                 <PreviewPage key={i} doc={doc} index={i} width={pageWidth} label={`${title}, page ${i + 1}`} />

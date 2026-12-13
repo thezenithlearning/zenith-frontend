@@ -137,7 +137,7 @@ export default function MindMapForm({ mindMap }: { mindMap?: IMindMap }) {
           </Link>
           <div>
             <h1 className="text-2xl font-bold text-gray-900">{mindMap ? 'Edit mind map' : 'New mind map'}</h1>
-            <p className="text-sm text-gray-500">Visitors unlock the file after filling the lead form.</p>
+            <p className="text-sm text-gray-500">Visitors can view and download the file for free.</p>
           </div>
         </div>
         <button

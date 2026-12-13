@@ -9,7 +9,6 @@ import {
   type PublishInput,
   type ResourceAttachmentMeta,
 } from '../../content/types';
-import type { ResourceAccessBody, ResourceAccessResult } from '../../../lib/resourceAccess';
 
 export interface IMindMap extends Partial<PublishFields> {
   _id: string;
@@ -84,10 +83,6 @@ export const mindMapApi = api.injectEndpoints({
       query: (slug) => ({ url: `/mind-maps/slug/${slug}` }),
       providesTags: (_r, _e, slug) => [{ type: 'MindMap', id: `slug:${slug}` }],
     }),
-    requestMindMapAccess: builder.mutation<ItemResponse<ResourceAccessResult>, { id: string } & ResourceAccessBody>({
-      query: ({ id, ...body }) => ({ url: `/mind-maps/${id}/access`, method: 'POST', body }),
-      invalidatesTags: [{ type: 'lead' as never, id: 'LIST' }, { type: 'lead' as never, id: 'STATS' }],
-    }),
 
     getAdminMindMaps: builder.query<ListResponse<IMindMap>, MindMapQuery | void>({
       query: (params) => ({ url: '/mind-maps/admin', params: params || {} }),
@@ -132,7 +127,6 @@ export const mindMapApi = api.injectEndpoints({
 export const {
   useGetMindMapsQuery,
   useGetMindMapBySlugQuery,
-  useRequestMindMapAccessMutation,
   useGetAdminMindMapsQuery,
   useGetAdminMindMapQuery,
   useCreateMindMapMutation,

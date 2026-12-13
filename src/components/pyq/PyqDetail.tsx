@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import { ArrowLeft, FileText, Loader2 } from 'lucide-react';
-import PyqActions from './PyqActions';
-import PyqPreview from './PyqPreview';
+import ResourceActions from '@/components/resources/ResourceActions';
+import ResourceFiles from '@/components/resources/ResourceFiles';
 import ContentPreview from '@/components/editor/ContentPreview';
 import { EmptyState } from '@/components/public/PublicParts';
 import { useGetPyqBySlugQuery } from '@/features/pyq/api/pyqApi';
@@ -58,10 +58,10 @@ export default function PyqDetail({ slug }: { slug: string }) {
           </div>
 
           <div className="space-y-6 px-6 py-7 sm:px-10">
-            <PyqPreview key={pyq._id} pyq={pyq} />
+            <ResourceFiles key={pyq._id} section="pyqs" resource={pyq} mainLabel="Question paper" mainMimeType="application/pdf" />
             <div className="rounded-2xl bg-slate-50 p-5">
               <p className="mb-3 text-sm font-semibold text-slate-700">Want to keep it? Download it for free.</p>
-              <PyqActions pyq={pyq} onDetailPage />
+              <ResourceActions section="pyqs" resource={pyq} downloadLabel="Download PDF" onDetailPage />
             </div>
             {pyq.description && <ContentPreview html={pyq.description} className="text-sm leading-relaxed text-slate-600" />}
           </div>

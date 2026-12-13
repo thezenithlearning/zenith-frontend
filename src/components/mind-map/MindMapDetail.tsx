@@ -2,8 +2,9 @@
 
 import Link from 'next/link';
 import { ArrowLeft, Loader2, Network } from 'lucide-react';
-import MindMapActions, { describeMindMapFile } from './MindMapActions';
-import MindMapPreview from './MindMapPreview';
+import { describeMindMapFile } from './describeMindMapFile';
+import ResourceActions from '@/components/resources/ResourceActions';
+import ResourceFiles from '@/components/resources/ResourceFiles';
 import ContentPreview from '@/components/editor/ContentPreview';
 import { EmptyState } from '@/components/public/PublicParts';
 import { useGetMindMapBySlugQuery } from '@/features/mindMap/api/mindMapApi';
@@ -57,11 +58,11 @@ export default function MindMapDetail({ slug }: { slug: string }) {
           </div>
 
           <div className="space-y-6 px-6 py-7 sm:px-10">
-            <MindMapPreview id={mindMap._id} title={mindMap.title} mimeType={mindMap.file?.mimeType} />
+            <ResourceFiles key={mindMap._id} section="mind-maps" resource={mindMap} mainLabel="Mind map" mainMimeType={mindMap.file?.mimeType} />
             <div className="rounded-2xl bg-slate-50 p-5">
-              <p className="mb-1 text-sm font-semibold text-slate-700">Want to keep it? Download it free — just tell us where to send updates.</p>
+              <p className="mb-1 text-sm font-semibold text-slate-700">Want to keep it? Download it for free.</p>
               <p className="mb-3 text-xs text-slate-500">{describeMindMapFile(mindMap.file)}</p>
-              <MindMapActions mindMap={mindMap} onDetailPage />
+              <ResourceActions section="mind-maps" resource={mindMap} downloadLabel="Download" onDetailPage />
             </div>
             {mindMap.description && <ContentPreview html={mindMap.description} className="text-sm leading-relaxed text-slate-600" />}
           </div>

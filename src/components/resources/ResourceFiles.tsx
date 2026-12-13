@@ -1,22 +1,33 @@
 'use client';
 
 import { useState } from 'react';
-import ResourcePreview from '@/components/resources/ResourcePreview';
-import type { IPyq } from '@/features/pyq/api/pyqApi';
 import { API_BASE_URL } from '@/services/baseApi';
+import type { FreeResource, ResourceSection } from './ResourceActions';
+import ResourcePreview from './ResourcePreview';
 
-/** The paper and its additional files, readable on the page. */
-export default function PyqPreview({ pyq }: { pyq: IPyq }) {
+/** A resource and its additional files, readable on the page. */
+export default function ResourceFiles({
+  section,
+  resource,
+  mainLabel,
+  mainMimeType,
+}: {
+  section: ResourceSection;
+  resource: FreeResource;
+  /** Tab name of the main file, shown when there are additional files. */
+  mainLabel: string;
+  mainMimeType?: string;
+}) {
   const [selected, setSelected] = useState<string | null>(null);
-  const extras = pyq.attachments ?? [];
+  const extras = resource.attachments ?? [];
   const extra = extras.find((a) => a._id === selected);
-  const base = `${API_BASE_URL}/pyqs/${pyq._id}/preview`;
+  const base = `${API_BASE_URL}/${section}/${resource._id}/preview`;
 
   const tab = (id: string | null, label: string) => {
     const active = (extra?._id ?? null) === id;
     return (
       <button
-        key={id ?? 'paper'}
+        key={id ?? 'main'}
         type="button"
         aria-pressed={active}
         onClick={() => setSelected(id)}
@@ -33,14 +44,14 @@ export default function PyqPreview({ pyq }: { pyq: IPyq }) {
     <div>
       {extras.length > 0 && (
         <div className="mb-3 flex flex-wrap gap-2">
-          {tab(null, 'Question paper')}
+          {tab(null, mainLabel)}
           {extras.map((a) => tab(a._id, a.label))}
         </div>
       )}
       <ResourcePreview
         src={extra ? `${base}?attachment=${extra._id}` : base}
-        title={extra ? `${pyq.title} – ${extra.label}` : pyq.title}
-        mimeType={extra ? extra.file?.mimeType : 'application/pdf'}
+        title={extra ? `${resource.title} – ${extra.label}` : resource.title}
+        mimeType={extra ? extra.file?.mimeType : mainMimeType}
       />
     </div>
   );

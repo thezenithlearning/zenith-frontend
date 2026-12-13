@@ -14,7 +14,7 @@ export default function MindMapsDashboardPage() {
   return (
     <AdminContentList<IMindMap>
       heading="Mind Maps"
-      description="Upload revision mind maps (image or PDF). Visitors unlock them via the lead form."
+      description="Upload revision mind maps (image or PDF). Visitors can view and download them for free."
       icon={Network}
       addHref="/dashboard/mind-maps/add"
       addLabel="New mind map"
@@ -27,7 +27,7 @@ export default function MindMapsDashboardPage() {
       getSubtitle={(m) => [m.topic, m.file?.mimeType === 'application/pdf' ? 'PDF' : 'Image'].filter(Boolean).join(' · ')}
       getEditHref={(m) => `/dashboard/mind-maps/${m._id}`}
       getPublicHref={(m) => `/mind-maps/${m.slug}`}
-      getMeta={(m) => <span>{m.accessCount ?? 0} downloads/views</span>}
+      getMeta={(m) => <span>{m.accessCount ?? 0} downloads</span>}
     />
   );
 }

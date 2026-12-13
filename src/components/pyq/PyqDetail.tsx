@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { ArrowLeft, FileText, Loader2 } from 'lucide-react';
 import PyqActions from './PyqActions';
+import PyqPreview from './PyqPreview';
 import ContentPreview from '@/components/editor/ContentPreview';
 import { EmptyState } from '@/components/public/PublicParts';
 import { useGetPyqBySlugQuery } from '@/features/pyq/api/pyqApi';
@@ -57,11 +58,12 @@ export default function PyqDetail({ slug }: { slug: string }) {
           </div>
 
           <div className="space-y-6 px-6 py-7 sm:px-10">
-            {pyq.description && <ContentPreview html={pyq.description} className="text-sm leading-relaxed text-slate-600" />}
+            <PyqPreview key={pyq._id} pyq={pyq} />
             <div className="rounded-2xl bg-slate-50 p-5">
-              <p className="mb-3 text-sm font-semibold text-slate-700">Free access — just tell us where to send updates.</p>
-              <PyqActions pyq={pyq} />
+              <p className="mb-3 text-sm font-semibold text-slate-700">Want to keep it? Download it free — just tell us where to send updates.</p>
+              <PyqActions pyq={pyq} onDetailPage />
             </div>
+            {pyq.description && <ContentPreview html={pyq.description} className="text-sm leading-relaxed text-slate-600" />}
           </div>
         </article>
       </div>

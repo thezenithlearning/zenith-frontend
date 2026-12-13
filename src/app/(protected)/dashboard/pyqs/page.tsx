@@ -27,7 +27,7 @@ export default function PyqsDashboardPage() {
       getSubtitle={(p) => [p.examName, p.year].filter(Boolean).join(' · ')}
       getEditHref={(p) => `/dashboard/pyqs/${p._id}`}
       getPublicHref={(p) => `/pyqs/${p.slug}`}
-      getMeta={(p) => <span>{p.accessCount ?? 0} downloads/views (leads)</span>}
+      getMeta={(p) => <span>{p.accessCount ?? 0} downloads (leads)</span>}
     />
   );
 }

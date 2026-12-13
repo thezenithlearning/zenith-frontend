@@ -103,7 +103,7 @@ export default function AttachmentsEditor({
           </h2>
           <p className="text-xs text-gray-500">
             Answer sheet, mark scheme, notes… PDF or image, up to {MAX_FILE_MB} MB each, {MAX_ATTACHMENTS} files max.
-            Visitors unlock them with the same form.
+            Visitors get them together with the main file.
           </p>
         </div>
         <span className="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-semibold text-gray-600">

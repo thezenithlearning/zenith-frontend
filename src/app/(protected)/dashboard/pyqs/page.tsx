@@ -14,7 +14,7 @@ export default function PyqsDashboardPage() {
   return (
     <AdminContentList<IPyq>
       heading="PYQs"
-      description="Upload previous year question papers. Visitors unlock the PDF via a lead form."
+      description="Upload previous year question papers. Visitors can read and download them for free."
       icon={Library}
       addHref="/dashboard/pyqs/add"
       addLabel="New PYQ"
@@ -27,7 +27,7 @@ export default function PyqsDashboardPage() {
       getSubtitle={(p) => [p.examName, p.year].filter(Boolean).join(' · ')}
       getEditHref={(p) => `/dashboard/pyqs/${p._id}`}
       getPublicHref={(p) => `/pyqs/${p.slug}`}
-      getMeta={(p) => <span>{p.accessCount ?? 0} downloads (leads)</span>}
+      getMeta={(p) => <span>{p.accessCount ?? 0} downloads</span>}
     />
   );
 }

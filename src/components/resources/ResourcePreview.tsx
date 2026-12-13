@@ -191,7 +191,6 @@ function Viewer({ src, title, mimeType, onRetry }: PreviewProps & { onRetry: () 
     else void frameRef.current?.requestFullscreen();
   };
 
-  const block = (e: React.SyntheticEvent) => e.preventDefault();
   const pageWidth = Math.floor(Math.min(available, MAX_FIT_WIDTH) * ZOOM_STEPS[zoom]);
   const button = 'rounded-full p-2 transition-colors hover:bg-white/15 disabled:opacity-40';
 
@@ -245,8 +244,6 @@ function Viewer({ src, title, mimeType, onRetry }: PreviewProps & { onRetry: () 
         role="region"
         aria-label={`Preview: ${title}`}
         tabIndex={0}
-        onContextMenu={block}
-        onDragStart={block}
         className="relative min-h-0 flex-1 select-none overflow-auto"
       >
         {failed ? (
@@ -288,8 +285,7 @@ interface PreviewProps {
 
 /**
  * Read-only view of a PDF or image, shown inside the page. Pages are drawn on
- * canvases, so it works on phones without a PDF viewer and has no built-in
- * download button: saving the file goes through the lead form.
+ * canvases, so it works on phones without a PDF viewer.
  */
 export default function ResourcePreview(props: PreviewProps) {
   const [attempt, setAttempt] = useState(0);

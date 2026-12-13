@@ -9,7 +9,6 @@ import {
   type PublishInput,
   type ResourceAttachmentMeta,
 } from '../../content/types';
-import type { ResourceAccessBody, ResourceAccessResult } from '../../../lib/resourceAccess';
 
 export interface IPyq extends Partial<PublishFields> {
   _id: string;
@@ -30,8 +29,6 @@ export interface IPyq extends Partial<PublishFields> {
   /** Answer sheet, mark scheme… (labels are public, locations are not). */
   attachments?: ResourceAttachmentMeta[];
 }
-
-export type PyqAccess = ResourceAccessResult;
 
 export interface PyqQuery {
   category?: string;
@@ -82,14 +79,6 @@ export const pyqApi = api.injectEndpoints({
       query: (slug) => ({ url: `/pyqs/slug/${slug}` }),
       providesTags: (_r, _e, slug) => [{ type: 'Pyq', id: `slug:${slug}` }],
     }),
-    requestPyqAccess: builder.mutation<
-      ItemResponse<PyqAccess>,
-      { id: string } & ResourceAccessBody
-    >({
-      query: ({ id, ...body }) => ({ url: `/pyqs/${id}/access`, method: 'POST', body }),
-      // Only a form submission creates a lead; unlocking with a pass does not.
-      invalidatesTags: [{ type: 'lead' as never, id: 'LIST' }, { type: 'lead' as never, id: 'STATS' }],
-    }),
 
     getAdminPyqs: builder.query<ListResponse<IPyq>, PyqQuery | void>({
       query: (params) => ({ url: '/pyqs/admin', params: params || {} }),
@@ -134,7 +123,6 @@ export const pyqApi = api.injectEndpoints({
 export const {
   useGetPyqsQuery,
   useGetPyqBySlugQuery,
-  useRequestPyqAccessMutation,
   useGetAdminPyqsQuery,
   useGetAdminPyqQuery,
   useCreatePyqMutation,

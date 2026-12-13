@@ -77,7 +77,6 @@ export default function ResourceActions({
   extras = [],
   viewHref,
   hideView = false,
-  hideExtrasView = false,
   size = 'md',
 }: {
   id: string;
@@ -92,8 +91,6 @@ export default function ResourceActions({
   viewHref?: string;
   /** Leave out "View" for the main file (the page already shows it). */
   hideView?: boolean;
-  /** Leave out "View" for the additional files too (the page already shows them). */
-  hideExtrasView?: boolean;
   size?: 'sm' | 'md';
 }) {
   const hasPass = useHasResourcePass();
@@ -253,24 +250,22 @@ export default function ResourceActions({
                   <FileText className="h-5 w-5 shrink-0 text-[#bb8068]" />
                   <span className="min-w-0 flex-1 text-sm font-semibold text-gray-800">{extra.label}</span>
                   <div className="flex items-center gap-2">
-                    {!hideExtrasView && (
-                      <button
-                        type="button"
-                        disabled={anyBusy}
-                        onClick={() => onClick('view', extra._id)}
-                        aria-label={`View ${extra.label}`}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#bb8068] px-3 py-1.5 text-xs font-bold text-[#bb8068] transition-colors hover:bg-[#E8C6B5]/30 disabled:opacity-60"
-                      >
-                        {busy === `${extra._id}:view` ? (
-                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                        ) : unlocked ? (
-                          <Eye className="h-3.5 w-3.5" />
-                        ) : (
-                          <Lock className="h-3.5 w-3.5" />
-                        )}
-                        View
-                      </button>
-                    )}
+                    <button
+                      type="button"
+                      disabled={anyBusy}
+                      onClick={() => onClick('view', extra._id)}
+                      aria-label={`View ${extra.label}`}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#bb8068] px-3 py-1.5 text-xs font-bold text-[#bb8068] transition-colors hover:bg-[#E8C6B5]/30 disabled:opacity-60"
+                    >
+                      {busy === `${extra._id}:view` ? (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      ) : unlocked ? (
+                        <Eye className="h-3.5 w-3.5" />
+                      ) : (
+                        <Lock className="h-3.5 w-3.5" />
+                      )}
+                      View
+                    </button>
                     <button
                       type="button"
                       disabled={anyBusy}
@@ -301,10 +296,10 @@ export default function ResourceActions({
       <LeadCaptureModal
         open={pending !== null}
         onClose={() => setPending(null)}
-        title="Unlock all free resources"
+        title="Unlock all mind maps"
         subtitle={`Fill this once to ${pending?.action === 'download' ? 'download' : 'view'} “${
           pendingLabel ? `${title} – ${pendingLabel}` : title
-        }” and get instant access to every PYQ and mind map.`}
+        }” and get instant access to every mind map.`}
         cta={pending?.action === 'download' ? 'Unlock & download' : 'Unlock & view'}
         onSubmit={submitLead}
       />

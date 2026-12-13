@@ -5,7 +5,7 @@ import ResourcePreview from '@/components/resources/ResourcePreview';
 import type { IPyq } from '@/features/pyq/api/pyqApi';
 import { API_BASE_URL } from '@/services/baseApi';
 
-/** The paper and its additional files, readable on the page without the lead form. */
+/** The paper and its additional files, readable on the page. */
 export default function PyqPreview({ pyq }: { pyq: IPyq }) {
   const [selected, setSelected] = useState<string | null>(null);
   const extras = pyq.attachments ?? [];

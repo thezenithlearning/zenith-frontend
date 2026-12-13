@@ -60,7 +60,7 @@ export default function PyqDetail({ slug }: { slug: string }) {
           <div className="space-y-6 px-6 py-7 sm:px-10">
             <PyqPreview key={pyq._id} pyq={pyq} />
             <div className="rounded-2xl bg-slate-50 p-5">
-              <p className="mb-3 text-sm font-semibold text-slate-700">Want to keep it? Download it free — just tell us where to send updates.</p>
+              <p className="mb-3 text-sm font-semibold text-slate-700">Want to keep it? Download it for free.</p>
               <PyqActions pyq={pyq} onDetailPage />
             </div>
             {pyq.description && <ContentPreview html={pyq.description} className="text-sm leading-relaxed text-slate-600" />}

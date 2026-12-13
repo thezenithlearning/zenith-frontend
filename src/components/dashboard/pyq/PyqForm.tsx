@@ -121,7 +121,7 @@ export default function PyqForm({ pyq }: { pyq?: IPyq }) {
           </Link>
           <div>
             <h1 className="text-2xl font-bold text-gray-900">{pyq ? 'Edit PYQ' : 'New PYQ'}</h1>
-            <p className="text-sm text-gray-500">Visitors unlock the PDF after filling the lead form.</p>
+            <p className="text-sm text-gray-500">Visitors can read and download the PDF for free.</p>
           </div>
         </div>
         <button

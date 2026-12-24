@@ -50,8 +50,8 @@ const EMPTY_FORM: SeoFormState = {
   tags: '',
 };
 
-/** The File Manager replaces a file through a single request, so keep that to a sensible size. */
-const MAX_REPLACE_BYTES = 100 * 1024 * 1024;
+/** The File Manager replaces a file through a single request, so it must match the server's 1 GB single-request cap. */
+const MAX_REPLACE_BYTES = 1024 * 1024 * 1024;
 
 type TypeFilter = 'all' | 'image' | 'video' | 'document' | 'other';
 
@@ -359,7 +359,7 @@ export default function FilesPage() {
   const formatFileSize = (bytes: number) => {
     if (bytes === 0) return '0 Bytes';
     const unit = 1024;
-    const units = ['Bytes', 'KB', 'MB', 'GB'];
+    const units = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
     const unitIndex = Math.floor(Math.log(bytes) / Math.log(unit));
     return `${Number((bytes / unit ** unitIndex).toFixed(2))} ${units[unitIndex]}`;
   };
@@ -897,7 +897,7 @@ function SeoFileModal({
                 className="block w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-indigo-50 file:px-3 file:py-2 file:font-medium file:text-indigo-700 hover:file:bg-indigo-100"
               />
               {selectedUpload && <span className="mt-1 block text-xs text-gray-500">Selected: {selectedUpload.name}</span>}
-              <span className="mt-1 block text-xs text-gray-500">Images, PDFs, videos, and other files. Maximum size: 1 GB per file.</span>
+              <span className="mt-1 block text-xs text-gray-500">Images, PDFs, videos, and other files of any size.</span>
             </label>
           )}
 

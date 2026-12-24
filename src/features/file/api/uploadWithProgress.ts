@@ -13,7 +13,8 @@ export interface UploadError {
   cancelled?: boolean;
 }
 
-export const MAX_UPLOAD_BYTES = 1024 * 1024 * 1024;
+/** No app limit: 5 TB is the largest single file the storage (S3) can hold. */
+export const MAX_UPLOAD_BYTES = 5 * 1024 ** 4;
 const MULTIPART_THRESHOLD = 8 * 1024 * 1024;
 
 const cancelled = (): UploadError => ({ message: 'Upload cancelled.', cancelled: true });
@@ -170,7 +171,7 @@ const unwrapResponse = <T>(result: { status: number; json: unknown }): T => {
   const message =
     (result.json as { message?: string } | null)?.message ||
     (result.status === 413
-      ? 'The server rejected this upload because of its size. Files must be 1 GB or smaller.'
+      ? 'The server rejected this upload because of its size. Check the nginx client_max_body_size setting.'
       : result.status === 502 || result.status === 503 || result.status === 504
         ? `The server could not receive the upload (HTTP ${result.status}). Please try again.`
         : `Upload failed (HTTP ${result.status}).`);
@@ -244,7 +245,7 @@ export const uploadFileWithProgress = async (
     throw { status: 400, message: 'Choose a non-empty file to upload.' } satisfies UploadError;
   }
   if (file.size > MAX_UPLOAD_BYTES) {
-    throw { status: 413, message: 'Files, including videos, must be 1 GB or smaller.' } satisfies UploadError;
+    throw { status: 413, message: 'Storage cannot hold a single file larger than 5 TB.' } satisfies UploadError;
   }
   if (file.size <= MULTIPART_THRESHOLD) return sendAuthenticated(body, onProgress, signal);
 

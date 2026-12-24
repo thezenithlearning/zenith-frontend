@@ -7,14 +7,13 @@ import { useEffect, useRef, useState } from "react";
 
 type Slide = { src: string; alt: string; href?: string };
 
-/** Replace these files in /public/banners (or edit the list) to change the home slider. */
+/** Home slider banners. Upload in the File Manager and paste the file URL here to change them. */
 const SLIDES: Slide[] = [
-  { src: "https://media.thezenithlearning.com/uploads/o-as-a-levels-hero-banner-fixed--9b37d950-ff32-4ca8-a36c-5dcd13239161.png", alt: "O Level and AS/A Level tuition", href: "/course" },
-  { src: "https://media.thezenithlearning.com/uploads/english-that-builds-insight--51d40800-4bdd-488a-934e-1389defd27d7.png", alt: "English that builds insight", href: "/course" },
-  { src: "https://media.thezenithlearning.com/uploads/improve-american-curriculum-hero-banner-proportions-corrected--ce7354a3-6e45-46bc-abcb-941b7db20e78.png", alt: "American curriculum tuition", href: "/course" },
-  { src: "https://media.thezenithlearning.com/uploads/igcse-expert-tuition-banner--7501c2a9-7413-42cc-b8f3-7de3df8a8cef.png", alt: "IGCSE expert tuition", href: "/course" },
-  { src: "https://media.thezenithlearning.com/uploads/o-as-a-levels-hero-banner-3840x960--66157e0e-a7a6-43c0-9459-4aec45ffd2c7.png", alt: "O Level and AS/A Level tuition", href: "/course" },
-  { src: "https://media.thezenithlearning.com/uploads/tailored-learning-brighter-futures--26010f0d-f842-4586-8c7d-2f5db76f5901.png", alt: "Tailored learning, brighter futures", href: "/course" },
+  { src: "https://media.thezenithlearning.com/uploads/o-as-a-levels-hero-banner-fixed-9b37d950-ff32-4ca8-a36c-5dcd13239161--f4a8f2bf-5ae5-4211-9f0e-28c1e70df2c8.png", alt: "O Level and AS/A Level tuition", href: "/course" },
+  { src: "https://media.thezenithlearning.com/uploads/english-that-builds-insight-51d40800-4bdd-488a-934e-1389defd27d7--5c5458a1-a7d0-4233-a569-15db6c111b22.png", alt: "English that builds insight", href: "/course" },
+  { src: "https://media.thezenithlearning.com/uploads/improve-american-curriculum-hero-banner-proportions-corrected-ce7354a3-6e45-46bc-abcb-941b7db20e78--ab216fd9-4cd1-4e53-aa57-cda62312eb22.png", alt: "American curriculum tuition", href: "/course" },
+  { src: "https://media.thezenithlearning.com/uploads/igcse-expert-tuition-banner-7501c2a9-7413-42cc-b8f3-7de3df8a8cef--4c349539-bfd5-4ec8-8c46-0c4fdd2cecf2.png", alt: "IGCSE expert tuition", href: "/course" },
+  { src: "https://media.thezenithlearning.com/uploads/ib-hero-banner-3840x960-e41dc8f7-77b0-4eef-9c67-9644702b5aa7--47de871b-fd8b-4fb3-b9ef-f8732986cf75.png", alt: "International Baccalaureate (IB) tuition for PYP, MYP and DP", href: "/course" },
 ];
 
 const INTERVAL_MS = 4000;

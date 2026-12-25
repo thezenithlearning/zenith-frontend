@@ -147,7 +147,7 @@ const FOUNDERS: {
   {
     name: "Yamini",
     initial: "Y",
-    photo: "https://media.thezenithlearning.com/uploads/yamini-man--67655092-1fdd-4729-abfb-4145d6fe46b8.jpeg",
+    photo: "https://media.thezenithlearning.com/uploads/yamini-5a0df10c-cb27-4d09-b058-61bba84ad376-1--0a28eb0f-f738-405d-ac47-550658011cf5.jpeg",
     role: "Co-Founder, Educator and Mentor",
     headline: "Helping every child feel understood",
     tone: "bg-brand-start-soft text-brand-mid",
@@ -170,7 +170,7 @@ const FOUNDERS: {
   {
     name: "Rishabh",
     initial: "R",
-    photo: "https://media.thezenithlearning.com/uploads/rishab--e3846604-974f-444c-92b2-aed27e424f40.jpeg",
+    photo: "https://media.thezenithlearning.com/uploads/rishab-e3846604-974f-444c-92b2-aed27e424f40-1--1577fd55-0426-44e3-8c74-da23db5d5db5.jpeg",
     role: "Co-Founder, Educator and Content Strategist",
     headline: "A storyteller who builds learning paths",
     tone: "bg-accent-soft text-accent-dark",
@@ -457,7 +457,7 @@ export default function AboutStory() {
                         src={f.photo}
                         alt={`${f.name}, ${f.role}`}
                         loading="lazy"
-                        className="relative h-full w-full object-cover object-top"
+                        className="relative h-full w-full object-cover object-[center_35%]"
                       />
                     </div>
                     <p className="mt-4 text-lg font-semibold text-brand-start">{f.name}</p>

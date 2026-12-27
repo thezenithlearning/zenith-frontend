@@ -28,6 +28,7 @@ import { useBlog } from '../../../../../features/blog/hooks/useBlog';
 import { useBlogCategory } from '../../../../../features/blogCategory/hooks/useBlogCategory';
 import useAuth from '../../../../../features/auth/hooks/useAuth';
 import { useUser } from '../../../../../features/user/hooks/useUser';
+import { BRAND } from '@/content/brand';
 import ContentPreview from '@/components/editor/ContentPreview';
 import RichTextEditor from '@/components/dashboard/RichTextEditor';
 import MediaSeoFields, {
@@ -416,7 +417,7 @@ export default function AddBlogPage() {
   "socialMediaLinks": [
     {
       "platform": "LinkedIn",
-      "url": "https://www.linkedin.com/company/dummy-company"
+      "url": "${BRAND.social.linkedin}"
     },
     {
       "platform": "X",

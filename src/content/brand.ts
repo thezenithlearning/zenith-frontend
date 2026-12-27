@@ -14,11 +14,11 @@ export const BRAND = {
     mapQuery: "New Delhi, India",
   },
 
-  // Instagram is live; the other handles are still placeholders.
+  // YouTube and X are still placeholders.
   social: {
     youtube: "https://youtube.com/@thezenithlearning",
     instagram: "https://www.instagram.com/zenithlearningzl",
-    linkedin: "https://linkedin.com/company/thezenithlearning",
+    linkedin: "https://www.linkedin.com/company/connectzenithlearning/",
     x: "https://x.com/thezenithlearn",
   },
 } as const;

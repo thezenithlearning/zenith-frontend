@@ -615,3 +615,24 @@ article {
 }
 .marquee-slow { animation-duration: 60s; }
 .marquee-fast { animation-duration: 36s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .top-ad-sweep::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg,
+      transparent calc(50% - 80px),
+      rgb(255 255 255 / 40%) calc(50% - 20px),
+      rgb(255 255 255 / 85%) 50%,
+      rgb(255 255 255 / 40%) calc(50% + 20px),
+      transparent calc(50% + 80px));
+    animation: top-ad-sweep 8s linear infinite;
+  }
+}
+
+@keyframes top-ad-sweep {
+  from { transform: translateX(calc(-50% - 120px)); }
+  to { transform: translateX(calc(50% + 120px)); }
+}

@@ -58,7 +58,7 @@ export function TopBannerView({
 
   return (
     <div className="relative bg-slate-900">
-      <AdLink href={ad.linkUrl} label="Advertisement" className="block">
+      <AdLink href={ad.linkUrl} label="Advertisement" className="top-ad-sweep relative block overflow-hidden">
         <picture>
           {variant === 'responsive' && mobileSrc && <source media="(max-width: 767px)" srcSet={mobileSrc} />}
           <img src={src} alt="Advertisement" className="block h-auto w-full" draggable={false} />
